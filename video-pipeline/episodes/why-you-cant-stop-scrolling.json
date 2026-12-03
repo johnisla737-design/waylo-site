@@ -1,0 +1,61 @@
+{
+ "series": "Your brain",
+ "sweater": "olive_phone",
+ "footer": "Sources: B.F. Skinner's research; BBC (2018).",
+ "lines": [
+  {
+   "say": "There's a reason you can't stop scrolling, and it's the same trick slot machines use.",
+   "show": "There's a reason you can't stop scrolling, and it's the same trick slot machines use.",
+   "chip": "WHY YOU CAN'T STOP",
+   "board": "sc_title",
+   "color": "red"
+  },
+  {
+   "say": "It's called a variable reward. You never know if the next video will be amazing, so you keep swiping.",
+   "show": "It's called a variable reward. You never know if the next video will be amazing, so you keep swiping.",
+   "chip": "VARIABLE REWARDS",
+   "board": "sc_variable",
+   "color": "accent"
+  },
+  {
+   "say": "Psychologists found that unpredictable rewards keep us hooked more than predictable ones.",
+   "show": "Psychologists found that unpredictable rewards keep us hooked more than predictable ones.",
+   "chip": "THE SCIENCE",
+   "board": "sc_science",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Infinite scroll was invented in 2006, and its creator has said he regrets it.",
+   "show": "Infinite scroll was invented in 2006, and its creator has said he regrets it.",
+   "chip": "INFINITE SCROLL",
+   "board": "sc_infinite",
+   "color": "warn"
+  },
+  {
+   "say": "Want to break the habit? Set a time limit, or switch your phone to grayscale. It makes scrolling way less fun.",
+   "show": "Want to break the habit? Set a time limit, or switch your phone to grayscale. It makes scrolling way less fun.",
+   "chip": "HOW TO BREAK IT",
+   "board": "sc_fix",
+   "color": "accent"
+  },
+  {
+   "say": "But if you're still here, you might as well follow for more.",
+   "show": "But if you're still here, you might as well follow for more.",
+   "chip": "STILL HERE?",
+   "board": "sc_outro",
+   "color": "accent"
+  }
+ ],
+ "name": "why-you-cant-stop-scrolling",
+ "layout": "whiteboard",
+ "speed": 1.12,
+ "sfx": true,
+ "sources": ""
+}

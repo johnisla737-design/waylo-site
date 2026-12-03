@@ -1,0 +1,68 @@
+{
+ "series": "Holiday science",
+ "sweater": "xmas_tree",
+ "footer": "Source: Raymer & Smith, PNAS (2007).",
+ "lines": [
+  {
+   "say": "There's an actual scientific reason your Christmas lights always come out tangled.",
+   "show": "There's an actual scientific reason your Christmas lights always come out tangled.",
+   "chip": "TANGLED LIGHTS",
+   "board": "xl_title",
+   "color": "red"
+  },
+  {
+   "say": "In 2007, two physicists tumbled strings around in a spinning box, to see how fast knots would form.",
+   "show": "In 2007, two physicists tumbled strings around in a spinning box, to see how fast knots would form.",
+   "chip": "THE EXPERIMENT",
+   "board": "xl_experiment",
+   "color": "accent"
+  },
+  {
+   "say": "The knots formed in just seconds.",
+   "show": "The knots formed in just seconds.",
+   "chip": "HOW FAST?",
+   "board": "xl_fast",
+   "color": "red"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "And the longer and floppier the string was, the more likely it was to tangle.",
+   "show": "And the longer and floppier the string was, the more likely it was to tangle.",
+   "chip": "LONGER = WORSE",
+   "board": "xl_length",
+   "color": "accent"
+  },
+  {
+   "say": "For the long strings, about half of them ended up knotted.",
+   "show": "For the long strings, about half of them ended up knotted.",
+   "chip": "THE ODDS",
+   "board": "xl_half",
+   "color": "red"
+  },
+  {
+   "say": "The fix? Wrap your lights around a piece of cardboard, so the ends can't wander.",
+   "show": "The fix? Wrap your lights around a piece of cardboard, so the ends can't wander.",
+   "chip": "THE FIX",
+   "board": "xl_fix",
+   "color": "accent"
+  },
+  {
+   "say": "Are your lights already tangled? Tell me in the comments, and follow for more.",
+   "show": "Are your lights already tangled? Tell me in the comments, and follow for more.",
+   "chip": "YOUR TURN",
+   "board": "xl_outro",
+   "color": "accent"
+  }
+ ],
+ "name": "christmas-lights",
+ "layout": "whiteboard",
+ "speed": 1.12,
+ "sfx": true,
+ "sources": ""
+}

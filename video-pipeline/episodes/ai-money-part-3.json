@@ -1,0 +1,79 @@
+{
+ "name": "ai-money-part-3",
+ "layout": "whiteboard",
+ "series": "AI money · part 3",
+ "sweater": "black_coin",
+ "speed": 1.12,
+ "sfx": true,
+ "total": 5,
+ "serious_lines": [
+  6
+ ],
+ "sources": "",
+ "footer": "Not financial advice. Results vary.",
+ "lines": [
+  {
+   "say": "Five ways to make money with A I that most people skip. And number five? Almost nobody knows it.",
+   "show": "5 ways to make money with AI that most people skip. And #5? Almost nobody knows it.",
+   "chip": "AI MONEY · PART 3",
+   "board": "title5",
+   "color": "accent"
+  },
+  {
+   "say": "Number one: resume rewrites. A I drafts, you polish, and you charge per resume.",
+   "show": "#1: Resume rewrites. AI drafts, you polish, and you charge per resume.",
+   "chip": "RESUME REWRITES",
+   "board": "resume",
+   "color": "accent",
+   "num": 1
+  },
+  {
+   "say": "Number two: product photos. A I cleans up pictures for small online shops.",
+   "show": "#2: Product photos. AI cleans up pictures for small online shops.",
+   "chip": "PRODUCT PHOTOS",
+   "board": "photos",
+   "color": "accent",
+   "num": 2
+  },
+  {
+   "say": "Number three: digital templates. Design planners and checklists with A I, and sell them. Just check each site's A I rules.",
+   "show": "#3: Digital templates. Design planners and checklists with AI, and sell them. Just check each site's AI rules.",
+   "chip": "DIGITAL TEMPLATES",
+   "board": "templates",
+   "color": "accent",
+   "num": 3
+  },
+  {
+   "say": "Number four: subtitles. A I drafts captions, you fix them, and creators pay.",
+   "show": "#4: Subtitles. AI drafts captions, you fix them, and creators pay.",
+   "chip": "SUBTITLES",
+   "board": "subtitles",
+   "color": "accent",
+   "num": 4
+  },
+  {
+   "say": "And number five: A I training jobs. Companies pay people to rate and correct A I answers.",
+   "show": "And #5: AI training jobs. Companies pay people to rate and correct AI answers.",
+   "chip": "AI TRAINING JOBS",
+   "board": "training",
+   "color": "accent",
+   "num": 5
+  },
+  {
+   "say": "But warning: a real job never makes you pay to start. Money upfront means scam.",
+   "show": "But warning: a real job never makes you pay to start. Money upfront = scam.",
+   "chip": "SCAM ALERT",
+   "board": "scam",
+   "color": "red",
+   "shake": true,
+   "shake_at": 1.3
+  },
+  {
+   "say": "So which one would you try? Comment below, and follow for part four.",
+   "show": "So which one would you try? Comment below, and follow for part 4.",
+   "chip": "YOUR TURN",
+   "board": "outro4",
+   "color": "accent"
+  }
+ ]
+}
