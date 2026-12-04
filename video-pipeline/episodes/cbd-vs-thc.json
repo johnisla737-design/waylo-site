@@ -1,0 +1,83 @@
+{
+ "name": "cbd-vs-thc",
+ "sweater": "teal_turtle",
+ "sources": "FDA; Bonn-Miller et al. 2017 (JAMA)",
+ "lines": [
+  {
+   "say": "C B D versus T H C. Same plant, very different effects.",
+   "show": "CBD vs. THC. Same plant, very different effects.",
+   "chip": "CBD VS THC",
+   "pills": [],
+   "color": "accent"
+  },
+  {
+   "say": "T H C is what gets you high. It plugs straight into your brain's C B 1 receptors.",
+   "show": "THC is what gets you high. It plugs straight into your brain's CB1 receptors.",
+   "chip": "THC",
+   "pills": [
+    "the part that gets you high",
+    "binds CB1 receptors"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "C B D doesn't get you high. It works on the same system, but in a different way.",
+   "show": "CBD doesn't get you high. It works on the same system, but in a different way.",
+   "chip": "CBD",
+   "pills": [
+    "no high",
+    "same system, different action"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "C B D is even in an F D A approved medicine, for certain kinds of seizures.",
+   "show": "CBD is even in an FDA-approved medicine, for certain kinds of seizures.",
+   "chip": "THE MEDICINE",
+   "pills": [
+    "FDA-approved: Epidiolex",
+    "for rare seizure disorders"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "But here's the catch. One study found about seven in ten C B D products sold online were mislabeled, and some had T H C in them.",
+   "show": "But here's the catch. One study found about 7 in 10 CBD products sold online were mislabeled, and some had THC in them.",
+   "chip": "THE CATCH",
+   "pills": [
+    "~7 in 10 mislabeled",
+    "some contained THC"
+   ],
+   "color": "warn"
+  },
+  {
+   "say": "So a C B D product could still make you fail a drug test.",
+   "show": "So a CBD product could still make you fail a drug test.",
+   "chip": "DRUG TESTS",
+   "pills": [
+    "trace THC can show up"
+   ],
+   "color": "warn"
+  },
+  {
+   "say": "And C B D can interact with medications, like blood thinners. So check with a doctor first.",
+   "show": "And CBD can interact with medications, like blood thinners. So check with a doctor first.",
+   "chip": "YOUR MEDS",
+   "pills": [
+    "can interact with blood thinners",
+    "ask a doctor first"
+   ],
+   "color": "warn"
+  },
+  {
+   "say": "Like and follow for part seven, and drop your questions in the comments.",
+   "show": "Like and follow for part 7, and drop your questions in the comments.",
+   "chip": "PART 7 COMING",
+   "pills": [
+    "like + follow for part 7"
+   ],
+   "color": "accent"
+  }
+ ],
+ "speed": 1.12
+}
