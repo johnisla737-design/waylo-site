@@ -1,0 +1,234 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const PHOTO = location.search.includes('photo');
+const Q = new URLSearchParams(location.search);
+const W = PHOTO ? +(Q.get('w') || 832) : 1080, Hh = PHOTO ? +(Q.get('h') || 608) : 800;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, Hh);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.95;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(PHOTO ? 0xdfe8f2 : 0x000000, PHOTO ? 1 : 0);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.15);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff6ea, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.radius = 4;
+sun.shadow.bias = -0.0004;
+scene.add(sun); scene.add(sun.target);
+
+const camera = new THREE.PerspectiveCamera(PHOTO ? 32 : 26, W / Hh, 0.1, 500);
+let composer = null, bokeh = null;
+if (PHOTO) {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bokeh = new BokehPass(scene, camera, { focus: 20, aperture: 0.0025, maxblur: 0.009 });
+  composer.addPass(bokeh);
+  composer.addPass(new OutputPass());
+}
+
+const BH = 1.2, PH = 0.4, GAP = 0.035;
+const geomCache = {};
+function brickGeom(L, h) {
+  const k = L + ':' + h;
+  if (!geomCache[k]) geomCache[k] = new RoundedBoxGeometry(L - GAP, h - GAP, 1 - GAP, 3, 0.05);
+  return geomCache[k];
+}
+const studGeom = new THREE.CylinderGeometry(0.3, 0.3, 0.18, 28);
+studGeom.translate(0, 0.09, 0);
+
+function plastic(hex) {
+  return new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.32, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.12, specularIntensity: 0.5 });
+}
+const matCache = {};
+function mat(hex) { if (!matCache[hex]) matCache[hex] = plastic(hex); return matCache[hex]; }
+
+let group = new THREE.Group(); scene.add(group);
+
+// ---------- minifigure ----------
+function faceTex() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const g = c.getContext('2d'); g.fillStyle = '#f2cd37'; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = '#1b1b1b';
+  // front of the cylinder is at u=0.25 (three.js cylinder seam at back)
+  const fx = 128 + 0;
+  g.beginPath(); g.ellipse(fx - 22, 52, 7, 10, 0, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(fx + 22, 52, 7, 10, 0, 0, 7); g.fill();
+  g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath(); g.arc(fx, 66, 26, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.moveTo(fx - 32, 30); g.lineTo(fx - 12, 34); g.moveTo(fx + 32, 30); g.lineTo(fx + 12, 34); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.offset.x = 0.25; t.wrapS = THREE.RepeatWrapping; return t;
+}
+const FACE = faceTex();
+const YEL = 0xf2cd37;
+function rbox(w, h, d, r) { return new RoundedBoxGeometry(w, h, d, 3, r); }
+function makeFig(torsoHex, legHex, hairHex) {
+  const root = new THREE.Group();
+  const P = (hex) => mat(hex);
+  // legs (pivot at hip, height 1.55)
+  const legs = [];
+  for (const sx of [-0.48, 0.48]) {
+    const piv = new THREE.Group(); piv.position.set(sx, 1.62, 0);
+    const leg = new THREE.Mesh(rbox(0.9, 1.25, 0.95, 0.06), P(legHex)); leg.position.set(0, -0.62, 0);
+    const foot = new THREE.Mesh(rbox(0.9, 0.32, 1.25, 0.05), P(legHex)); foot.position.set(0, -1.46, 0.14);
+    piv.add(leg, foot); root.add(piv); legs.push(piv);
+  }
+  const hip = new THREE.Mesh(rbox(1.9, 0.38, 0.95, 0.06), P(legHex)); hip.position.y = 1.78; root.add(hip);
+  // torso: trapezoid
+  const tg = new THREE.CylinderGeometry(0.72, 1.0, 1.6, 4, 1); tg.rotateY(Math.PI / 4); tg.scale(1, 1, 0.62 / 0.85);
+  const torso = new THREE.Mesh(tg, P(torsoHex)); torso.position.y = 2.77; root.add(torso);
+  // tie / shirt detail
+  const shirt = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.1), P(0xf4f4f4)); shirt.position.set(0, 2.9, 0.47); shirt.rotation.x = -0.09; root.add(shirt);
+  const tie = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.9), P(0xc91a09)); tie.position.set(0, 2.88, 0.485); tie.rotation.x = -0.09; root.add(tie);
+  // arms
+  const arms = [];
+  for (const sx of [-1, 1]) {
+    const piv = new THREE.Group(); piv.position.set(sx * 0.86, 3.38, 0); piv.rotation.z = sx * 0.12;
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.25, 1.2, 16), P(torsoHex)); arm.position.set(sx * 0.1, -0.55, 0.12); arm.rotation.x = 0.25;
+    const hand = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.09, 10, 18, Math.PI * 1.5), P(YEL)); hand.position.set(sx * 0.1, -1.22, 0.3); hand.rotation.set(Math.PI / 2, 0, 0);
+    piv.add(arm, hand); root.add(piv); arms.push(piv);
+  }
+  // neck + head + hair
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.16, 16), P(YEL)); neck.position.y = 3.65; root.add(neck);
+  const headM = new THREE.MeshPhysicalMaterial({ map: FACE, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.12 });
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.0, 36), [headM, P(YEL), P(YEL)]); head.position.y = 4.23; root.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.68, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), P(hairHex)); hair.position.y = 4.55; hair.scale.set(1, 0.75, 1); root.add(hair);
+  const fringe = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.35, 36, 1, true, Math.PI * 0.6, Math.PI * 1.8), P(hairHex)); fringe.position.y = 4.55; root.add(fringe);
+  root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return { root, legs, arms };
+}
+const figCache = {};
+// fig: {x, z, rot, walk (phase), pose: 'idle'|'head'|'point'|'shrug'|'run', t, torso, legs, hair}
+function placeFig(f) {
+  const k = f.torso + '/' + f.legs + '/' + f.hair;
+  if (!figCache[k]) figCache[k] = makeFig(f.torso, f.legs, f.hair);
+  const F = figCache[k];
+  F.root.position.set(f.x, PH + Math.abs(Math.sin(f.walk || 0)) * 0.12, f.z);
+  F.root.rotation.y = f.rot;
+  const sw = Math.sin(f.walk || 0) * (f.moving ? 0.6 : 0);
+  F.legs[0].rotation.x = sw; F.legs[1].rotation.x = -sw;
+  const a = f.amt || 0;
+  let la = -sw * 0.8, ra = sw * 0.8, lz = -0.12, rz = 0.12;
+  if (f.pose === 'head') { la = ra = -2.75 * a; lz = 0.55 * a - 0.12; rz = -0.55 * a + 0.12; }
+  if (f.pose === 'point') { ra = -1.5 * a; }
+  if (f.pose === 'shrug') { la = ra = -0.6 * a; lz = -0.12 - 0.9 * a; rz = 0.12 + 0.9 * a; }
+  if (f.pose === 'run') { la = -sw * 1.4; ra = sw * 1.4; }
+  if (f.pose === 'wave') { ra = -2.6 * a; rz = 0.12 + 0.35 * Math.sin((f.t || 0) * 9) * a; }
+  F.arms[0].rotation.x = la; F.arms[1].rotation.x = ra; F.arms[0].rotation.z = lz; F.arms[1].rotation.z = rz;
+  group.add(F.root);
+}
+
+let framed = false;
+
+function toHex(r, g, b) { return (r << 16) | (g << 8) | b; }
+
+window.renderFrame = function (vox, camInfo) {
+  scene.remove(group); group.traverse(o => { if (o.isInstancedMesh) o.dispose(); });
+  group = new THREE.Group(); scene.add(group);
+  const occ = new Set(vox.map(v => v[0] + ',' + v[1] + ',' + v[2]));
+  // merge settled runs along x into longer bricks (same colour, same z, same y)
+  const settled = new Map();
+  for (const v of vox) if (!v[6]) settled.set(v[0] + ',' + v[1] + ',' + v[2], v);
+  const used = new Set();
+  const bricks = [];
+  const sorted = vox.slice().sort((a, b) => a[2] - b[2] || a[1] - b[1] || a[0] - b[0]);
+  for (const v of sorted) {
+    const key = v[0] + ',' + v[1] + ',' + v[2];
+    if (used.has(key)) continue;
+    let L = 1;
+    if (!v[6] && v[2] > 0) {
+      while (L < 4) {
+        const nk = (v[0] + L) + ',' + v[1] + ',' + v[2];
+        const n = settled.get(nk);
+        if (!n || used.has(nk) || n[3] !== v[3] || n[4] !== v[4] || n[5] !== v[5]) break;
+        L++;
+      }
+    }
+    for (let i = 0; i < L; i++) used.add((v[0] + i) + ',' + v[1] + ',' + v[2]);
+    bricks.push({ x: v[0], y: v[1], z: v[2], L, hex: toHex(v[3], v[4], v[5]), drop: v[6] || 0 });
+  }
+  const byKey = {};
+  for (const b of bricks) {
+    const h = b.z === 0 ? PH : BH;
+    const k = b.L + '|' + h + '|' + b.hex;
+    (byKey[k] = byKey[k] || []).push(b);
+  }
+  const m4 = new THREE.Matrix4();
+  for (const k in byKey) {
+    const [L, h, hex] = k.split('|');
+    const list = byKey[k];
+    const im = new THREE.InstancedMesh(brickGeom(+L, +h), mat(+hex), list.length);
+    im.castShadow = true; im.receiveShadow = true;
+    list.forEach((b, i) => {
+      const yb = b.z === 0 ? PH / 2 : PH + (b.z - 1) * BH + BH / 2;
+      m4.makeTranslation(b.x + (b.L - 1) / 2, yb + b.drop * BH, b.y);
+      im.setMatrixAt(i, m4);
+    });
+    group.add(im);
+  }
+  // studs on exposed tops
+  const studs = {};
+  for (const v of vox) {
+    if (occ.has(v[0] + ',' + v[1] + ',' + (v[2] + 1))) continue;
+    const hex = toHex(v[3], v[4], v[5]);
+    (studs[hex] = studs[hex] || []).push(v);
+  }
+  for (const hex in studs) {
+    const list = studs[hex];
+    const im = new THREE.InstancedMesh(studGeom, mat(+hex), list.length);
+    im.castShadow = true; im.receiveShadow = true;
+    list.forEach((v, i) => {
+      const top = v[2] === 0 ? PH : PH + v[2] * BH;
+      m4.makeTranslation(v[0], top - GAP / 2 + (v[6] || 0) * BH, v[1]);
+      im.setMatrixAt(i, m4);
+    });
+    group.add(im);
+  }
+  for (const f of (camInfo.figs || [])) placeFig(f);
+  // camera framing (fixed per scene)
+  const { cx, cz, span, height, orbit } = camInfo;
+  const ang = Math.PI / 4 + (orbit || 0);
+  let dist = span * 2.55 + 7 + height * 0.9;
+  if (PHOTO) {
+    dist = span * 2.0 + 9 + height * 0.75;
+    camera.position.set(cx + Math.cos(ang) * dist, height * 0.4 + dist * 0.3, cz + Math.sin(ang) * dist);
+    camera.lookAt(cx, height * 0.45, cz);
+    bokeh.uniforms['focus'].value = dist * 0.92;
+  } else {
+    camera.position.set(cx + Math.cos(ang) * dist, height * 0.55 + dist * 0.62, cz + Math.sin(ang) * dist);
+    camera.lookAt(cx, height * 0.42, cz);
+  }
+  sun.position.set(cx - 12, 30, cz + 18);
+  sun.target.position.set(cx, 0, cz);
+  const s = span + 6;
+  Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 90 });
+  sun.shadow.camera.updateProjectionMatrix();
+  if (PHOTO) composer.render(); else renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script>
+</body></html>
