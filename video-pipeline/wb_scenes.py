@@ -732,6 +732,228 @@ def sc_outro():
     return [T(80, 580, "Still here?", 140, INK, "marker"), T(80, 760, "Then follow", 120, BLUE, "marker"), T(80, 900, "for more", 120, BLUE, "marker"),
             ("line", [(560, 1220), (490, 1150), (490, 1100), (530, 1060), (560, 1080), (590, 1060), (630, 1100), (630, 1150), (560, 1220)], RED, 10)]
 
+def ml2_title():
+    return [T(70, 560, "Day 2 of the", 110, INK, "marker"),
+            T(70, 710, "LOCKOUT", 190, RED, "marker"),
+            T(70, 940, "...and it's", 90, BLUE, "marker"), T(70, 1060, "getting ugly", 90, BLUE, "marker"),
+            *padlock(860, 1010, 0.9),
+            ("line", [(820, 1050), (850, 1080), (835, 1110), (865, 1140)], INK, 6)]
+
+def ml2_bully():
+    out = heading("The union fires back")
+    out += [T(80, 720, "\u201c", 220, (170, 170, 180), "marker"),
+            T(160, 800, "bully", 150, RED, "marker"), T(160, 960, "and break", 120, RED, "marker"),
+            T(80, 1160, "- Bruce Meyer, players union", 58, INK)]
+    return out
+
+def ml2_cap():
+    out = heading("MLB's offer: a cap")
+    out += [rect(100, 800, 470, 1080),
+            ("line", [(80, 840), (490, 840)], RED, 10), T(100, 666, "$258M cap", 60, RED, "marker"),
+            ("line", [(140, 1060), (140, 950), (210, 950), (210, 1060)], BLUE, 7),
+            ("line", [(250, 1060), (250, 890), (320, 890), (320, 1060)], BLUE, 7),
+            ("line", [(360, 1060), (360, 860), (430, 860), (430, 1060)], BLUE, 7),
+            T(540, 790, "starts in", 64, INK), T(540, 860, "2028", 100, RED, "marker"),
+            T(540, 1000, "MLB says it", 58, INK), T(540, 1060, "helps small", 58, GREEN), T(540, 1120, "markets", 58, GREEN)]
+    return out
+
+def ml2_fifteen():
+    out = heading("Free agency limit")
+    out += [ellipse(260, 920, 160, 160, INK, 9), ("line", [(260, 920), (260, 760)], INK, 7),
+            ("line", [(260, 920), (395, 835)], INK, 7), T(285, 780, "15%", 52, RED, "marker"),
+            T(480, 780, "max offer =", 66, INK), T(480, 860, "15% of payroll", 66, RED, "marker"),
+            T(80, 1120, "35 deals this winter", 66, INK), T(80, 1195, "wouldn't be allowed", 66, RED, "marker")]
+    return out
+
+def ml2_lawsuit():
+    out = heading("The lawsuit")
+    out += [rect(130, 800, 390, 900), ("line", [(260, 900), (260, 1060)], INK, 14),
+            rect(120, 1060, 400, 1100), *arrow(420, 780, 360, 830, ORANGE, 8),
+            T(480, 790, "MLB sued", 80, INK, "marker"), T(480, 880, "the union", 80, INK, "marker"),
+            T(480, 1000, "Meyer:", 64, INK), T(480, 1070, "\"a tantrum\"", 76, RED, "marker")]
+    return out
+
+def ml2_freeze():
+    out = heading("Right now")
+    for x, lab, c in ((220, "teams", BLUE), (760, "players", RED)):
+        out += [ellipse(x, 800, 50, 50, INK, 8), ("line", [(x, 850), (x, 970)], INK, 8),
+                ("line", [(x - 60, 900), (x + 60, 900)], INK, 8), ("line", [(x - 50, 1050), (x, 970), (x + 50, 1050)], INK, 8),
+                T(x - 70, 1070, lab, 60, c, "marker")]
+    out += [("line", [(490, 740), (490, 1080)], RED, 14), ("line", [(440, 860), (540, 960)], RED, 10), ("line", [(540, 860), (440, 960)], RED, 10),
+            T(80, 1180, "can't talk + no new talks yet", 58, INK)]
+    return out
+
+def ml2_outro():
+    return [T(80, 580, "Owners or", 140, BLUE, "marker"), T(80, 740, "players?", 150, RED, "marker"),
+            *bubble("comment!", INK, 1070)]
+
+def ep_title():
+    return [T(70, 545, "THE EPSTEIN FILES", 84, RED, "marker")]
+
+def ep_who():
+    return [T(70, 545, "Who was he?", 96, INK, "marker")]
+
+def ep_files():
+    out = heading("What are the files?")
+    for i in range(3):
+        x, y = 110 + i * 40, 760 + i * 40
+        out += [rect(x, y, x + 300, y + 230, ORANGE if i == 2 else (170, 140, 90), 8)]
+    out += [T(220, 900, "FILES", 70, RED, "marker"),
+            T(560, 770, "government", 64, INK), T(560, 840, "records from", 64, INK), T(560, 910, "investigating", 64, INK), T(560, 980, "him", 64, INK),
+            T(80, 1140, "who else was involved?", 70, BLUE, "marker")]
+    return out
+
+def ep_blackout():
+    out = heading("Last year's law")
+    out += [rect(140, 740, 500, 1100)]
+    for k in range(6):
+        y = 790 + k * 50
+        if k in (1, 2, 4):
+            out += [("line", [(180, y), (460, y)], INK, 30)]
+        else:
+            out += [("line", [(180, y), (420 - (k % 2) * 60, y)], (140, 140, 150), 6)]
+    out += [T(570, 800, "files", 70, INK), T(570, 870, "released...", 70, INK),
+            T(570, 980, "but heavily", 66, RED), T(570, 1050, "blacked out", 70, RED, "marker")]
+    return out
+
+def ep_votes():
+    out = heading("This week's votes")
+    out += [T(90, 760, "House", 80, INK, "marker"), T(470, 740, "419 - 4", 130, GREEN, "marker"),
+            ("line", [(80, 920), (1000, 920)], (190, 190, 196), 5),
+            T(90, 980, "Senate", 80, INK, "marker"), T(470, 970, "unanimous", 100, GREEN, "marker"),
+            T(80, 1170, "almost nobody voted no", 66, BLUE)]
+    return out
+
+def ep_bill():
+    out = heading("What the bill does")
+    items = [("survivors, states +", "Congress can sue the DOJ"), ("prosecutors get", "unredacted records"), ("every redaction needs", "a written reason")]
+    for i, (a, b) in enumerate(items):
+        y = 740 + i * 150
+        out += [check(80, y + 50, 0.7), T(180, y, a, 58, INK), T(180, y + 62, b, 58, BLUE)]
+    return out
+
+def ep_next():
+    out = heading("What happens next")
+    out += [rect(120, 900, 560, 1060), ("line", [(170, 940), (480, 940)], (150, 150, 160), 5), ("line", [(170, 980), (420, 980)], (150, 150, 160), 5),
+            ("line", [(420, 1040), (520, 860)], INK, 9),
+            T(640, 760, "sign it?", 76, GREEN, "marker"), T(640, 870, "or veto?", 76, RED, "marker"),
+            T(80, 1130, "a veto can be overridden", 64, INK), T(80, 1200, "with a 2/3 vote", 64, BLUE)]
+    return out
+
+def ep_outro():
+    return [T(80, 580, "Should every", 120, INK, "marker"), T(80, 720, "file be public?", 110, RED, "marker"),
+            *bubble("comment!", BLUE, 1070)]
+
+def mc_title():
+    return [T(70, 545, "SIR MICHAEL CAINE", 82, INK, "marker")]
+
+def mc_roots():
+    out = heading("Where he started")
+    out += [T(80, 720, "Maurice", 90, INK, "marker"), T(80, 830, "Micklewhite", 90, INK, "marker"),
+            *arrow(560, 820, 690, 820, ORANGE, 9),
+            T(720, 760, "Michael", 74, BLUE, "marker"), T(720, 850, "Caine", 90, BLUE, "marker"),
+            T(80, 1000, "working-class London, 1933", 62, INK),
+            T(80, 1080, "kept his Cockney accent", 62, RED)]
+    return out
+
+def mc_oscars():
+    out = heading("Two Oscars")
+    for i, (x, film) in enumerate(((230, "Hannah and"), (690, "Cider House"))):
+        out += [ellipse(x, 760, 34, 34, ORANGE, 8),
+                ("line", [(x - 30, 800), (x - 20, 960), (x + 20, 960), (x + 30, 800)], ORANGE, 8),
+                rect(x - 70, 960, x + 70, 1010, ORANGE, 8)]
+    out += [T(110, 1040, "Hannah and", 54, INK), T(110, 1095, "Her Sisters", 54, INK),
+            T(570, 1040, "The Cider", 54, INK), T(570, 1095, "House Rules", 54, INK),
+            T(80, 1180, "+ knighted in 2000", 66, BLUE, "marker")]
+    return out
+
+def mc_alfred():
+    out = heading("To a new generation...")
+    out += [("line", [(150, 1060), (160, 860), (220, 800), (300, 780), (380, 800), (440, 860), (450, 1060)], INK, 9),
+            ("line", [(260, 870), (300, 900), (340, 870)], INK, 8),
+            ("line", [(250, 900), (300, 1060), (350, 900)], INK, 7),
+            T(560, 800, "ALFRED", 110, INK, "marker"), T(560, 940, "Batman's butler", 60, BLUE),
+            T(80, 1140, "+ Interstellar, Inception", 64, INK)]
+    return out
+
+def mc_career():
+    return [T(70, 600, "130+", 220, BLUE, "marker"), T(70, 850, "movies", 120, INK, "marker"),
+            T(70, 1030, "across 8 decades", 80, INK),
+            ("line", [(70, 1170), (960, 1170)], ORANGE, 8)]
+
+def mc_end():
+    out = [T(70, 600, "1933 - 2026", 120, INK, "marker"),
+           T(70, 800, "died at home", 74, INK), T(70, 880, "in London,", 74, INK), T(70, 960, "surrounded by family", 74, INK)]
+    for k in range(4):
+        x = 820 + 40 * math.cos(k * math.pi / 2); y = 860 + 40 * math.sin(k * math.pi / 2)
+    out += [rect(860, 880, 940, 1100, ORANGE, 8), ("line", [(900, 880), (900, 840)], INK, 5), ellipse(900, 805, 20, 34, ORANGE, 7)]
+    return out
+
+def mc_outro():
+    return [T(80, 580, "Your favorite", 120, INK, "marker"), T(80, 720, "Caine movie?", 120, BLUE, "marker"),
+            *bubble("comment!", RED, 1070)]
+
+def skyline(x0, base, c=INK):
+    out = []
+    for i, (w, h) in enumerate([(70, 160), (90, 240), (60, 120), (100, 300), (70, 180), (80, 220)]):
+        x = x0 + sum(ww for ww, _ in [(70, 160), (90, 240), (60, 120), (100, 300), (70, 180), (80, 220)][:i]) + i * 10
+        out.append(rect(x, base - h, x + w, base, c, 7))
+    return out
+
+def lc_title():
+    return [T(70, 560, "The lockout", 130, INK, "marker"), T(70, 710, "hits YOUR city", 120, RED, "marker"),
+            *skyline(120, 1180), ellipse(860, 1090, 95, 95, GREEN, 9), T(826, 1012, "$", 130, GREEN, "marker"),
+            ("line", [(900, 1010), (870, 1060), (900, 1100), (870, 1160)], RED, 8)]
+
+def lc_spring():
+    out = heading("Spring training")
+    out += [("line", [(110, 760), (330, 760), (330, 1000), (240, 1040), (110, 1000), (110, 760)], INK, 8),
+            T(140, 830, "AZ", 90, ORANGE, "marker"),
+            ("line", [(560, 770), (800, 770), (840, 820), (880, 940), (920, 1060), (880, 1100), (830, 1040), (790, 930), (740, 860), (560, 840), (560, 770)], INK, 8),
+            T(580, 680, "FL", 90, BLUE, "marker"),
+            T(80, 1150, "all 30 teams, every February", 64, INK)]
+    return out
+
+def lc_money():
+    return [T(70, 560, "Arizona, last spring:", 90, INK, "marker"),
+            T(70, 720, "$800M", 240, GREEN, "marker"),
+            T(70, 990, "in economic activity", 76, INK),
+            T(80, 1150, "per Arizona State University", 58, BLUE)]
+
+def lc_hotels():
+    out = heading("Who's counting on it")
+    out += [rect(110, 760, 380, 1090), T(150, 780, "HOTEL", 64, INK, "marker")]
+    for r in range(3):
+        for c in range(3):
+            out.append(rect(140 + c * 80, 870 + r * 70, 190 + c * 80, 910 + r * 70, BLUE, 5))
+    out += [("line", [(500, 1090), (500, 860), (620, 760), (740, 860), (740, 1090)], INK, 8),
+            T(530, 900, "BAR", 64, RED, "marker"),
+            ellipse(880, 980, 70, 70, ORANGE, 8), ("line", [(820, 980), (940, 980)], ORANGE, 6),
+            T(80, 1150, "their busiest weeks of the year", 62, RED)]
+    return out
+
+def lc_workers():
+    out = heading("Hit the hardest")
+    for x in (220, 540, 860):
+        out += [ellipse(x, 790, 45, 45, INK, 8), ("line", [(x, 835), (x, 960)], INK, 8),
+                ("line", [(x - 60, 890), (x + 60, 890)], INK, 8), ("line", [(x - 45, 1040), (x, 960), (x + 45, 1040)], INK, 8)]
+    out += [rect(170, 880, 270, 920, ORANGE, 6), T(150, 1060, "vendors", 52, INK), T(475, 1060, "ushers", 52, INK), T(790, 1060, "parking", 52, INK),
+            T(80, 1160, "no games = no paycheck", 70, RED, "marker")]
+    return out
+
+def lc_city():
+    out = heading("If games get canceled")
+    out += [("line", [(100, 1060), (140, 860), (480, 860), (520, 1060)], INK, 8), ("line", [(100, 1060), (520, 1060)], INK, 8),
+            ("line", [(160, 960), (460, 960)], INK, 5),
+            T(170, 760, "dark stadium", 52, INK),
+            rect(620, 800, 940, 1060), rect(680, 860, 880, 940, RED, 7), T(695, 865, "CLOSED", 50, RED, "marker"),
+            T(80, 1150, "lost shifts + lost sales", 70, RED, "marker")]
+    return out
+
+def lc_outro():
+    return [T(80, 580, "Is there a team", 110, INK, "marker"), T(80, 710, "in your city?", 120, BLUE, "marker"),
+            *bubble("comment!", RED, 1070)]
+
 SCENES = {"title": title, "skill": skill, "portfolio": portfolio, "find": find, "pitch": pitch,
           "price": price, "check": check_work, "outro": outro,
           "title5": title5, "resume": resume, "photos": photos, "templates": templates,
@@ -753,3 +975,248 @@ def midcta():
             *arrow(760, 760, 900, 600, ORANGE, 10),
             T(80, 1160, "okay, back to it...", 66, INK)]
 SCENES["midcta"] = midcta
+SCENES.update({"ml2_title": ml2_title, "ml2_bully": ml2_bully, "ml2_cap": ml2_cap, "ml2_fifteen": ml2_fifteen, "ml2_lawsuit": ml2_lawsuit, "ml2_freeze": ml2_freeze, "ml2_outro": ml2_outro})
+SCENES.update({"ep_title": ep_title, "ep_who": ep_who, "ep_files": ep_files, "ep_blackout": ep_blackout, "ep_votes": ep_votes, "ep_bill": ep_bill, "ep_next": ep_next, "ep_outro": ep_outro})
+SCENES.update({"mc_title": mc_title, "mc_roots": mc_roots, "mc_oscars": mc_oscars, "mc_alfred": mc_alfred, "mc_career": mc_career, "mc_end": mc_end, "mc_outro": mc_outro})
+SCENES.update({"lc_title": lc_title, "lc_spring": lc_spring, "lc_money": lc_money, "lc_hotels": lc_hotels, "lc_workers": lc_workers, "lc_city": lc_city, "lc_outro": lc_outro})
+
+# ---- Week of Dec 1, 2026 ----
+GRAY = (150, 150, 160)
+def bd_title():
+    return [T(70, 545, "WARREN BUFFETT", 92, INK, "marker")]
+def bd_date():
+    out = heading("What happened")
+    out += [rect(110, 740, 470, 1080), ("line", [(110, 820), (470, 820)], RED, 9), T(170, 745, "DEC", 64, RED, "marker"),
+            T(205, 860, "1", 170, INK, "marker"),
+            T(560, 800, "died", 80, INK, "marker"), T(560, 890, "peacefully", 70, INK), T(560, 980, "at 96", 100, BLUE, "marker"),
+            T(80, 1160, "announced by Berkshire Hathaway", 58, INK)]
+    return out
+def bd_growth():
+    out = heading("What he built")
+    out += [rect(100, 940, 330, 1100, GRAY, 8), T(120, 980, "textile", 52, GRAY), T(120, 1030, "mill", 52, GRAY),
+            *arrow(370, 1010, 560, 860, GREEN, 10),
+            T(590, 740, "$1.2", 130, GREEN, "marker"), T(590, 890, "TRILLION", 90, GREEN, "marker"),
+            T(80, 1160, "from failing mill to giant", 62, INK)]
+    return out
+def bd_abel():
+    out = heading("Who's in charge now")
+    out += [ellipse(260, 860, 90, 90, INK, 9), ("line", [(130, 1080), (160, 980), (360, 980), (390, 1080)], INK, 9),
+            T(160, 1100, "Greg Abel", 66, BLUE, "marker"),
+            T(560, 780, "CEO since", 70, INK), T(560, 860, "Jan 1, 2026", 80, RED, "marker"),
+            check(600, 1020, 1.0)]
+    return out
+def bd_family():
+    out = heading("What changes?")
+    out += [T(80, 740, "Chairman:", 70, INK), T(420, 740, "Howard Buffett", 70, BLUE, "marker"),
+            T(80, 880, "Portfolio:", 70, INK), T(420, 880, "may shift", 76, ORANGE, "marker"),
+            *arrow(430, 1040, 700, 1040, ORANGE, 9), ("line", [(140, 1010), (220, 1060), (300, 990), (380, 1040)], GREEN, 9)]
+    return out
+def bd_pledge():
+    out = heading("His fortune")
+    out += [ellipse(300, 920, 170, 170, GREEN, 10), T(220, 830, "$", 180, GREEN, "marker"),
+            *arrow(500, 920, 700, 920, INK, 9),
+            T(720, 820, "99%+", 110, RED, "marker"), T(720, 960, "to charity", 62, INK),
+            T(80, 1160, "he pledged to give it away", 62, BLUE)]
+    return out
+def bd_outro():
+    return [T(80, 580, "Best Buffett", 120, INK, "marker"), T(80, 730, "lesson?", 140, BLUE, "marker"), *bubble("comment!", GREEN, 1070)]
+
+def chip(cx, cy, s=1.0, c=GREEN):
+    out = [rect(cx - 110 * s, cy - 110 * s, cx + 110 * s, cy + 110 * s, c, 9), rect(cx - 50 * s, cy - 50 * s, cx + 50 * s, cy + 50 * s, c, 7)]
+    for k in range(4):
+        o = (-75 + k * 50) * s
+        out += [("line", [(cx + o, cy - 110 * s), (cx + o, cy - 150 * s)], c, 7), ("line", [(cx + o, cy + 110 * s), (cx + o, cy + 150 * s)], c, 7),
+                ("line", [(cx - 110 * s, cy + o), (cx - 150 * s, cy + o)], c, 7), ("line", [(cx + 110 * s, cy + o), (cx + 150 * s, cy + o)], c, 7)]
+    return out
+def jh_title():
+    return [T(70, 560, "11 HOURS", 170, RED, "marker"), T(70, 760, "of questions", 100, INK, "marker"),
+            *chip(820, 1050, 1.0), T(70, 940, "Nvidia's CEO", 80, BLUE, "marker"), T(70, 1040, "vs. Congress", 80, BLUE, "marker")]
+def jh_who():
+    out = heading("Who testified")
+    out += [ellipse(260, 860, 90, 90, INK, 9), ("line", [(130, 1080), (160, 980), (360, 980), (390, 1080)], INK, 9),
+            T(150, 1100, "Jensen Huang", 60, BLUE, "marker"),
+            T(560, 760, "2 House", 76, INK, "marker"), T(560, 850, "committees", 76, INK, "marker"),
+            T(560, 960, "closed doors", 66, RED), T(560, 1030, "Dec 1", 70, INK)]
+    return out
+def jh_smuggle():
+    out = heading("Question 1")
+    out += [*chip(230, 900, 0.7), *arrow(360, 900, 640, 900, RED, 10),
+            T(670, 840, "CHINA", 100, RED, "marker"), T(420, 820, "?", 90, RED, "marker"),
+            T(80, 1140, "were chips smuggled there?", 64, INK)]
+    return out
+def jh_alice():
+    out = heading("Question 2")
+    out += [ellipse(240, 860, 80, 80, INK, 9), ("line", [(130, 1060), (160, 960), (320, 960), (350, 1060)], INK, 9),
+            T(120, 1080, "Alice Huang", 58, ORANGE, "marker"),
+            T(520, 780, "how did", 70, INK), T(520, 860, "they meet?", 76, ORANGE, "marker"),
+            T(520, 980, "\"sales team\"", 70, BLUE)]
+    return out
+def jh_recall():
+    out = heading("The transcript")
+    out += [rect(100, 740, 470, 1100), *[("line", [(140, 800 + k * 55), (430 - (k % 2) * 60, 800 + k * 55)], GRAY, 6) for k in range(6)],
+            T(540, 760, "\"I don't", 76, INK, "marker"), T(540, 850, "recall\"", 76, INK, "marker"),
+            T(540, 960, "130+", 130, RED, "marker"), T(540, 1110, "times", 66, RED)]
+    return out
+def jh_rules():
+    out = heading("Both sides")
+    out += [T(80, 760, "Huang:", 70, BLUE, "marker"), T(360, 760, "we follow the rules", 58, INK), check(860, 760, 0.8),
+            T(80, 920, "Congress:", 70, RED, "marker"), T(470, 920, "no real answers", 58, INK),
+            ("line", [(860, 900), (940, 980)], RED, 10), ("line", [(940, 900), (860, 980)], RED, 10)]
+    return out
+def jh_outro():
+    return [T(80, 580, "Round 2:", 120, INK, "marker"), T(80, 730, "Dec 10", 150, RED, "marker"), *bubble("buy it?", BLUE, 1070)]
+
+def il_title():
+    return [T(70, 560, "Is Netanyahu", 120, INK, "marker"), T(70, 720, "OUT?", 200, RED, "marker"),
+            rect(620, 900, 960, 1200, BLUE, 9), ("line", [(620, 960), (960, 960)], BLUE, 7), ("line", [(620, 1140), (960, 1140)], BLUE, 7),
+            T(80, 1000, "Israel's leader", 70, BLUE), T(80, 1080, "could be replaced", 70, BLUE)]
+def il_who():
+    out = heading("The challenger")
+    out += [ellipse(260, 860, 90, 90, INK, 9), ("line", [(130, 1080), (160, 980), (360, 980), (390, 1080)], INK, 9),
+            T(140, 1100, "Gadi Eisenkot", 58, BLUE, "marker"),
+            T(560, 760, "former", 70, INK), T(560, 840, "army chief", 76, INK, "marker"),
+            T(560, 960, "\"emergency", 66, RED), T(560, 1030, "government\"", 66, RED)]
+    return out
+def il_vote():
+    out = heading("The vote")
+    out += [rect(120, 760, 480, 1040, INK, 9), T(170, 860, "Knesset", 80, BLUE, "marker"),
+            T(560, 780, "approve =", 70, INK), T(560, 870, "new PM", 100, GREEN, "marker"),
+            T(80, 1140, "vote expected this week", 64, RED)]
+    return out
+def il_arab():
+    out = heading("The catch")
+    out += [ellipse(300, 920, 170, 140, ORANGE, 9), T(180, 870, "votes", 80, ORANGE, "marker"),
+            T(560, 780, "relies on", 70, INK), T(540, 860, "Arab-majority", 58, BLUE, "marker"), T(540, 930, "parties", 58, BLUE, "marker"),
+            T(80, 1140, "controversial in Israel", 64, RED)]
+    return out
+def il_offer():
+    out = heading("Netanyahu's offer")
+    out += [ellipse(300, 920, 150, 150, INK, 9), *arrow(300, 770, 430, 840, BLUE, 8), *arrow(300, 1070, 170, 1000, BLUE, 8),
+            T(560, 800, "share power", 76, BLUE, "marker"), T(560, 900, "& take turns", 70, INK),
+            T(560, 1000, "as PM", 70, INK)]
+    return out
+def il_likud():
+    out = heading("Likud says...")
+    out += [T(80, 760, "“", 220, (170, 170, 180), "marker"),
+            T(160, 820, "minority", 110, RED, "marker"), T(160, 960, "government\"", 100, RED, "marker")]
+    return out
+def il_outro():
+    return [T(80, 580, "Will it", 140, INK, "marker"), T(80, 740, "pass?", 160, BLUE, "marker"), *bubble("comment!", RED, 1070)]
+
+def fh_title():
+    return [T(70, 560, "First military", 110, INK, "marker"), T(70, 700, "execution", 140, RED, "marker"),
+            T(70, 880, "in decades", 110, INK, "marker"), T(70, 1060, "by firing squad", 80, BLUE)]
+def fh_who():
+    out = heading("Who was it?")
+    out += [ellipse(260, 860, 90, 90, INK, 9), ("line", [(130, 1080), (160, 980), (360, 980), (390, 1080)], INK, 9),
+            T(150, 1100, "Nidal Hasan", 62, INK, "marker"),
+            T(560, 780, "former", 70, INK), T(560, 860, "Army", 80, BLUE, "marker"), T(560, 950, "psychiatrist", 70, BLUE, "marker")]
+    return out
+def fh_2009():
+    out = heading("2009: Fort Hood, Texas")
+    out += [T(80, 760, "13", 220, RED, "marker"), T(330, 820, "killed", 80, INK, "marker"),
+            T(80, 1000, "32", 160, ORANGE, "marker"), T(330, 1030, "wounded", 80, INK, "marker")]
+    return out
+def fh_trial():
+    out = heading("The case")
+    out += [T(80, 760, "2013", 110, BLUE, "marker"), *arrow(360, 810, 620, 810, INK, 9), T(650, 760, "2026", 110, RED, "marker"),
+            T(80, 920, "sentenced", 70, INK), T(650, 920, "carried out", 70, INK),
+            T(80, 1140, "13 years of appeals", 64, INK)]
+    return out
+def fh_court():
+    out = heading("Last-minute appeals")
+    out += [("line", [(150, 1060), (450, 1060)], INK, 9), *[("line", [(180 + k * 70, 1060), (180 + k * 70, 860)], INK, 8) for k in range(4)],
+            ("line", [(130, 860), (300, 760), (470, 860), (130, 860)], INK, 9),
+            T(560, 820, "Supreme", 76, INK, "marker"), T(560, 900, "Court:", 76, INK, "marker"), T(560, 1000, "denied", 90, RED, "marker")]
+    return out
+def fh_squad():
+    out = heading("Saturday, Dec 5")
+    out += [T(80, 760, "14", 220, BLUE, "marker"), T(330, 820, "soldiers", 80, INK, "marker"),
+            T(80, 1040, "at Fort Hood", 80, INK, "marker")]
+    return out
+def fh_outro():
+    return [T(80, 580, "Death penalty", 110, INK, "marker"), T(80, 720, "in the military?", 100, BLUE, "marker"), *bubble("your view", ORANGE, 1070)]
+
+def thermo(cx, cy, s=1.0, c=RED):
+    return [("line", [(cx - 30 * s, cy + 120 * s), (cx - 30 * s, cy - 180 * s), (cx, cy - 210 * s), (cx + 30 * s, cy - 180 * s), (cx + 30 * s, cy + 120 * s)], INK, 8),
+            ellipse(cx, cy + 165 * s, 60 * s, 60 * s, INK, 8), ("line", [(cx, cy + 160 * s), (cx, cy - 150 * s)], c, 22)]
+def cl_title():
+    return [T(70, 560, "Earth just", 130, INK, "marker"), T(70, 720, "passed 2°C", 150, RED, "marker"),
+            *thermo(880, 1090, 0.7), T(70, 960, "for a whole", 76, BLUE), T(70, 1040, "month", 76, BLUE)]
+def cl_number():
+    out = heading("November 2026")
+    out += [T(80, 760, "+2.05°C", 190, RED, "marker"), T(80, 1000, "vs. before factories", 66, INK),
+            T(80, 1080, "and power plants", 66, INK)]
+    return out
+def cl_record():
+    out = heading("Smashed the record")
+    out += [("line", [(120, 1100), (120, 760)], INK, 7), ("line", [(120, 1100), (900, 1100)], INK, 7)]
+    pts = [(140 + i * 35, 1050 - i * 6 - (25 if i % 3 == 0 else 0)) for i in range(20)] + [(860, 760)]
+    out += [("line", pts, BLUE, 7), ellipse(860, 760, 34, 34, RED, 8), T(560, 760, "+0.27°", 76, RED, "marker"),
+            T(80, 1160, "biggest jump since 1940", 62, INK)]
+    return out
+def cl_models():
+    out = heading("Ahead of schedule")
+    out += [T(80, 760, "expected:", 76, INK), T(460, 740, "~2034", 120, GRAY, "marker"),
+            T(80, 940, "actual:", 76, INK), T(460, 920, "2026", 120, RED, "marker"), ellipse(590, 990, 190, 90, RED, 8)]
+    return out
+def cl_nino():
+    out = heading("Why?")
+    out += [("line", [(100 + i * 20, 900 + 40 * math.sin(i * 0.5)) for i in range(20)], BLUE, 9), T(120, 960, "El Nino", 70, BLUE, "marker"),
+            T(520, 860, "+", 120, INK, "marker"),
+            T(620, 840, "long-term", 66, RED), T(620, 910, "warming", 76, RED, "marker")]
+    return out
+def cl_paris():
+    out = heading("The 2° line")
+    out += [("line", [(100, 880), (960, 880)], RED, 9), T(100, 790, "Paris climate goal", 62, RED),
+            ("line", [(120, 1080), (400, 1040), (650, 960), (880, 900)], BLUE, 8),
+            T(80, 1160, "measured over decades", 62, INK)]
+    return out
+def cl_outro():
+    return [T(80, 580, "Did November", 120, INK, "marker"), T(80, 730, "feel warm?", 140, ORANGE, "marker"), *bubble("comment!", BLUE, 1070)]
+
+def capitol(cx, cy, s=1.0, c=INK):
+    return [("line", [(cx - 220 * s, cy + 140 * s), (cx + 220 * s, cy + 140 * s)], c, 9),
+            *[("line", [(cx + (-180 + k * 72) * s, cy + 140 * s), (cx + (-180 + k * 72) * s, cy + 40 * s)], c, 8) for k in range(6)],
+            ("line", [(cx - 210 * s, cy + 30 * s), (cx + 210 * s, cy + 30 * s)], c, 9),
+            ellipse(cx, cy + 30 * s, 120 * s, 120 * s, c, 9, start=math.pi, turns=0.5), ("line", [(cx, cy - 90 * s), (cx, cy - 150 * s)], c, 8)]
+def sd_title():
+    return [T(70, 560, "SHUTDOWN", 170, RED, "marker"), T(70, 760, "this Friday?", 110, INK, "marker"), *capitol(540, 1060, 1.1)]
+def sd_deadline():
+    out = heading("The deadline")
+    out += [rect(110, 740, 470, 1080), ("line", [(110, 820), (470, 820)], RED, 9), T(170, 745, "DEC", 64, RED, "marker"),
+            T(180, 860, "11", 170, INK, "marker"),
+            T(560, 800, "funding", 76, INK, "marker"), T(560, 890, "runs out", 76, RED, "marker"), T(560, 980, "at midnight", 66, INK)]
+    return out
+def sd_bills():
+    out = heading("Spending bills passed")
+    out += [T(80, 760, "0", 240, RED, "marker"), T(300, 820, "of 12", 120, INK, "marker"),
+            T(80, 1140, "living on short-term fixes", 62, BLUE)]
+    return out
+def sd_iran():
+    out = heading("The big fight")
+    out += [T(80, 760, "Iran conflict", 90, RED, "marker"),
+            T(80, 900, "some Dems:", 62, BLUE), T(450, 900, "end it first", 62, INK),
+            T(80, 990, "some GOP:", 62, RED), T(450, 990, "keep funding it", 62, INK)]
+    return out
+def sd_effects():
+    out = heading("If there's no deal")
+    out += [T(80, 760, "Sat Dec 12:", 80, RED, "marker"), T(80, 870, "shutdown starts", 76, INK),
+            ellipse(820, 940, 110, 110, GREEN, 9), T(770, 870, "$", 120, GREEN, "marker"), ("line", [(720, 1040), (920, 840)], RED, 10),
+            T(80, 1140, "workers unpaid before Christmas", 58, INK)]
+    return out
+def sd_more():
+    out = heading("Also expiring")
+    out += [T(80, 760, "flood insurance", 80, BLUE, "marker"), T(80, 880, "highway programs", 80, BLUE, "marker"),
+            T(80, 1140, "unless Congress acts", 64, RED)]
+    return out
+def sd_outro():
+    return [T(80, 580, "Will they", 140, INK, "marker"), T(80, 740, "make it?", 150, BLUE, "marker"), *bubble("comment!", RED, 1070)]
+
+for _n in ["bd_title", "bd_date", "bd_growth", "bd_abel", "bd_family", "bd_pledge", "bd_outro",
+           "jh_title", "jh_who", "jh_smuggle", "jh_alice", "jh_recall", "jh_rules", "jh_outro",
+           "il_title", "il_who", "il_vote", "il_arab", "il_offer", "il_likud", "il_outro",
+           "fh_title", "fh_who", "fh_2009", "fh_trial", "fh_court", "fh_squad", "fh_outro",
+           "cl_title", "cl_number", "cl_record", "cl_models", "cl_nino", "cl_paris", "cl_outro",
+           "sd_title", "sd_deadline", "sd_bills", "sd_iran", "sd_effects", "sd_more", "sd_outro"]:
+    SCENES[_n] = globals()[_n]

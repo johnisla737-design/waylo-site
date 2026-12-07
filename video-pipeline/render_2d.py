@@ -60,6 +60,42 @@ elif STYLE == "xmas_tree":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (178, 30, 44), (146, 20, 34), (206, 66, 76), (50, 6, 10, 255)
 elif STYLE == "olive_phone":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (120, 124, 64), (98, 102, 48), (150, 154, 92), (36, 38, 10, 255)
+elif STYLE == "skyblue_bats":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (118, 178, 228), (92, 150, 204), (150, 200, 240), (20, 50, 80, 255)
+elif STYLE == "slate_folder":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (86, 102, 122), (66, 80, 98), (112, 128, 148), (16, 22, 32, 255)
+elif STYLE == "midnight_film":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (30, 32, 42), (20, 22, 30), (52, 56, 70), (0, 0, 4, 255)
+elif STYLE == "kelly_hotdog":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (40, 150, 84), (28, 122, 66), (72, 176, 110), (6, 40, 18, 255)
+elif STYLE == "violet_pixel":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (96, 62, 170), (76, 46, 142), (124, 90, 200), (20, 10, 50, 255)
+elif STYLE == "coral_chat":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (236, 112, 96), (208, 88, 74), (246, 146, 130), (70, 20, 14, 255)
+elif STYLE == "cobalt_play":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (48, 80, 196), (34, 62, 164), (80, 110, 220), (8, 16, 60, 255)
+elif STYLE == "peach_camera":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (242, 176, 140), (216, 148, 112), (250, 202, 172), (90, 50, 30, 255)
+elif STYLE == "forest_code":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (36, 84, 60), (26, 66, 46), (56, 110, 82), (4, 20, 10, 255)
+elif STYLE == "plum_scissors":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (126, 58, 110), (102, 42, 88), (154, 86, 138), (36, 8, 30, 255)
+elif STYLE == "aqua_hola":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (70, 190, 196), (52, 162, 170), (104, 214, 218), (10, 50, 54, 255)
+elif STYLE == "maroon_soda":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (128, 36, 48), (104, 26, 38), (156, 58, 70), (40, 8, 12, 255)
+elif STYLE == "black_chip":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (34, 36, 40), (24, 26, 30), (54, 56, 62), (0, 0, 0, 255)
+elif STYLE == "teal_ballot":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (30, 120, 124), (22, 98, 102), (52, 146, 150), (6, 36, 38, 255)
+elif STYLE == "olive_star":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (92, 98, 60), (74, 80, 46), (116, 122, 80), (24, 26, 12, 255)
+elif STYLE == "sunset_thermo":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (236, 134, 60), (210, 112, 44), (250, 160, 90), (70, 34, 10, 255)
+elif STYLE == "steel_dome":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (84, 112, 150), (66, 92, 128), (110, 138, 176), (18, 28, 44, 255)
+elif STYLE == "graphite_crash":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (70, 74, 84), (54, 58, 66), (96, 100, 112), (10, 12, 16, 255)
 elif STYLE == "navy_moon":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (40, 58, 110), (30, 44, 88), (58, 80, 138), (10, 16, 40, 255)
 else:
@@ -622,6 +658,220 @@ def draw_phone(d, gx, gy):
     d.polygon([(cx_ + 120, cy_ - 50), (cx_ + 160, cy_ - 50), (cx_ + 140, cy_ - 90)], fill=(255, 255, 220))
     _sparkles(d, gx, gy)
 
+def draw_bats(d, gx, gy):
+    OUT = (40, 26, 16)
+    WOOD, WOOD_D = (214, 160, 96), (180, 126, 70)
+    cx_, cy_ = gx, gy + 290
+    for sgn in (-1, 1):
+        a = math.radians(45 * sgn)
+        ux, uy = math.sin(a), -math.cos(a)
+        px, py = -uy, ux
+        L0, L1 = -230, 210
+        pts = []
+        for t, w in [(L0, 14), (L0 + 40, 14), (L0 + 60, 11), (0, 20), (L1 - 40, 34), (L1, 30)]:
+            pts.append((cx_ + ux * t + px * w, cy_ + uy * t + py * w))
+        for t, w in reversed([(L0, 14), (L0 + 40, 14), (L0 + 60, 11), (0, 20), (L1 - 40, 34), (L1, 30)]):
+            pts.append((cx_ + ux * t - px * w, cy_ + uy * t - py * w))
+        d.polygon(pts, fill=WOOD, outline=OUT)
+        d.line(pts + [pts[0]], fill=OUT, width=8)
+        kx, ky = cx_ + ux * (L0 - 6), cy_ + uy * (L0 - 6)
+        d.ellipse((kx - 24, ky - 24, kx + 24, ky + 24), fill=WOOD_D, outline=OUT, width=7)
+    r = 70
+    by = cy_ + 150
+    d.ellipse((cx_ - r, by - r, cx_ + r, by + r), fill=(250, 248, 240), outline=OUT, width=8)
+    d.arc((cx_ - r - 40, by - r, cx_ + r - 70, by + r), 300, 60, fill=(214, 52, 52), width=6)
+    d.arc((cx_ - r + 70, by - r, cx_ + r + 40, by + r), 120, 240, fill=(214, 52, 52), width=6)
+    for (x, y) in [(gx - 280, gy + 130), (gx + 290, gy + 140), (gx - 270, gy + 460), (gx + 290, gy + 450)]:
+        d.line([(x - 22, y), (x + 22, y)], fill=(255, 255, 230), width=8)
+        d.line([(x, y - 22), (x, y + 22)], fill=(255, 255, 230), width=8)
+
+def draw_folder(d, gx, gy):
+    OUT = (40, 32, 20)
+    TAN, TAN_D = (226, 190, 120), (198, 160, 92)
+    x0, y0, x1, y1 = gx - 200, gy + 160, gx + 200, gy + 440
+    d.polygon([(x0, y0 - 40), (x0 + 140, y0 - 40), (x0 + 170, y0), (x1, y0), (x1, y1), (x0, y1)], fill=TAN_D, outline=OUT)
+    d.rectangle((x0 + 20, y0 - 10, x1 - 20, y1 - 40), fill=(250, 250, 244))
+    for k in range(4):
+        d.line([(x0 + 50, y0 + 20 + k * 34), (x1 - 60 - (k % 2) * 60, y0 + 20 + k * 34)], fill=(150, 150, 160), width=7)
+    d.polygon([(x0, y0 + 60), (x1, y0 + 60), (x1 - 10, y1), (x0 + 10, y1)], fill=TAN, outline=OUT)
+    d.line([(x0, y0 + 60), (x1, y0 + 60), (x1 - 10, y1), (x0 + 10, y1), (x0, y0 + 60)], fill=OUT, width=9)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 64)
+    d.rounded_rectangle((gx - 110, y0 + 130, gx + 110, y0 + 210), radius=10, outline=(190, 40, 40), width=8)
+    d.text((gx - f.getlength("FILES") / 2, y0 + 136), "FILES", font=f, fill=(190, 40, 40))
+
+def draw_reel(d, gx, gy):
+    OUT = (10, 10, 14)
+    SIL, SIL_D = (196, 200, 210), (150, 156, 170)
+    cx_, cy_, r = gx, gy + 280, 175
+    d.ellipse((cx_ - r, cy_ - r, cx_ + r, cy_ + r), fill=SIL, outline=OUT, width=10)
+    d.ellipse((cx_ - r + 26, cy_ - r + 26, cx_ + r - 26, cy_ + r - 26), outline=SIL_D, width=8)
+    for k in range(6):
+        a = k * math.pi / 3
+        hx, hy = cx_ + 100 * math.cos(a), cy_ + 100 * math.sin(a)
+        d.ellipse((hx - 36, hy - 36, hx + 36, hy + 36), fill=(30, 32, 42), outline=OUT, width=6)
+    d.ellipse((cx_ - 26, cy_ - 26, cx_ + 26, cy_ + 26), fill=(30, 32, 42), outline=OUT, width=6)
+    # film strip
+    d.polygon([(cx_ + 150, cy_ + 90), (cx_ + 300, cy_ + 230), (cx_ + 260, cy_ + 275), (cx_ + 110, cy_ + 135)], fill=(20, 20, 26), outline=(200, 170, 80))
+    for k in range(4):
+        x = cx_ + 150 + k * 36; y = cy_ + 120 + k * 34
+        d.rectangle((x - 8, y - 8, x + 8, y + 8), fill=(240, 210, 120))
+    for (x, y) in [(gx - 270, gy + 120), (gx + 260, gy + 110), (gx - 260, gy + 450)]:
+        d.line([(x - 22, y), (x + 22, y)], fill=(250, 220, 140), width=8)
+        d.line([(x, y - 22), (x, y + 22)], fill=(250, 220, 140), width=8)
+
+def draw_hotdog(d, gx, gy):
+    OUT = (50, 26, 12)
+    BUN, BUN_D = (236, 184, 110), (206, 150, 80)
+    SAU = (196, 78, 52)
+    cx_, cy_ = gx, gy + 300
+    d.rounded_rectangle((cx_ - 230, cy_ - 30, cx_ + 230, cy_ + 90), radius=60, fill=BUN_D, outline=OUT, width=10)
+    d.rounded_rectangle((cx_ - 260, cy_ - 70, cx_ + 260, cy_ + 10), radius=40, fill=SAU, outline=OUT, width=10)
+    d.rounded_rectangle((cx_ - 230, cy_ - 10, cx_ + 230, cy_ + 70), radius=50, fill=BUN, outline=OUT, width=10)
+    pts = [(cx_ - 210 + i * 14, cy_ - 36 + (12 if (i // 2) % 2 else -12)) for i in range(31)]
+    d.line(pts, fill=(250, 210, 50), width=12, joint="curve")
+    for (x, y) in [(gx - 270, gy + 140), (gx + 280, gy + 130), (gx - 260, gy + 450), (gx + 280, gy + 440)]:
+        d.line([(x - 22, y), (x + 22, y)], fill=(255, 250, 220), width=8)
+        d.line([(x, y - 22), (x, y + 22)], fill=(255, 250, 220), width=8)
+
+def draw_slime(d, gx, gy):
+    grid = ["....GGGG....",
+            "..GGGGGGGG..",
+            ".GGGGGGGGGG.",
+            "GGWWGGGGWWGG",
+            "GGWKGGGGWKGG",
+            "GGGGGGGGGGGG",
+            "GGGGPGGPGGGG",
+            "GGGGGPPGGGGG",
+            ".GGGGGGGGGG.",
+            "GG.GG..GG.GG"]
+    cols = {"G": (110, 230, 130), "W": (255, 255, 255), "K": (20, 20, 30), "P": (40, 120, 60)}
+    px = 34
+    x0, y0 = gx - 6 * px, gy + 110
+    for r, row in enumerate(grid):
+        for c, ch in enumerate(row):
+            if ch in cols:
+                d.rectangle((x0 + c * px, y0 + r * px, x0 + (c + 1) * px - 1, y0 + (r + 1) * px - 1), fill=cols[ch])
+    for (x, y) in [(gx - 280, gy + 120), (gx + 280, gy + 130), (gx - 270, gy + 460), (gx + 290, gy + 450)]:
+        d.rectangle((x - 12, y - 12, x + 12, y + 12), fill=(250, 220, 120))
+
+def draw_chatbubble(d, gx, gy):
+    OUT = (40, 20, 20)
+    d.rounded_rectangle((gx - 200, gy + 140, gx + 200, gy + 400), radius=60, fill=(255, 255, 255), outline=OUT, width=10)
+    d.polygon([(gx - 110, gy + 395), (gx - 160, gy + 480), (gx - 40, gy + 398)], fill=(255, 255, 255), outline=OUT)
+    d.line([(gx - 110, gy + 395), (gx - 160, gy + 480), (gx - 40, gy + 398)], fill=OUT, width=10)
+    for k in (-1, 0, 1):
+        d.ellipse((gx + k * 100 - 30, gy + 240, gx + k * 100 + 30, gy + 300), fill=(60, 160, 240))
+    _sparkles(d, gx, gy)
+
+def draw_playbtn(d, gx, gy):
+    OUT = (30, 10, 10)
+    d.ellipse((gx - 160, gy + 140, gx + 160, gy + 460), fill=(250, 210, 70), outline=OUT, width=10)
+    d.polygon([(gx - 50, gy + 220), (gx - 50, gy + 380), (gx + 85, gy + 300)], fill=(30, 40, 90))
+    _sparkles(d, gx, gy)
+
+def draw_camera(d, gx, gy):
+    OUT = (30, 24, 24)
+    d.rounded_rectangle((gx - 70, gy + 140, gx + 40, gy + 200), radius=14, fill=(60, 60, 70), outline=OUT, width=8)
+    d.rounded_rectangle((gx - 220, gy + 180, gx + 220, gy + 450), radius=40, fill=(60, 60, 70), outline=OUT, width=10)
+    d.ellipse((gx - 110, gy + 210, gx + 110, gy + 430), fill=(30, 30, 36), outline=(190, 190, 200), width=12)
+    d.ellipse((gx - 60, gy + 260, gx + 60, gy + 380), fill=(70, 120, 200))
+    d.ellipse((gx - 40, gy + 275, gx - 10, gy + 305), fill=(220, 240, 255))
+    d.ellipse((gx + 150, gy + 210, gx + 190, gy + 250), fill=(250, 210, 80))
+    _sparkles(d, gx, gy)
+
+def draw_codetag(d, gx, gy):
+    G = (130, 240, 150)
+    cy_ = gy + 300
+    d.line([(gx - 120, cy_ - 110), (gx - 230, cy_), (gx - 120, cy_ + 110)], fill=G, width=36, joint="curve")
+    d.line([(gx + 120, cy_ - 110), (gx + 230, cy_), (gx + 120, cy_ + 110)], fill=G, width=36, joint="curve")
+    d.line([(gx + 50, cy_ - 140), (gx - 50, cy_ + 140)], fill=(250, 220, 110), width=34)
+    _sparkles(d, gx, gy)
+
+def draw_scissors(d, gx, gy):
+    OUT = (30, 10, 24)
+    cx_, cy_ = gx, gy + 300
+    for s_ in (-1, 1):
+        d.line([(cx_ + s_ * 30, cy_ + 20), (cx_ - s_ * 170, cy_ - 190)], fill=(210, 214, 226), width=34)
+        d.ellipse((cx_ + s_ * 110 - 70, cy_ + 60, cx_ + s_ * 110 + 70, cy_ + 200), outline=(250, 200, 80), width=26)
+    d.ellipse((cx_ - 18, cy_ - 2, cx_ + 18, cy_ + 34), fill=OUT)
+    _sparkles(d, gx, gy)
+
+def draw_hihola(d, gx, gy):
+    OUT = (20, 40, 44)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 74)
+    d.rounded_rectangle((gx - 250, gy + 130, gx - 20, gy + 290), radius=40, fill=(255, 255, 255), outline=OUT, width=9)
+    d.polygon([(gx - 200, gy + 286), (gx - 230, gy + 350), (gx - 140, gy + 288)], fill=(255, 255, 255))
+    d.text((gx - 135 - f.getlength("HI") / 2, gy + 160), "HI", font=f, fill=(40, 60, 120))
+    d.rounded_rectangle((gx - 10, gy + 290, gx + 270, gy + 450), radius=40, fill=(250, 210, 80), outline=OUT, width=9)
+    d.polygon([(gx + 210, gy + 446), (gx + 240, gy + 510), (gx + 150, gy + 448)], fill=(250, 210, 80))
+    d.text((gx + 130 - f.getlength("HOLA") / 2, gy + 320), "HOLA", font=f, fill=(120, 40, 40))
+
+def draw_crashchart(d, gx, gy):
+    R = (240, 70, 70)
+    pts = [(gx - 230, gy + 170), (gx - 140, gy + 230), (gx - 80, gy + 200), (gx, gy + 300), (gx + 60, gy + 270), (gx + 180, gy + 400)]
+    d.line(pts, fill=R, width=34, joint="curve")
+    d.polygon([(gx + 230, gy + 450), (gx + 120, gy + 430), (gx + 210, gy + 340)], fill=R)
+    d.line([(gx - 250, gy + 470), (gx + 250, gy + 470)], fill=(200, 204, 214), width=12)
+    d.line([(gx - 250, gy + 120), (gx - 250, gy + 470)], fill=(200, 204, 214), width=12)
+    _sparkles(d, gx, gy)
+
+def draw_soda(d, gx, gy):
+    d.rounded_rectangle((gx - 90, gy + 130, gx + 90, gy + 450), radius=30, fill=(214, 40, 40))
+    d.rectangle((gx - 90, gy + 160, gx + 90, gy + 180), fill=(200, 204, 214))
+    d.rectangle((gx - 90, gy + 410, gx + 90, gy + 428), fill=(200, 204, 214))
+    d.line([(gx - 70, gy + 300), (gx - 20, gy + 270), (gx + 30, gy + 320), (gx + 70, gy + 290)], fill=(250, 250, 250), width=14)
+    d.line([(gx + 40, gy + 140), (gx + 110, gy + 20)], fill=(250, 250, 250), width=16)
+    _sparkles(d, gx, gy)
+
+def draw_chip(d, gx, gy):
+    G = (118, 200, 60)
+    d.rounded_rectangle((gx - 140, gy + 160, gx + 140, gy + 440), radius=20, fill=(40, 44, 50), outline=G, width=12)
+    d.rectangle((gx - 70, gy + 230, gx + 70, gy + 370), outline=G, width=10)
+    for k in range(5):
+        o = -100 + k * 50
+        d.line([(gx + o, gy + 110), (gx + o, gy + 160)], fill=G, width=12)
+        d.line([(gx + o, gy + 440), (gx + o, gy + 490)], fill=G, width=12)
+        d.line([(gx - 190, gy + 200 + k * 50), (gx - 140, gy + 200 + k * 50)], fill=G, width=12)
+        d.line([(gx + 140, gy + 200 + k * 50), (gx + 190, gy + 200 + k * 50)], fill=G, width=12)
+
+def draw_ballot(d, gx, gy):
+    W_ = (240, 240, 236)
+    d.rectangle((gx - 160, gy + 250, gx + 160, gy + 460), fill=W_)
+    d.rectangle((gx - 70, gy + 270, gx + 70, gy + 290), fill=(40, 40, 50))
+    d.polygon([(gx - 60, gy + 280), (gx + 60, gy + 280), (gx + 70, gy + 120), (gx - 50, gy + 110)], fill=W_)
+    d.line([(gx - 30, gy + 190), (gx - 5, gy + 220), (gx + 45, gy + 150)], fill=(36, 98, 210), width=14)
+    _sparkles(d, gx, gy)
+
+def draw_star(d, gx, gy):
+    cy = gy + 300; pts = []
+    for k in range(10):
+        r = 170 if k % 2 == 0 else 70
+        a = -math.pi / 2 + k * math.pi / 5
+        pts.append((gx + r * math.cos(a), cy + r * math.sin(a)))
+    d.polygon(pts, fill=(238, 236, 220))
+
+def draw_thermo(d, gx, gy):
+    d.rounded_rectangle((gx - 40, gy + 90, gx + 40, gy + 380), radius=40, fill=(250, 250, 250))
+    d.ellipse((gx - 80, gy + 340, gx + 80, gy + 500), fill=(220, 40, 40))
+    d.rounded_rectangle((gx - 18, gy + 150, gx + 18, gy + 400), radius=18, fill=(220, 40, 40))
+    for k in range(4):
+        d.line([(gx + 50, gy + 140 + k * 55), (gx + 85, gy + 140 + k * 55)], fill=(250, 250, 250), width=10)
+    for a in range(8):
+        ang = a * math.pi / 4
+        d.line([(gx - 200 + 60 * math.cos(ang), gy + 180 + 60 * math.sin(ang)), (gx - 200 + 95 * math.cos(ang), gy + 180 + 95 * math.sin(ang))], fill=(255, 220, 80), width=14)
+    d.ellipse((gx - 245, gy + 135, gx - 155, gy + 225), fill=(255, 220, 80))
+
+def draw_dome(d, gx, gy):
+    W_ = (244, 244, 240)
+    d.rectangle((gx - 230, gy + 400, gx + 230, gy + 470), fill=W_)
+    for k in range(6):
+        x = gx - 190 + k * 76
+        d.rectangle((x, gy + 300, x + 26, gy + 400), fill=W_)
+    d.rectangle((gx - 220, gy + 280, gx + 220, gy + 305), fill=W_)
+    d.pieslice((gx - 130, gy + 150, gx + 130, gy + 410), 180, 360, fill=W_)
+    d.rectangle((gx - 12, gy + 90, gx + 12, gy + 160), fill=W_)
+    d.ellipse((gx - 22, gy + 70, gx + 22, gy + 110), fill=W_)
+
 def make_body():
     BW, BH = W * S, H * S
     img = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
@@ -653,6 +903,42 @@ def make_body():
         draw_gnome(ImageDraw.Draw(sw), cx - 40, 1830)
     elif STYLE == "navy_moon":
         draw_moon(sw, cx - 40, 1830)
+    elif STYLE == "maroon_soda":
+        draw_soda(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "black_chip":
+        draw_chip(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "teal_ballot":
+        draw_ballot(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "olive_star":
+        draw_star(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "sunset_thermo":
+        draw_thermo(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "steel_dome":
+        draw_dome(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "graphite_crash":
+        draw_crashchart(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "forest_code":
+        draw_codetag(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "plum_scissors":
+        draw_scissors(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "aqua_hola":
+        draw_hihola(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "coral_chat":
+        draw_chatbubble(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "cobalt_play":
+        draw_playbtn(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "peach_camera":
+        draw_camera(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "violet_pixel":
+        draw_slime(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "kelly_hotdog":
+        draw_hotdog(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "midnight_film":
+        draw_reel(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "slate_folder":
+        draw_folder(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "skyblue_bats":
+        draw_bats(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "lime_headphones":
         draw_headphones(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "lavender_clock":
