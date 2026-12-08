@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1440px;height:900px;overflow:hidden;}
+  body{background:#f4f6f1;font-family:Inter,sans-serif;color:#1d2a22;position:relative;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:28px 80px;}
+  nav .b{display:flex;align-items:center;gap:14px;font:700 22px/1 Inter;}
+  nav img{width:48px;height:48px;border-radius:12px;}
+  nav .l{display:flex;gap:34px;font:500 17px/1 Inter;color:#5d6b62;align-items:center;}
+  nav .l a{color:inherit;text-decoration:none;}
+  nav .cta{background:#1d2a22;color:#f4f1e7;padding:12px 20px;border-radius:999px;font-weight:600;}
+  .hero{position:absolute;left:80px;top:170px;width:700px;}
+  .pill{display:inline-flex;gap:10px;align-items:center;background:#e2ecd3;color:#1f5c3a;font:600 15px/1 Inter;padding:10px 16px;border-radius:999px;}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#2e7d4f;display:inline-block;}
+  h1{font:800 84px/1.0 "Inter Display",Inter;letter-spacing:-.03em;margin:26px 0 0;}
+  h1 span{color:#2e7d4f;}
+  .sub{font:400 22px/1.5 Inter;color:#5d6b62;margin:26px 0 0;max-width:600px;}
+  .btns{display:flex;gap:16px;margin-top:38px;align-items:center;}
+  .store{display:flex;align-items:center;gap:14px;background:#000;color:#fff;padding:14px 26px 14px 20px;border-radius:14px;}
+  .store .ic{width:34px;height:34px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;color:#000;font:800 18px/1 Inter;}
+  .store small{display:block;font:500 13px/1 Inter;opacity:.8;}
+  .store b{display:block;font:700 24px/1.1 Inter;margin-top:3px;}
+  .ghost{font:600 18px/1 Inter;color:#2e7d4f;padding:18px 10px;}
+  .feats{display:flex;gap:12px;margin-top:46px;}
+  .feats div{background:#fff;border:1px solid #dfe5dc;border-radius:16px;padding:16px 18px;width:206px;}
+  .feats b{display:block;font:700 16px/1.2 Inter;}
+  .feats small{display:block;margin-top:6px;font:400 14px/1.4 Inter;color:#5d6b62;}
+  .phone{position:absolute;right:120px;top:120px;width:380px;height:780px;background:#0c1012;border-radius:58px;padding:14px;box-sizing:border-box;
+         box-shadow:0 50px 90px rgba(29,42,34,.28),0 0 0 2px #2a3236 inset;transform:rotate(4deg);}
+  .screen{width:100%;height:100%;border-radius:46px;overflow:hidden;background:#e9e4d4;position:relative;}
+  .screen .bar{height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font:600 15px/1 Inter;color:#1d2a22;}
+  .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:32px;background:#0c1012;border-radius:20px;}
+  .screen img{width:100%;display:block;}
+  .share{position:absolute;left:18px;right:18px;bottom:22px;background:#2e7d4f;color:#fff;border-radius:999px;text-align:center;padding:15px;font:700 17px/1 Inter;}
+  .leaf{position:absolute;right:-40px;top:520px;width:300px;opacity:.12;}
+  .note{position:absolute;left:80px;bottom:26px;font:500 13px/1 Inter;color:#9aa69d;letter-spacing:.04em;}
+</style></head>
+<body>
+<svg class="leaf" viewBox="0 0 100 160"><path d="M50,0 C90,30 100,90 50,160 C0,90 10,30 50,0Z" fill="#2e7d4f"/></svg>
+<nav>
+  <div class="b"><img src="../../logo.png">Waylo</div>
+  <div class="l"><a>Features</a><a>Support</a><a>Privacy</a><span class="cta">Get the app</span></div>
+</nav>
+<div class="hero">
+  <span class="pill"><i></i>Free on iPhone · No ads · No tracking</span>
+  <h1>Go touch grass.<br><span>We’ll show you where.</span></h1>
+  <p class="sub">Waylo finds the real parks, trails and quiet green places near you, then turns every walk into a small adventure.</p>
+  <div class="btns">
+    <div class="store"><div class="ic">↓</div><div><small>Download on the</small><b>App Store</b></div></div>
+    <span class="ghost">Get certified →</span>
+  </div>
+  <div class="feats">
+    <div><b>Nature Passport</b><small>Collect a stamp at every park you visit.</small></div>
+    <div><b>Treasure hunts</b><small>Clues, trails and a reason to go one block further.</small></div>
+    <div><b>Walk with me</b><small>Share a live map with someone you trust.</small></div>
+  </div>
+</div>
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="bar"><span>9:41</span><span>●●●</span></div>
+    <img src="../mockups/certificate.png">
+    <div class="share">Share my certificate</div>
+  </div>
+</div>
+<div class="note">MOCKUP · REPLACE THE BUTTON WITH APPLE’S OFFICIAL APP STORE BADGE</div>
+</body></html>

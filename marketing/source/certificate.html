@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1080px;height:1350px;}
+  body{background:#e9e4d4;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;}
+  .paper{position:relative;width:980px;height:1250px;background:
+      radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.55),transparent 60%),
+      radial-gradient(ellipse at 80% 90%,rgba(180,160,110,.18),transparent 55%),
+      #f6f1e3;
+    box-shadow:0 30px 60px rgba(40,35,20,.25);box-sizing:border-box;padding:46px;}
+  .b1{position:absolute;inset:28px;border:3px solid #2e5b3f;}
+  .b2{position:absolute;inset:40px;border:1px solid #2e5b3f;}
+  .corner{position:absolute;width:70px;height:70px;}
+  .inner{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 70px 0;box-sizing:border-box;}
+  .logo{width:96px;height:96px;border-radius:22px;}
+  .kicker{margin-top:26px;font:600 20px/1 Inter;letter-spacing:.42em;color:#7a6a3c;text-transform:uppercase;}
+  h1{margin:22px 0 0;font:700 92px/1 "Caladea","Bitstream Charter",serif;color:#1d2a22;letter-spacing:.01em;}
+  h1 span{display:block;font-size:64px;font-style:italic;font-weight:400;color:#2e5b3f;margin-top:10px;}
+  .rule{width:420px;height:2px;background:linear-gradient(90deg,transparent,#b39a55,transparent);margin:34px 0 28px;}
+  .certifies{font:italic 30px/1.2 "Caladea",serif;color:#5d6b62;}
+  .name{font:700 76px/1.1 "Caladea",serif;color:#1d2a22;margin:14px 0 6px;border-bottom:2px solid #1d2a22;padding:0 40px 10px;}
+  .claim{font:italic 34px/1.3 "Caladea",serif;color:#1d2a22;margin-top:18px;}
+  .stats{display:flex;gap:0;margin-top:40px;border:1.5px solid #cfc3a0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.45);}
+  .stat{padding:18px 30px;border-right:1.5px solid #cfc3a0;}
+  .stat:last-child{border-right:0;}
+  .stat b{display:block;font:700 34px/1 Inter;color:#1d2a22;}
+  .stat small{display:block;margin-top:8px;font:600 14px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:#7a6a3c;}
+  .where{margin-top:22px;font:500 20px/1.4 Inter;color:#5d6b62;}
+  .foot{position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .sig{width:250px;text-align:center;}
+  .sig .s{font:italic 34px/1 "Caladea",serif;color:#2e5b3f;transform:rotate(-4deg);margin-bottom:8px;}
+  .sig .l{border-top:1.5px solid #1d2a22;padding-top:8px;font:600 15px/1.3 Inter;letter-spacing:.08em;text-transform:uppercase;color:#5d6b62;}
+  .seal{width:210px;height:210px;margin-bottom:-14px;}
+  .serial{position:absolute;top:72px;right:80px;font:500 16px/1 "JetBrains Mono",monospace;color:#7a6a3c;}
+  .blade{position:absolute;bottom:40px;}
+</style></head>
+<body>
+<div class="paper">
+  <div class="b1"></div><div class="b2"></div>
+  <div class="serial">No. WG-004127</div>
+  <div class="inner">
+    <img class="logo" src="../../logo.png">
+    <div class="kicker">Official Certificate</div>
+    <h1>Certified<span>Grass Toucher</span></h1>
+    <div class="rule"></div>
+    <div class="certifies">This certifies that</div>
+    <div class="name">Alex R.</div>
+    <div class="claim">has verifiably gone outside and touched grass.</div>
+    <div class="stats">
+      <div class="stat"><b>1.8 mi</b><small>Walked</small></div>
+      <div class="stat"><b>42 min</b><small>Outside</small></div>
+      <div class="stat"><b>0</b><small>Ads seen</small></div>
+    </div>
+    <div class="where">A park in Austin, TX · December 6, 2026<br>Verified by a Waylo Nature Passport stamp</div>
+  </div>
+  <div class="foot">
+    <div class="sig"><div class="s">The Waylo Team</div><div class="l">Issuing authority</div></div>
+    <svg class="seal" viewBox="0 0 200 200">
+      <defs><path id="c" d="M100,100 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
+      <polygon fill="#2e5b3f" points="100,4 112,20 131,10 137,30 158,27 157,48 177,54 168,73 184,86 169,100 184,114 168,127 177,146 157,152 158,173 137,170 131,190 112,180 100,196 88,180 69,190 63,170 42,173 43,152 23,146 32,127 16,114 31,100 16,86 32,73 23,54 43,48 42,27 63,30 69,10 88,20"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#f6f1e3" stroke-width="2"/>
+      <circle cx="100" cy="100" r="54" fill="none" stroke="#f6f1e3" stroke-width="1.5"/>
+      <text font-family="Inter" font-weight="700" font-size="12" fill="#f6f1e3" textLength="384" lengthAdjust="spacing"><textPath href="#c">VERIFIED · OUTSIDE · WAYLO · VERIFIED · OUTSIDE · WAYLO ·</textPath></text>
+      <g transform="translate(100,102) scale(.9)">
+        <path d="M-32,18 L-12,-16 L0,0 L12,-12 L32,18 Z" fill="#a9c78f"/>
+        <path fill="#f6f1e3" d="M-22,22 q4,-18 2,-30 q6,12 3,30z M-8,22 q-2,-22 6,-36 q-3,18 0,36z M6,22 q2,-16 10,-26 q-6,12 -4,26z M18,22 q0,-12 8,-20 q-4,10 -2,20z"/>
+      </g>
+    </svg>
+    <div class="sig"><div class="s">A. Squirrel</div><div class="l">Witness</div></div>
+  </div>
+</div>
+</body></html>
