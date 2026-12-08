@@ -1,0 +1,42 @@
+{
+ "name": "brainrot-facts-1",
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "title": "BRAIN ROT FACTS",
+ "seed": 7,
+ "footer": "Facts: NOAA, NASA, Smithsonian.",
+ "lines": [
+  {
+   "say": "Facts that will rot your brain. Number one: octopuses have three hearts.",
+   "show": "Facts that will rot your brain. Number one: octopuses have three hearts."
+  },
+  {
+   "say": "A day on Venus is longer than its whole year.",
+   "show": "A day on Venus is longer than its whole year."
+  },
+  {
+   "say": "Bananas are berries, but strawberries are not.",
+   "show": "Bananas are berries, but strawberries are not."
+  },
+  {
+   "say": "Wombat poop comes out shaped like cubes.",
+   "show": "Wombat poop comes out shaped like cubes."
+  },
+  {
+   "say": "Like and follow if your brain is officially rotted.",
+   "show": "Like and follow if your brain is officially rotted."
+  },
+  {
+   "say": "Honey basically never spoils. Archaeologists have found edible honey in ancient Egyptian tombs.",
+   "show": "Honey basically never spoils. Archaeologists have found edible honey in ancient Egyptian tombs."
+  },
+  {
+   "say": "And sharks are older than trees.",
+   "show": "And sharks are older than trees."
+  },
+  {
+   "say": "Which one broke your brain? Comment below.",
+   "show": "Which one broke your brain? Comment below."
+  }
+ ]
+}

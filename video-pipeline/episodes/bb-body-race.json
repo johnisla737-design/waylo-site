@@ -1,0 +1,22 @@
+{
+ "name": "bb-body-race",
+ "theme": "arcade",
+ "mode": "race",
+ "seed": 21,
+ "title": "RED vs BLUE",
+ "tag": "PICK ONE NOW. most rings wins.",
+ "footer": "Facts: Cleveland Clinic, NIH.",
+ "lines": [
+  "Pick red or blue right now. Whoever breaks the most rings wins. Here are some body facts while you wait.",
+  "Babies are born with around three hundred bones, but adults only have two hundred and six.",
+  "You're about one centimeter taller in the morning than at night.",
+  "Your heart beats about one hundred thousand times a day.",
+  "Like and follow if your color is winning.",
+  "Your stomach makes a brand-new lining every few days, so it doesn't digest itself.",
+  "And you can't hum while holding your nose with your mouth closed. Try it right now.",
+  "Did your color win? Comment below."
+ ],
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "rings": 8
+}

@@ -1,0 +1,23 @@
+{
+ "name": "bb-ocean",
+ "theme": "ocean",
+ "mode": "escape",
+ "seed": 3,
+ "title": "OCEAN FACTS",
+ "tag": "the deep is kind of scary",
+ "footer": "Facts: NOAA, Smithsonian.",
+ "lines": [
+  "Ocean facts that are honestly kind of scary.",
+  "We have better maps of Mars than of our own ocean floor.",
+  "If you dropped Mount Everest into the Mariana Trench, its peak would still be more than a mile underwater.",
+  "Greenland sharks can live for around four hundred years.",
+  "Like and follow before the bubble escapes.",
+  "A blue whale's heart is about the size of a golf cart.",
+  "Jellyfish have been around for over five hundred million years. That's way older than dinosaurs.",
+  "And the ocean makes about half of the oxygen you breathe.",
+  "Which fact got you? Comment below."
+ ],
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "rings": 8
+}

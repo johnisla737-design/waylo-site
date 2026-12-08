@@ -1,0 +1,78 @@
+{
+ "name": "cocaine-cowboys",
+ "layout": "whiteboard",
+ "series": "True stories · Miami, 1979",
+ "sweater": "pink_palm",
+ "speed": 1.12,
+ "sfx": true,
+ "serious_lines": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  6
+ ],
+ "sources": "",
+ "footer": "Photo: Metro-Dade Police (public domain). Source: NBC 6 Miami.",
+ "lines": [
+  {
+   "say": "July eleventh, 1979. In the middle of the afternoon, gunmen opened fire inside a liquor store at a busy Miami mall.",
+   "show": "July 11, 1979. In the middle of the afternoon, gunmen opened fire inside a liquor store at a busy Miami mall.",
+   "chip": "COCAINE COWBOYS",
+   "board": "dadeland",
+   "color": "red"
+  },
+  {
+   "say": "Two people were killed. The shooters escaped in a van painted to look like a party supply truck. Inside, police found guns and bulletproof vests. They called it the war wagon.",
+   "show": "Two people were killed. The shooters escaped in a van painted to look like a party supply truck. Inside, police found guns and bulletproof vests. They called it the \"war wagon.\"",
+   "chip": "THE WAR WAGON",
+   "board": "war_wagon",
+   "color": "red"
+  },
+  {
+   "say": "It was part of Miami's cocaine war. Traffickers were flooding South Florida with cocaine, and rival gangs fought for control.",
+   "show": "It was part of Miami's cocaine war. Traffickers were flooding South Florida with cocaine, and rival gangs fought for control.",
+   "chip": "THE COCAINE WAR",
+   "board": "cocaine_route",
+   "color": "warn"
+  },
+  {
+   "say": "One of the most feared was Griselda Blanco, known as the Cocaine Godmother.",
+   "show": "One of the most feared was Griselda Blanco, known as the \"Cocaine Godmother.\"",
+   "chip": "WHO WAS SHE?",
+   "board": "blanco_title",
+   "color": "red",
+   "photo": "cc_dl/blanco.jpg",
+   "photo_caption": "mugshot, 1997"
+  },
+  {
+   "say": "By the early eighties, Miami was one of the deadliest cities in America.",
+   "show": "By the early '80s, Miami was one of the deadliest cities in America.",
+   "chip": "EARLY 1980s",
+   "board": "deadly_city",
+   "color": "warn"
+  },
+  {
+   "say": "Then the government cracked down. A federal task force flooded Miami, and Blanco was arrested in 1985.",
+   "show": "Then the government cracked down. A federal task force flooded Miami, and Blanco was arrested in 1985.",
+   "chip": "THE CRACKDOWN",
+   "board": "crackdown",
+   "color": "accent"
+  },
+  {
+   "say": "She went to prison, and was later killed in Colombia in 2012. For most of the cocaine cowboys, it ended in prison, or a grave.",
+   "show": "She went to prison, and was later killed in Colombia in 2012. For most of the cocaine cowboys, it ended in prison, or a grave.",
+   "chip": "HOW IT ENDED",
+   "board": "how_it_ended",
+   "color": "accent"
+  },
+  {
+   "say": "Follow for more true stories.",
+   "show": "Follow for more true stories.",
+   "chip": "FOLLOW",
+   "board": "follow_stories",
+   "color": "accent"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "name": "hottest-november",
+ "layout": "whiteboard",
+ "series": "Last week's news",
+ "sweater": "sunset_thermo",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Data: Copernicus (preliminary). Sources: AP, Scientific American.",
+ "lines": [
+  {
+   "say": "Earth just had its first month ever above two degrees Celsius of warming.",
+   "show": "Earth just had its first month ever above 2\u00b0C of warming.",
+   "chip": "RECORD HEAT",
+   "board": "cl_title",
+   "color": "red"
+  },
+  {
+   "say": "Copernicus data shows November was about two point zero five degrees hotter than before the industrial age.",
+   "show": "Copernicus data shows November was about 2.05\u00b0C hotter than before the industrial age.",
+   "chip": "THE NUMBER",
+   "board": "cl_number",
+   "color": "red"
+  },
+  {
+   "say": "That beat the old monthly record by more than a quarter of a degree, the biggest jump in records going back to 1940.",
+   "show": "That beat the old monthly record by more than a quarter of a degree, the biggest jump in records going back to 1940.",
+   "chip": "THE RECORD",
+   "board": "cl_record",
+   "color": "warn"
+  },
+  {
+   "say": "Many climate models didn't expect a month this hot for another seven or eight years.",
+   "show": "Many climate models didn't expect a month this hot for another seven or eight years.",
+   "chip": "TOO EARLY",
+   "board": "cl_models",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Scientists say a strong El Nino added extra heat on top of long-term warming.",
+   "show": "Scientists say a strong El Ni\u00f1o added extra heat on top of long-term warming.",
+   "chip": "WHY",
+   "board": "cl_nino",
+   "color": "accent"
+  },
+  {
+   "say": "Two degrees is the limit the Paris climate deal tries to stay below, but that's measured over decades, not one month.",
+   "show": "2\u00b0C is the limit the Paris climate deal tries to stay below, but that's measured over decades, not one month.",
+   "chip": "THE 2\u00b0 LINE",
+   "board": "cl_paris",
+   "color": "accent"
+  },
+  {
+   "say": "Did your November feel warmer than usual? Comment below.",
+   "show": "Did your November feel warmer than usual? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "cl_outro",
+   "color": "accent"
+  }
+ ],
+ "theme": "notebook"
+}

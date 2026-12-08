@@ -1,0 +1,70 @@
+{
+ "name": "shutdown-friday",
+ "layout": "whiteboard",
+ "series": "Last week's news",
+ "sweater": "steel_dome",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: AP, The National Desk. Status as of Dec 7, 2026.",
+ "lines": [
+  {
+   "say": "The U.S. government could shut down this Friday.",
+   "show": "The U.S. government could shut down this Friday.",
+   "chip": "SHUTDOWN WATCH",
+   "board": "sd_title",
+   "color": "red"
+  },
+  {
+   "say": "Government funding runs out at the end of Friday, December eleventh.",
+   "show": "Government funding runs out at the end of Friday, December 11.",
+   "chip": "THE DEADLINE",
+   "board": "sd_deadline",
+   "color": "red"
+  },
+  {
+   "say": "Congress hasn't passed any of the twelve yearly spending bills, so it keeps relying on short-term fixes.",
+   "show": "Congress hasn't passed any of the 12 yearly spending bills, so it keeps relying on short-term fixes.",
+   "chip": "THE PROBLEM",
+   "board": "sd_bills",
+   "color": "warn"
+  },
+  {
+   "say": "The biggest fight is over the conflict with Iran. Some Democrats want any deal to end it, and some Republicans won't cut its funding.",
+   "show": "The biggest fight is over the conflict with Iran. Some Democrats want any deal to end it, and some Republicans won't cut its funding.",
+   "chip": "THE BIG FIGHT",
+   "board": "sd_iran",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "With no deal, a shutdown starts Saturday, and many federal workers could go unpaid right before Christmas.",
+   "show": "With no deal, a shutdown starts Saturday, and many federal workers could go unpaid right before Christmas.",
+   "chip": "IF NO DEAL",
+   "board": "sd_effects",
+   "color": "red"
+  },
+  {
+   "say": "Flood insurance and highway programs also expire Friday unless Congress acts.",
+   "show": "Flood insurance and highway programs also expire Friday unless Congress acts.",
+   "chip": "ALSO EXPIRING",
+   "board": "sd_more",
+   "color": "warn"
+  },
+  {
+   "say": "Will Congress make the deadline? Comment below, and follow for updates.",
+   "show": "Will Congress make the deadline? Comment below, and follow for updates.",
+   "chip": "YOUR TAKE",
+   "board": "sd_outro",
+   "color": "accent"
+  }
+ ],
+ "theme": "blueprint"
+}

@@ -1,0 +1,78 @@
+{
+ "name": "fort-hood-execution",
+ "layout": "whiteboard",
+ "series": "Last week's news",
+ "sweater": "olive_star",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [
+  0,
+  1,
+  2,
+  3,
+  5,
+  6,
+  7
+ ],
+ "sources": "",
+ "footer": "Sources: CNBC, Military Times, NBC News, Stars and Stripes.",
+ "lines": [
+  {
+   "say": "The U.S. military just carried out its first execution in decades, by firing squad.",
+   "show": "The U.S. military just carried out its first execution in decades, by firing squad.",
+   "chip": "FIRING SQUAD",
+   "board": "fh_title",
+   "color": "red"
+  },
+  {
+   "say": "The man executed was Nidal Hasan, a former Army psychiatrist.",
+   "show": "The man executed was Nidal Hasan, a former Army psychiatrist.",
+   "chip": "WHO",
+   "board": "fh_who",
+   "color": "warn"
+  },
+  {
+   "say": "In 2009, he opened fire at Fort Hood, Texas, killing thirteen people and wounding thirty-two.",
+   "show": "In 2009, he opened fire at Fort Hood, Texas, killing 13 people and wounding 32.",
+   "chip": "2009 ATTACK",
+   "board": "fh_2009",
+   "color": "red"
+  },
+  {
+   "say": "A military court sentenced him to death in 2013, but the appeals went on for years.",
+   "show": "A military court sentenced him to death in 2013, but the appeals went on for years.",
+   "chip": "THE CASE",
+   "board": "fh_trial",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "His lawyers made last-minute appeals, but the Supreme Court refused to delay it.",
+   "show": "His lawyers made last-minute appeals, but the Supreme Court refused to delay it.",
+   "chip": "FINAL APPEAL",
+   "board": "fh_court",
+   "color": "warn"
+  },
+  {
+   "say": "On Saturday, a squad of fourteen soldiers carried out the sentence at Fort Hood.",
+   "show": "On Saturday, a squad of 14 soldiers carried out the sentence at Fort Hood.",
+   "chip": "SATURDAY",
+   "board": "fh_squad",
+   "color": "red"
+  },
+  {
+   "say": "Should the military use the death penalty? Share your view respectfully in the comments.",
+   "show": "Should the military use the death penalty? Share your view respectfully in the comments.",
+   "chip": "YOUR TAKE",
+   "board": "fh_outro",
+   "color": "accent"
+  }
+ ],
+ "theme": "kraft"
+}

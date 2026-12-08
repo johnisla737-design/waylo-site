@@ -1,0 +1,67 @@
+{
+ "name": "ai-money-part-2",
+ "layout": "whiteboard",
+ "series": "AI money · part 2",
+ "sweater": "burgundy_bulb",
+ "speed": 1.1,
+ "sources": "Not financial advice.",
+ "lines": [
+  {
+   "say": "A I money, part two. Here's how to land your first freelance client using A I.",
+   "show": "AI money, part 2. Here's how to land your first freelance client using AI.",
+   "chip": "YOUR FIRST AI CLIENT",
+   "board": "title",
+   "color": "accent"
+  },
+  {
+   "say": "Step one: pick one skill, like writing, editing, design, or code. A I makes you faster. It won't give you the skill from zero.",
+   "show": "Step 1: pick one skill, like writing, editing, design, or code. AI makes you faster. It won't give you the skill from zero.",
+   "chip": "STEP 1",
+   "board": "skill",
+   "color": "accent"
+  },
+  {
+   "say": "Step two: make three sample pieces. Let A I draft them, then polish them yourself.",
+   "show": "Step 2: make 3 sample pieces. Let AI draft them, then polish them yourself.",
+   "chip": "STEP 2",
+   "board": "portfolio",
+   "color": "accent"
+  },
+  {
+   "say": "Step three: find clients. Local shops, or freelance sites.",
+   "show": "Step 3: find clients. Local shops, or freelance sites.",
+   "chip": "STEP 3",
+   "board": "find",
+   "color": "accent"
+  },
+  {
+   "say": "Step four: send a short, personal pitch, with a free sample made for their business.",
+   "show": "Step 4: send a short, personal pitch, with a free sample made for their business.",
+   "chip": "STEP 4",
+   "board": "pitch",
+   "color": "accent"
+  },
+  {
+   "say": "Step five: start with small projects, and raise your price after a few good reviews.",
+   "show": "Step 5: start with small projects, and raise your price after a few good reviews.",
+   "chip": "STEP 5",
+   "board": "price",
+   "color": "accent"
+  },
+  {
+   "say": "And always check A I's work. Some clients and sites have rules about A I, so follow them.",
+   "show": "And always check AI's work. Some clients and sites have rules about AI, so follow them.",
+   "chip": "STEP 6",
+   "board": "check",
+   "color": "red"
+  },
+  {
+   "say": "Like and follow for part three, and drop your questions in the comments.",
+   "show": "Like and follow for part 3, and drop your questions in the comments.",
+   "chip": "PART 3 COMING",
+   "board": "outro",
+   "color": "accent"
+  }
+ ],
+ "footer": "Not financial advice."
+}
