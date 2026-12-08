@@ -15,7 +15,7 @@ import re as _re
 # spelled-out acronyms that the phonemizer misreads ("A" -> the article "uh")
 TEXT_FIX = [(r"\bG T A\b", "GTA"), (r"\bA I\b", "AI"), (r"\bm R N A\b", "mRNA")]
 # names the phonemizer gets wrong -> hand-written IPA
-IPA_FIX = {"Lucia": "luːsˈiːə", "Leonida": "lˌiːoʊnˈiːdə", "Griselda": "ɡɹɪsˈɛldə", "financier": "fˌɪnənsˈɪɹ", "Epstein": "ˈɛpstiːn", "Micklewhite": "mˈɪkəlwˌaɪt", "Ollama": "oʊlˈɑːmə", "Kokoro": "kˈoʊkɔːɹˌoʊ", "Dify": "dˈɪfi", "Upscayl": "ˈʌpskeɪl", "chaiNNer": "tʃˈeɪnɚ", "Aider": "ˈeɪdɚ", "Kdenlive": "kˌeɪdˈɛnlaɪv", "LibreTranslate": "lˈiːbɹə tɹænzlˈeɪt", "Eisenkot": "ˈaɪzənkˌɔːt", "Knesset": "knˈɛsɛt", "Netanyahu": "nˌɛtənjˈɑːhuː", "Huang": "hwˈɑːŋ", "Nvidia": "ɛnvˈɪdiə", "Nidal": "nɪdˈɑːl", "Hasan": "hɑːsˈɑːn", "Nino": "nˈiːnjoʊ", "Likud": "lɪkˈuːd", "Berkshire": "bˈɜːkʃɚ", "Copernicus": "koʊpˈɜːnɪkəs", "Annenberg": "ˈænənbɜːɡ", "Newhall": "nˈuːhɔːl"}
+IPA_FIX = {"Lucia": "luːsˈiːə", "Leonida": "lˌiːoʊnˈiːdə", "Griselda": "ɡɹɪsˈɛldə", "financier": "fˌɪnənsˈɪɹ", "Epstein": "ˈɛpstiːn", "Micklewhite": "mˈɪkəlwˌaɪt", "Ollama": "oʊlˈɑːmə", "Kokoro": "kˈoʊkɔːɹˌoʊ", "Dify": "dˈɪfi", "Upscayl": "ˈʌpskeɪl", "chaiNNer": "tʃˈeɪnɚ", "Aider": "ˈeɪdɚ", "Kdenlive": "kˌeɪdˈɛnlaɪv", "LibreTranslate": "lˈiːbɹə tɹænzlˈeɪt", "Eisenkot": "ˈaɪzənkˌɔːt", "Knesset": "knˈɛsɛt", "Netanyahu": "nˌɛtənjˈɑːhuː", "Huang": "hwˈɑːŋ", "Nvidia": "ɛnvˈɪdiə", "Nidal": "nɪdˈɑːl", "Hasan": "hɑːsˈɑːn", "Nino": "nˈiːnjoʊ", "Likud": "lɪkˈuːd", "Berkshire": "bˈɜːkʃɚ", "Copernicus": "koʊpˈɜːnɪkəs", "Annenberg": "ˈænənbɜːɡ", "Newhall": "nˈuːhɔːl", "Skibidi": "skˈɪbɪdi", "skibidi": "skˈɪbɪdi", "Fanum": "fˈænəm", "rizz": "ɹˈɪz", "Rizz": "ɹˈɪz"}
 
 def to_phonemes(text):
     for pat, rep in TEXT_FIX:

@@ -104,6 +104,7 @@ def shift(scene, dy=60):
 
 SCN = [prep(shift(wb_scenes.SCENES[l["board"]]())) for l in EP["lines"]]
 
+SHIFT = 220 if os.environ.get("NOCAP") else 0
 def draw_scene(img, items, prog, alpha):
     total = sum(i["L"] for i in items)
     budget = total * prog
@@ -134,7 +135,11 @@ def draw_scene(img, items, prog, alpha):
         layer = TH["fx"](layer)
     if alpha < 1:
         layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
-    img.alpha_composite(layer)
+    if SHIFT:
+        img.alpha_composite(layer.crop((0, 0, W, H - SHIFT)), (0, SHIFT))
+        if tip: tip = (tip[0], tip[1] + SHIFT)
+    else:
+        img.alpha_composite(layer)
     return tip
 
 MARKER = TH["tool"]()
@@ -236,7 +241,7 @@ def frame(fi, hf):
         card = PHOTOS[ph]
         if sc > 0.01:
             cimg = card.resize((max(1, int(card.width * sc)), max(1, int(card.height * sc))), Image.BILINEAR)
-            img.alpha_composite(cimg, (int(540 - cimg.width / 2), int(1085 - cimg.height / 2)))
+            img.alpha_composite(cimg, (int(540 - cimg.width / 2), int(1085 + SHIFT - cimg.height / 2)))
     # number badge + progress dots
     n = L.get("num")
     if n:
@@ -269,35 +274,36 @@ def frame(fi, hf):
     d.rounded_rectangle((60, 70, 60 + cw, 130), radius=30, fill=col + (255,))
     d.text((84, 82), chip, font=CHIP, fill=TH["chip_text"])
     d.text((64, 150), EP.get("series", ""), font=SMALL, fill=DIM + (255,))
-    # caption panel
-    pf, po, pr = TH["panel"]
-    if TH.get("sticky"):
-        sh_ = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(sh_).rectangle((52, 1456, W - 28, 1806), fill=(0, 0, 0, 60))
-        img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(img)
-    d.rounded_rectangle((40, 1440, W - 40, 1790), radius=pr, fill=pf + (255,), outline=po + (255,), width=3)
-    words = L["show"].split()
-    wts = np.array([len(w) + 1.5 for w in words], float)
-    cum = np.cumsum(wts) / wts.sum()
-    p = (t - s) / max(e - s, 0.01)
-    CF, lh = CAP, 70
-    for _sz, _lh in ((58, 70), (50, 60), (44, 53)):
-        CF = CAPS[_sz]; lh = _lh
-        lines = wrap(words, CF, W - 160)
-        if len(lines) * lh <= 320: break
-    y = 1440 + (350 - lh * len(lines)) / 2
-    idx = -1
-    for ln in lines:
-        x = (W - CF.getlength(" ".join(ln))) / 2
-        for w in ln:
-            idx += 1
-            c = INK if p >= cum[idx] else (col if idx == 0 or p >= cum[idx - 1] else DIM)
-            d.text((x, y), w, font=CF, fill=c + (255,))
-            x += CF.getlength(w + " ")
-        y += lh
+    if not os.environ.get("NOCAP"):
+        # caption panel
+        pf, po, pr = TH["panel"]
+        if TH.get("sticky"):
+            sh_ = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(sh_).rectangle((52, 1456, W - 28, 1806), fill=(0, 0, 0, 60))
+            img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(img)
+        d.rounded_rectangle((40, 1440, W - 40, 1790), radius=pr, fill=pf + (255,), outline=po + (255,), width=3)
+        words = L["show"].split()
+        wts = np.array([len(w) + 1.5 for w in words], float)
+        cum = np.cumsum(wts) / wts.sum()
+        p = (t - s) / max(e - s, 0.01)
+        CF, lh = CAP, 70
+        for _sz, _lh in ((58, 70), (50, 60), (44, 53)):
+            CF = CAPS[_sz]; lh = _lh
+            lines = wrap(words, CF, W - 160)
+            if len(lines) * lh <= 320: break
+        y = 1440 + (350 - lh * len(lines)) / 2
+        idx = -1
+        for ln in lines:
+            x = (W - CF.getlength(" ".join(ln))) / 2
+            for w in ln:
+                idx += 1
+                c = INK if p >= cum[idx] else (col if idx == 0 or p >= cum[idx - 1] else DIM)
+                d.text((x, y), w, font=CF, fill=c + (255,))
+                x += CF.getlength(w + " ")
+            y += lh
     if li == len(starts) - 1:
         txt = EP.get("footer") or ("Sources: " + EP["sources"])
-        d.text((W / 2 - SMALL.getlength(txt) / 2, 1812), txt, font=SMALL, fill=DIM + (255,))
+        d.text((W / 2 - SMALL.getlength(txt) / 2, 1812 if not os.environ.get("NOCAP") else 1800), txt, font=SMALL, fill=DIM + (255,))
     m = 96
     d.rectangle((m, H - 50, W - m, H - 44), fill=TH["bar"][0] + (255,))
     d.rectangle((m, H - 50, m + int((W - 2 * m) * t / DUR), H - 44), fill=TH["bar"][1] + (255,))

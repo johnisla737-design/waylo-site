@@ -1,0 +1,70 @@
+{
+ "name": "brainrot-dictionary",
+ "layout": "whiteboard",
+ "theme": "neon",
+ "series": "Brain rot",
+ "sweater": "hotpink_brain",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: Dictionary.com, Oxford University Press.",
+ "lines": [
+  {
+   "say": "If you don't know what six seven means, this brain rot dictionary is for you.",
+   "show": "If you don't know what \"6 7\" means, this brain rot dictionary is for you.",
+   "chip": "BRAIN ROT 101",
+   "board": "sl_title",
+   "color": "red"
+  },
+  {
+   "say": "Six seven. Kids yell it and wave their hands, and it means basically nothing.",
+   "show": "\"6 7.\" Kids yell it and wave their hands, and it means basically nothing.",
+   "chip": "\"6 7\"",
+   "board": "sl_67",
+   "color": "red"
+  },
+  {
+   "say": "It came from a 2025 rap song and a basketball player who's six foot seven. Dictionary dot com made it the word of the year.",
+   "show": "It came from a 2025 rap song and a basketball player who's 6'7\". Dictionary.com made it the word of the year.",
+   "chip": "WHERE IT'S FROM",
+   "board": "sl_67b",
+   "color": "accent"
+  },
+  {
+   "say": "Aura means your cool points. Trip in the hallway, and that's minus one thousand aura.",
+   "show": "Aura means your cool points. Trip in the hallway, and that's minus 1,000 aura.",
+   "chip": "\"AURA\"",
+   "board": "sl_aura",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. Hit like and follow, or lose a thousand aura.",
+   "show": "Quick pause. Hit like and follow, or lose 1,000 aura.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Rizz means charm. It was even Oxford's word of the year in 2023.",
+   "show": "Rizz means charm. It was even Oxford's word of the year in 2023.",
+   "chip": "\"RIZZ\"",
+   "board": "sl_rizz",
+   "color": "red"
+  },
+  {
+   "say": "And Fanum tax is when your friend steals a bite of your food without asking.",
+   "show": "And Fanum tax is when your friend steals a bite of your food without asking.",
+   "chip": "\"FANUM TAX\"",
+   "board": "sl_fanum",
+   "color": "warn"
+  },
+  {
+   "say": "Which brain rot word do you hate the most? Comment below.",
+   "show": "Which brain rot word do you hate the most? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "sl_outro",
+   "color": "accent"
+  }
+ ]
+}

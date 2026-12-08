@@ -82,6 +82,8 @@ elif STYLE == "plum_scissors":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (126, 58, 110), (102, 42, 88), (154, 86, 138), (36, 8, 30, 255)
 elif STYLE == "aqua_hola":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (70, 190, 196), (52, 162, 170), (104, 214, 218), (10, 50, 54, 255)
+elif STYLE == "hotpink_brain":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (236, 84, 160), (210, 62, 138), (250, 120, 186), (70, 10, 40, 255)
 elif STYLE == "forest_paw":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (44, 104, 64), (32, 84, 50), (64, 128, 84), (10, 30, 16, 255)
 elif STYLE == "sky_umbrella":
@@ -907,6 +909,17 @@ def draw_shield(d, gx, gy):
     d.polygon([(gx, gy + 110), (gx + 180, gy + 170), (gx + 160, gy + 360), (gx, gy + 480), (gx - 160, gy + 360), (gx - 180, gy + 170)], fill=(250, 250, 250))
     d.line([(gx - 80, gy + 300), (gx - 20, gy + 360), (gx + 90, gy + 230)], fill=(40, 150, 100), width=30)
 
+def draw_brain(d, gx, gy):
+    P = (255, 196, 214); D = (214, 120, 150)
+    for ox, oy, r in ((-90, 250, 110), (0, 210, 120), (90, 250, 110), (-50, 340, 110), (60, 340, 110)):
+        d.ellipse((gx + ox - r, gy + oy - r, gx + ox + r, gy + oy + r), fill=P)
+    for k in range(4):
+        d.arc((gx - 150 + k * 70, gy + 180, gx - 70 + k * 70, gy + 300), 200, 340, fill=D, width=12)
+        d.arc((gx - 120 + k * 60, gy + 300, gx - 40 + k * 60, gy + 400), 20, 160, fill=D, width=12)
+    for x, y in ((-200, 140), (210, 170), (180, 440)):
+        d.line([(gx + x - 22, gy + y), (gx + x + 22, gy + y)], fill=(255, 230, 90), width=10)
+        d.line([(gx + x, gy + y - 22), (gx + x, gy + y + 22)], fill=(255, 230, 90), width=10)
+
 def make_body():
     BW, BH = W * S, H * S
     img = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
@@ -938,6 +951,8 @@ def make_body():
         draw_gnome(ImageDraw.Draw(sw), cx - 40, 1830)
     elif STYLE == "navy_moon":
         draw_moon(sw, cx - 40, 1830)
+    elif STYLE == "hotpink_brain":
+        draw_brain(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "forest_paw":
         draw_paw(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "sky_umbrella":

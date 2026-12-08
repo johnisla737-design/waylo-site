@@ -1377,3 +1377,40 @@ for _n in ["wc_title", "wc_where", "wc_size", "wc_why", "wc_animals", "wc_cost",
            "pc_title", "pc_hard", "pc_trial", "pc_ninety", "pc_shrink", "pc_next", "pc_outro",
            "ms_title", "ms_number", "ms_drop", "ms_saved", "ms_catch", "ms_vax", "ms_outro"]:
     SCENES[_n] = globals()[_n]
+
+# ---- Brain rot slang ----
+def sl_title():
+    return [T(70, 560, "Brain rot", 150, INK, "marker"), T(70, 740, "DICTIONARY", 140, RED, "marker"),
+            rect(620, 960, 960, 1220, BLUE, 9), ("line", [(790, 960), (790, 1220)], BLUE, 7),
+            T(80, 1000, "for parents", 76, BLUE), T(80, 1080, "(and confused", 60, INK), T(80, 1150, "adults)", 60, INK)]
+def sl_67():
+    out = heading("\"6 7\"")
+    out += [T(80, 740, "6", 260, RED, "marker"), T(330, 740, "7", 260, BLUE, "marker"),
+            *[("line", [(620 + k * 50, 820 + (k % 2) * 60), (650 + k * 50, 880 - (k % 2) * 60)], ORANGE, 9) for k in range(5)],
+            T(80, 1100, "means... nothing. really.", 62, INK)]
+    return out
+def sl_67b():
+    out = heading("Where it came from")
+    out += [T(80, 760, "a 2025 rap song", 76, INK), T(80, 860, "+ a 6'7\" NBA player", 76, BLUE, "marker"),
+            T(80, 1000, "word of the year", 76, GREEN, "marker"), T(80, 1080, "(Dictionary.com)", 56, INK)]
+    return out
+def sl_aura():
+    out = heading("\"Aura\"")
+    out += [ellipse(300, 920, 120, 120, ORANGE, 9), ellipse(300, 920, 170, 170, ORANGE, 6), ellipse(300, 920, 220, 220, ORANGE, 4),
+            T(600, 800, "your cool", 66, INK), T(600, 870, "points", 66, INK),
+            T(560, 990, "-1000", 110, RED, "marker"), T(600, 1130, "if you trip", 56, INK)]
+    return out
+def sl_rizz():
+    out = heading("\"Rizz\"")
+    out += [heart(300, 920, 1.2, RED), T(560, 800, "= charm", 100, RED, "marker"),
+            T(560, 960, "Oxford word", 64, INK), T(560, 1030, "of 2023", 70, BLUE, "marker")]
+    return out
+def sl_fanum():
+    out = heading("\"Fanum tax\"")
+    out += [rect(140, 820, 460, 1040, ORANGE, 9), ("line", [(400, 820), (440, 860), (420, 900), (460, 940)], INK, 8),
+            T(560, 800, "when a friend", 64, INK), T(560, 870, "steals a bite", 72, RED, "marker"), T(560, 960, "of your food", 64, INK)]
+    return out
+def sl_outro():
+    return [T(80, 580, "Which word", 130, INK, "marker"), T(80, 730, "do you HATE?", 120, RED, "marker"), *bubble("comment!", BLUE, 1070)]
+for _n in ["sl_title", "sl_67", "sl_67b", "sl_aura", "sl_rizz", "sl_fanum", "sl_outro"]:
+    SCENES[_n] = globals()[_n]
