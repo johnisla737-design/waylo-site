@@ -82,6 +82,14 @@ elif STYLE == "plum_scissors":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (126, 58, 110), (102, 42, 88), (154, 86, 138), (36, 8, 30, 255)
 elif STYLE == "aqua_hola":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (70, 190, 196), (52, 162, 170), (104, 214, 218), (10, 50, 54, 255)
+elif STYLE == "forest_paw":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (44, 104, 64), (32, 84, 50), (64, 128, 84), (10, 30, 16, 255)
+elif STYLE == "sky_umbrella":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (120, 184, 232), (96, 160, 212), (150, 206, 244), (24, 50, 80, 255)
+elif STYLE == "purple_pill":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (118, 70, 170), (96, 54, 146), (142, 96, 192), (30, 14, 50, 255)
+elif STYLE == "mint_shield":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (120, 206, 176), (96, 182, 152), (150, 224, 198), (20, 60, 46, 255)
 elif STYLE == "maroon_soda":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (128, 36, 48), (104, 26, 38), (156, 58, 70), (40, 8, 12, 255)
 elif STYLE == "black_chip":
@@ -872,6 +880,33 @@ def draw_dome(d, gx, gy):
     d.rectangle((gx - 12, gy + 90, gx + 12, gy + 160), fill=W_)
     d.ellipse((gx - 22, gy + 70, gx + 22, gy + 110), fill=W_)
 
+def draw_paw(d, gx, gy):
+    C = (236, 230, 210)
+    d.ellipse((gx - 110, gy + 250, gx + 110, gy + 430), fill=C)
+    for ox, oy in ((-150, 170), (-60, 110), (60, 110), (150, 170)):
+        d.ellipse((gx + ox - 50, gy + oy - 60, gx + ox + 50, gy + oy + 60), fill=C)
+
+def draw_umbrella(d, gx, gy):
+    d.pieslice((gx - 220, gy + 120, gx + 220, gy + 520), 180, 360, fill=(240, 90, 90))
+    for k in (-1, 1):
+        d.pieslice((gx - 75 + k * 0, gy + 120, gx + 75, gy + 520), 180, 360, fill=(255, 220, 90))
+    d.line([(gx, gy + 320), (gx, gy + 520)], fill=(60, 60, 70), width=16)
+    d.arc((gx, gy + 470, gx + 80, gy + 550), 0, 180, fill=(60, 60, 70), width=16)
+    for x, y in ((-200, 560), (-120, 600), (150, 580), (210, 520)):
+        d.ellipse((gx + x - 10, gy + y - 18, gx + x + 10, gy + y + 18), fill=(220, 240, 255))
+
+def draw_pill(d, gx, gy):
+    cap = Image.new("RGBA", (520, 520), (0, 0, 0, 0)); cd = ImageDraw.Draw(cap)
+    cd.rounded_rectangle((60, 190, 460, 330), radius=70, fill=(250, 250, 250))
+    cd.rounded_rectangle((60, 190, 260, 330), radius=70, fill=(255, 214, 90))
+    cd.rectangle((200, 190, 260, 330), fill=(255, 214, 90))
+    cap = cap.rotate(30, resample=Image.BICUBIC)
+    return cap
+
+def draw_shield(d, gx, gy):
+    d.polygon([(gx, gy + 110), (gx + 180, gy + 170), (gx + 160, gy + 360), (gx, gy + 480), (gx - 160, gy + 360), (gx - 180, gy + 170)], fill=(250, 250, 250))
+    d.line([(gx - 80, gy + 300), (gx - 20, gy + 360), (gx + 90, gy + 230)], fill=(40, 150, 100), width=30)
+
 def make_body():
     BW, BH = W * S, H * S
     img = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
@@ -903,6 +938,14 @@ def make_body():
         draw_gnome(ImageDraw.Draw(sw), cx - 40, 1830)
     elif STYLE == "navy_moon":
         draw_moon(sw, cx - 40, 1830)
+    elif STYLE == "forest_paw":
+        draw_paw(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "sky_umbrella":
+        draw_umbrella(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "purple_pill":
+        _cap = draw_pill(None, 0, 0); sw.alpha_composite(_cap, (int(cx - 40 - 260), 1700 + 40))
+    elif STYLE == "mint_shield":
+        draw_shield(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "maroon_soda":
         draw_soda(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "black_chip":

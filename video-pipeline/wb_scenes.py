@@ -1220,3 +1220,160 @@ for _n in ["bd_title", "bd_date", "bd_growth", "bd_abel", "bd_family", "bd_pledg
            "cl_title", "cl_number", "cl_record", "cl_models", "cl_nino", "cl_paris", "cl_outro",
            "sd_title", "sd_deadline", "sd_bills", "sd_iran", "sd_effects", "sd_more", "sd_outro"]:
     SCENES[_n] = globals()[_n]
+
+# ---- Good news, week of Dec 1, 2026 ----
+def lion(cx, cy, s=1.0, c=ORANGE):
+    return [ellipse(cx, cy, 90 * s, 80 * s, c, 9), ellipse(cx - 60 * s, cy - 70 * s, 24 * s, 24 * s, c, 8), ellipse(cx + 60 * s, cy - 70 * s, 24 * s, 24 * s, c, 8),
+            ellipse(cx - 30 * s, cy - 10 * s, 8 * s, 8 * s, INK, 8), ellipse(cx + 30 * s, cy - 10 * s, 8 * s, 8 * s, INK, 8),
+            ("line", [(cx - 14 * s, cy + 24 * s), (cx, cy + 36 * s), (cx + 14 * s, cy + 24 * s)], INK, 7)]
+def bridge(cx, cy, s=1.0):
+    out = [("line", [(cx - 420 * s, cy + 100 * s), (cx - 300 * s, cy - 40 * s), (cx + 300 * s, cy - 40 * s), (cx + 420 * s, cy + 100 * s)], GREEN, 10)]
+    for k in range(6):
+        x = cx - 250 * s + k * 100 * s
+        out += [("line", [(x, cy - 40 * s), (x - 20 * s, cy - 90 * s), (x + 20 * s, cy - 110 * s), (x + 10 * s, cy - 40 * s)], GREEN, 7)]
+    out += [("line", [(cx - 460 * s, cy + 160 * s), (cx + 460 * s, cy + 160 * s)], INK, 7), ("line", [(cx - 460 * s, cy + 230 * s), (cx + 460 * s, cy + 230 * s)], INK, 7)]
+    for k in range(5):
+        out += [("line", [(cx - 380 * s + k * 200 * s, cy + 195 * s), (cx - 320 * s + k * 200 * s, cy + 195 * s)], (150, 150, 160), 6)]
+    return out
+def wc_title():
+    return [T(70, 560, "World's biggest", 110, INK, "marker"), T(70, 700, "ANIMAL BRIDGE", 110, GREEN, "marker"), *bridge(540, 1000, 0.95)]
+def wc_where():
+    out = heading("Where is it?")
+    out += [*bridge(540, 900, 0.8), T(80, 1110, "over the 101 Freeway", 66, BLUE, "marker"), T(80, 1190, "near Los Angeles", 62, INK)]
+    return out
+def wc_size():
+    out = heading("How big?")
+    out += [*arrow(120, 800, 920, 800, BLUE, 9), *arrow(920, 800, 120, 800, BLUE, 9), T(300, 840, "1,250 ft", 120, BLUE, "marker"),
+            T(80, 1060, "covered in native plants", 64, GREEN), T(80, 1140, "so animals skip the cars", 64, INK)]
+    return out
+def wc_why():
+    out = heading("Why build it?")
+    out += [*lion(300, 900, 1.2), ("line", [(470, 760), (470, 1060)], INK, 9), ("line", [(130, 760), (130, 1060)], INK, 9),
+            T(560, 800, "boxed in by", 66, INK), T(560, 880, "freeways", 80, RED, "marker"), T(560, 970, "+ the ocean", 70, BLUE, "marker")]
+    return out
+def wc_animals():
+    out = heading("Already spotted")
+    out += [*lion(240, 880, 1.1), *lion(440, 960, 0.6), *lion(580, 960, 0.6),
+            T(700, 820, "bobcats", 62, ORANGE), T(700, 900, "foxes", 62, ORANGE), T(700, 980, "deer", 62, ORANGE),
+            T(80, 1140, "a mama lion + 2 kittens!", 64, GREEN)]
+    return out
+def wc_cost():
+    out = heading("The price tag")
+    out += [T(80, 760, "$114M", 170, GREEN, "marker"), T(80, 990, "$25M from one", 70, INK), T(80, 1070, "foundation", 70, INK)]
+    return out
+def wc_outro():
+    return [T(80, 580, "Need one in", 120, INK, "marker"), T(80, 730, "your city?", 140, GREEN, "marker"), *bubble("comment!", ORANGE, 1070)]
+
+def cloud(cx, cy, s=1.0, c=BLUE):
+    return [ellipse(cx - 70 * s, cy, 70 * s, 55 * s, c, 8), ellipse(cx + 20 * s, cy - 30 * s, 85 * s, 70 * s, c, 8), ellipse(cx + 100 * s, cy + 5 * s, 60 * s, 50 * s, c, 8)]
+def rain(cx, cy, s=1.0):
+    return [("line", [(cx + k * 50 * s, cy), (cx + k * 50 * s - 20 * s, cy + 60 * s)], BLUE, 7) for k in range(-2, 4)]
+def heart(cx, cy, s=1.0, c=RED):
+    return ("line", [(cx, cy + 110 * s), (cx - 120 * s, cy - 10 * s), (cx - 120 * s, cy - 70 * s), (cx - 70 * s, cy - 110 * s), (cx, cy - 70 * s),
+                     (cx + 70 * s, cy - 110 * s), (cx + 120 * s, cy - 70 * s), (cx + 120 * s, cy - 10 * s), (cx, cy + 110 * s)], c, 10)
+def hd_title():
+    return [T(70, 560, "Wife in labor.", 110, INK, "marker"), T(70, 700, "He stopped", 120, BLUE, "marker"), T(70, 840, "to save the cars.", 100, BLUE, "marker"),
+            *cloud(700, 1080, 1.0), *rain(700, 1160, 1.0)]
+def hd_storm():
+    out = heading("The storm")
+    out += [*cloud(300, 860, 1.2), *rain(300, 960, 1.2),
+            T(560, 780, "7+ inches", 96, BLUE, "marker"), T(560, 900, "of rain in", 66, INK), T(560, 970, "2 days", 80, RED, "marker"),
+            T(80, 1140, "Newhall, California", 64, INK)]
+    return out
+def hd_flood():
+    out = heading("The problem")
+    out += [rect(120, 800, 300, 900, INK, 8), rect(380, 800, 560, 900, INK, 8),
+            ("line", [(80 + i * 20, 930 + 12 * math.sin(i * 0.6)) for i in range(45)], BLUE, 9),
+            rect(700, 950, 900, 1010, INK, 8), T(670, 1030, "clogged!", 66, RED, "marker"),
+            T(80, 1140, "the lot was flooding fast", 62, INK)]
+    return out
+def hd_drain():
+    out = heading("The fix")
+    out += [ellipse(240, 860, 70, 70, INK, 9), ("line", [(240, 930), (240, 1060)], INK, 9), ("line", [(240, 960), (360, 1040)], INK, 9),
+            rect(380, 1040, 560, 1090, INK, 8), *arrow(470, 980, 470, 1060, BLUE, 8),
+            T(620, 820, "cleared in", 66, INK), T(620, 900, "SECONDS", 90, GREEN, "marker"), check(640, 1060, 1.0)]
+    return out
+def hd_hospital():
+    out = heading("Then...")
+    out += [rect(140, 780, 480, 1100, INK, 9), ("line", [(310, 820), (310, 940)], RED, 14), ("line", [(250, 880), (370, 880)], RED, 14),
+            *arrow(560, 940, 760, 940, BLUE, 10), T(560, 800, "rushed to", 70, INK), T(560, 1000, "his wife", 80, BLUE, "marker")]
+    return out
+def hd_baby():
+    out = heading("Welcome, baby girl!")
+    out += [heart(300, 920, 1.3, RED), T(560, 790, "7.6 lbs", 110, RED, "marker"), T(560, 940, "daughter", 76, INK), T(560, 1010, "number 3", 76, BLUE, "marker"),
+            T(80, 1160, "healthy and happy", 66, GREEN)]
+    return out
+def hd_outro():
+    return [T(80, 580, "Tag a dad", 140, INK, "marker"), T(80, 740, "like this!", 140, BLUE, "marker"), heart(760, 1080, 0.9, RED)]
+
+def capsule(cx, cy, s=1.0):
+    return [ellipse(cx, cy, 200 * s, 70 * s, INK, 9), ("line", [(cx, cy - 70 * s), (cx, cy + 70 * s)], INK, 8),
+            ("line", [(cx - 160 * s, cy - 20 * s), (cx - 40 * s, cy - 40 * s)], ORANGE, 8)]
+def pc_title():
+    return [T(70, 560, "A pill that", 120, INK, "marker"), T(70, 710, "brings HOPE", 140, GREEN, "marker"), *capsule(540, 1050, 1.3)]
+def pc_hard():
+    out = heading("The enemy")
+    out += [T(80, 760, "pancreatic", 100, RED, "marker"), T(80, 880, "cancer", 120, RED, "marker"),
+            T(80, 1060, "hard to catch early", 64, INK), T(80, 1140, "hard to treat", 64, INK)]
+    return out
+def pc_trial():
+    out = heading("The trial")
+    for i in range(10):
+        for j in range(3):
+            out += [ellipse(130 + i * 72, 800 + j * 90, 22, 22, BLUE, 7)]
+    out += [T(80, 1080, "61 patients", 90, BLUE, "marker"), T(560, 1100, "pill + chemo", 64, INK)]
+    return out
+def pc_ninety():
+    out = heading("Tumors stopped growing")
+    for i in range(10):
+        out += [ellipse(130 + i * 82, 860, 30, 30, GREEN if i < 9 else (150, 150, 160), 8)]
+    out += [T(80, 960, "9 out of 10", 140, GREEN, "marker")]
+    return out
+def pc_shrink():
+    out = heading("Even better")
+    out += [ellipse(240, 920, 130, 130, RED, 9), *arrow(400, 920, 560, 920, INK, 9), ellipse(680, 920, 50, 50, RED, 9),
+            T(80, 1100, "~6 in 10 shrank", 76, GREEN, "marker")]
+    return out
+def pc_next():
+    out = heading("What's next")
+    out += [T(80, 780, "early results", 80, ORANGE, "marker"), *arrow(120, 900, 120, 1000, INK, 8),
+            T(80, 1030, "BIG trial next", 96, BLUE, "marker")]
+    return out
+def pc_outro():
+    return [T(80, 580, "Share some", 130, INK, "marker"), T(80, 730, "good news", 140, GREEN, "marker"), heart(760, 1080, 0.9, RED)]
+
+def shield(cx, cy, s=1.0, c=GREEN):
+    return [("line", [(cx, cy - 150 * s), (cx + 140 * s, cy - 100 * s), (cx + 120 * s, cy + 60 * s), (cx, cy + 160 * s), (cx - 120 * s, cy + 60 * s), (cx - 140 * s, cy - 100 * s), (cx, cy - 150 * s)], c, 10),
+            check(cx - 60 * s, cy, 1.1 * s, c)]
+def ms_title():
+    return [T(70, 560, "Measles deaths:", 110, INK, "marker"), T(70, 700, "RECORD LOW", 150, GREEN, "marker"), *shield(800, 1060, 1.0)]
+def ms_number():
+    out = heading("2025, worldwide")
+    out += [T(80, 780, "~72,000", 170, RED, "marker"), T(80, 1010, "deaths, says the WHO", 66, INK)]
+    return out
+def ms_drop():
+    out = heading("Since 2000")
+    out += [("line", [(120, 1100), (120, 760)], INK, 7), ("line", [(120, 1100), (900, 1100)], INK, 7),
+            ("line", [(140, 790), (400, 900), (650, 1030), (880, 1070)], GREEN, 10), *arrow(820, 1000, 880, 1070, GREEN, 9),
+            T(500, 760, "-91%", 130, GREEN, "marker")]
+    return out
+def ms_saved():
+    out = heading("Lives saved")
+    out += [T(80, 760, "60 MILLION+", 130, GREEN, "marker"), *shield(300, 1060, 0.7), T(500, 1040, "by vaccines", 76, BLUE, "marker")]
+    return out
+def ms_catch():
+    out = heading("The catch")
+    out += [T(80, 770, "vaccine gaps", 90, ORANGE, "marker"), T(80, 900, "U.S. lost its", 70, INK), T(80, 980, "measles-free status", 70, RED, "marker")]
+    return out
+def ms_vax():
+    out = heading("The fix")
+    out += [T(80, 770, "2 doses =", 100, INK, "marker"), T(80, 900, "~97%", 170, GREEN, "marker"), T(80, 1120, "protection", 70, BLUE)]
+    return out
+def ms_outro():
+    return [T(80, 580, "Did you", 140, INK, "marker"), T(80, 730, "know that?", 140, GREEN, "marker"), *bubble("comment!", BLUE, 1070)]
+
+for _n in ["wc_title", "wc_where", "wc_size", "wc_why", "wc_animals", "wc_cost", "wc_outro",
+           "hd_title", "hd_storm", "hd_flood", "hd_drain", "hd_hospital", "hd_baby", "hd_outro",
+           "pc_title", "pc_hard", "pc_trial", "pc_ninety", "pc_shrink", "pc_next", "pc_outro",
+           "ms_title", "ms_number", "ms_drop", "ms_saved", "ms_catch", "ms_vax", "ms_outro"]:
+    SCENES[_n] = globals()[_n]

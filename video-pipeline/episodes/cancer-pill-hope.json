@@ -1,0 +1,70 @@
+{
+ "name": "cancer-pill-hope",
+ "layout": "whiteboard",
+ "theme": "blueprint",
+ "series": "Good news",
+ "sweater": "purple_pill",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Early trial data, not medical advice. Source: Pharmaceutical Journal.",
+ "lines": [
+  {
+   "say": "A new pill is giving real hope against one of the deadliest cancers.",
+   "show": "A new pill is giving real hope against one of the deadliest cancers.",
+   "chip": "MEDICAL HOPE",
+   "board": "pc_title",
+   "color": "accent"
+  },
+  {
+   "say": "Pancreatic cancer is hard to catch early and hard to treat.",
+   "show": "Pancreatic cancer is hard to catch early and hard to treat.",
+   "chip": "THE ENEMY",
+   "board": "pc_hard",
+   "color": "red"
+  },
+  {
+   "say": "In an early trial, sixty-one patients with advanced pancreatic cancer took a new daily pill along with chemo.",
+   "show": "In an early trial, 61 patients with advanced pancreatic cancer took a new daily pill along with chemo.",
+   "chip": "THE TRIAL",
+   "board": "pc_trial",
+   "color": "accent"
+  },
+  {
+   "say": "In about nine out of ten patients, the tumors stopped growing.",
+   "show": "In about nine out of ten patients, the tumors stopped growing.",
+   "chip": "THE RESULT",
+   "board": "pc_ninety",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "About six in ten saw their tumors shrink, and in a few, scans couldn't find them anymore.",
+   "show": "About six in ten saw their tumors shrink, and in a few, scans couldn't find them anymore.",
+   "chip": "EVEN BETTER",
+   "board": "pc_shrink",
+   "color": "accent"
+  },
+  {
+   "say": "It's still early, and a much bigger trial is next. But doctors call the results encouraging.",
+   "show": "It's still early, and a much bigger trial is next. But doctors call the results encouraging.",
+   "chip": "WHAT'S NEXT",
+   "board": "pc_next",
+   "color": "warn"
+  },
+  {
+   "say": "Share this with someone who needs some good news today.",
+   "show": "Share this with someone who needs some good news today.",
+   "chip": "SHARE IT",
+   "board": "pc_outro",
+   "color": "accent"
+  }
+ ]
+}
