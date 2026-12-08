@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1600px;height:1000px;overflow:hidden;}
+  body{background:#0c1012;font-family:Inter,sans-serif;color:#f4f1e7;display:flex;gap:44px;justify-content:center;align-items:center;}
+  .s{width:440px;height:860px;border-radius:40px;position:relative;overflow:hidden;box-sizing:border-box;padding:56px 44px;box-shadow:0 30px 70px rgba(0,0,0,.5);}
+  .prog{position:absolute;top:22px;left:24px;right:24px;display:flex;gap:6px;}
+  .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);}
+  .prog i.on{background:#fff;}
+  .brand{display:flex;align-items:center;gap:10px;font:700 15px/1 Inter;letter-spacing:.2em;opacity:.85;}
+  .brand img{width:34px;height:34px;border-radius:8px;}
+  .big{font:800 150px/.9 "Inter Display",Inter;letter-spacing:-.04em;margin-top:150px;}
+  .lbl{font:700 40px/1.05 "Inter Display",Inter;margin-top:14px;letter-spacing:-.01em;}
+  .sub{font:500 21px/1.45 Inter;margin-top:22px;opacity:.85;}
+  .s1{background:linear-gradient(170deg,#2e7d4f,#14271b);}
+  .s2{background:linear-gradient(170deg,#e8c66a,#c48f22);color:#1d2a22;}
+  .s3{background:linear-gradient(170deg,#f6f1e3,#e2ecd3);color:#1d2a22;}
+  .list{margin-top:40px;}
+  .li{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1.5px solid rgba(29,42,34,.2);}
+  .li b{font:800 30px/1 Inter;width:40px;}
+  .li span{font:600 26px/1.2 Inter;}
+  .li small{margin-left:auto;font:600 18px/1 Inter;opacity:.7;}
+  .zero{font:800 260px/.85 "Inter Display",Inter;letter-spacing:-.05em;color:#2e7d4f;margin-top:110px;}
+  .lock{display:flex;gap:14px;align-items:flex-start;margin-top:40px;background:#fff;border-radius:18px;padding:20px;font:500 18px/1.4 Inter;color:#3a4a40;}
+  .lock svg{flex:none;width:30px;height:30px;}
+  .share{position:absolute;left:44px;right:44px;bottom:44px;text-align:center;border-radius:999px;padding:18px;font:700 19px/1 Inter;}
+</style></head>
+<body>
+<div class="s s1">
+  <div class="prog"><i class="on"></i><i></i><i></i></div>
+  <div class="brand"><img src="../../logo.png">YOUR 2027 OUTSIDE</div>
+  <div class="big">143</div>
+  <div class="lbl">times you went outside on purpose.</div>
+  <div class="sub">That’s 212 miles. Your couch misses you. It’ll be fine.</div>
+  <div class="share" style="background:rgba(255,255,255,.15)">Tap to continue</div>
+</div>
+<div class="s s2">
+  <div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="brand"><img src="../../logo.png">YOUR TOP SPOTS</div>
+  <div class="lbl" style="margin-top:120px;font-size:52px">You have a favorite bench. We won’t say which.</div>
+  <div class="list">
+    <div class="li"><b>1</b><span>Riverside Park</span><small>38 visits</small></div>
+    <div class="li"><b>2</b><span>Oak Hollow Trail</span><small>21</small></div>
+    <div class="li"><b>3</b><span>Mill Pond</span><small>12</small></div>
+  </div>
+  <div class="share" style="background:rgba(29,42,34,.12)">Tap to continue</div>
+</div>
+<div class="s s3">
+  <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="brand"><img src="../../logo.png">ADS YOU SAW</div>
+  <div class="zero">0</div>
+  <div class="lbl">Not one. All year.</div>
+  <div class="lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="#2e7d4f"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#2e7d4f" stroke-width="2.4" fill="none"/></svg><span>This recap was worked out on your phone. We never saw it, and neither did anyone else.</span></div>
+  <div class="share" style="background:#2e7d4f;color:#fff">Share my year outside</div>
+</div>
+</body></html>

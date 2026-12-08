@@ -6,6 +6,15 @@ const jobs = {
   billboard: [1600, 900],
   hunt: [1080, 1350],
   landing: [1440, 900],
+  degrees: [1600, 1000],
+  summons: [1080, 1350],
+  ooo: [1440, 900],
+  wallet: [1080, 1350],
+  wrapped: [1600, 1000],
+  acorns: [1080, 1350],
+  tour: [1080, 1350],
+  squirrel: [1080, 1350],
+  proclamation: [1080, 1350],
 };
 (async () => {
   const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(jobs);

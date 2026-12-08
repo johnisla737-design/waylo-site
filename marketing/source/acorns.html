@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1080px;height:1350px;overflow:hidden;}
+  body{background:radial-gradient(ellipse at 70% 30%,#24452f,#0c1012 75%);font-family:Inter,sans-serif;color:#f4f1e7;position:relative;}
+  .txt{position:absolute;left:70px;top:150px;width:430px;}
+  .txt img{width:76px;height:76px;border-radius:17px;}
+  .k{margin-top:40px;font:700 18px/1 Inter;letter-spacing:.34em;color:#d9b45a;}
+  h1{font:700 76px/1 "Caladea",serif;margin:18px 0 0;}
+  h1 em{color:#e8c66a;}
+  .p{font:500 25px/1.45 Inter;color:#dfe6da;margin-top:28px;}
+  .p b{color:#fff;}
+  .odds{margin-top:36px;border:1.5px solid rgba(217,180,90,.5);border-radius:18px;padding:22px 24px;}
+  .odds small{display:block;font:700 14px/1 Inter;letter-spacing:.2em;color:#d9b45a;}
+  .odds b{display:block;font:800 40px/1.1 Inter;margin-top:10px;}
+  .fine{position:absolute;left:70px;right:70px;bottom:46px;font:500 15px/1.5 Inter;color:#8d9a91;}
+  .phone{position:absolute;right:70px;top:170px;width:460px;height:940px;background:#0c1012;border-radius:66px;padding:14px;box-sizing:border-box;box-shadow:0 50px 90px rgba(0,0,0,.5),0 0 0 2px #2a3236 inset;transform:rotate(3deg);}
+  .screen{width:100%;height:100%;border-radius:54px;overflow:hidden;position:relative;background:#eef0ea;}
+  .screen svg{position:absolute;inset:0;width:100%;height:100%;}
+  .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:36px;background:#0c1012;border-radius:22px;z-index:3;}
+  .chip{position:absolute;top:70px;left:20px;right:20px;background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 20px rgba(0,0,0,.12);color:#1d2a22;z-index:2;}
+  .chip svg{position:static;width:34px;height:34px;flex:none;}
+  .chip b{font:700 18px/1.2 Inter;display:block;}
+  .chip small{font:500 14px/1.2 Inter;color:#5d6b62;display:block;}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:22px 24px 34px;color:#1d2a22;box-shadow:0 -10px 30px rgba(0,0,0,.1);z-index:2;}
+  .sheet .h{width:40px;height:5px;border-radius:3px;background:#d6d9d4;margin:0 auto 16px;}
+  .sheet b{display:block;font:800 26px/1.15 Inter;}
+  .sheet small{display:block;font:500 16px/1.4 Inter;color:#5d6b62;margin-top:6px;}
+  .sheet .btn{margin-top:16px;background:#c48f22;color:#fff;text-align:center;border-radius:999px;padding:16px;font:700 18px/1 Inter;}
+</style></head>
+<body>
+<div class="txt">
+  <img src="../../logo.png">
+  <div class="k">EVERY PARK · EVERY DAY</div>
+  <h1>Acorns are<br>hiding in <em>every park.</em></h1>
+  <div class="p">Walk into any park and collect the acorns on your map. <b>One in 50,000 is golden</b>, and it’s worth $1,000.</div>
+  <div class="odds"><small>GOLDEN ACORNS FOUND THIS MONTH</small><b>3 of 12</b></div>
+</div>
+<div class="phone"><div class="screen">
+  <div class="notch"></div>
+  <svg viewBox="0 0 432 912" id="map">
+    <rect width="432" height="912" fill="#eef0ea"/>
+    <g stroke="#ffffff" stroke-width="14" fill="none"><path d="M-10,120 L450,190"/><path d="M-10,700 L450,640"/><path d="M90,-10 L60,920"/><path d="M380,-10 L400,920"/></g>
+    <path d="M70,210 C140,170 300,190 370,240 C420,300 410,460 380,560 C340,640 200,660 120,620 C60,580 40,380 70,210Z" fill="#c8ddb4"/>
+    <ellipse cx="250" cy="420" rx="70" ry="44" fill="#b4d3e6"/>
+    <path d="M100,260 C180,300 160,380 240,370 C320,360 300,480 350,540" stroke="#e8dcc0" stroke-width="7" fill="none" stroke-dasharray="1 0"/>
+    <path d="M120,580 C170,520 200,520 250,470" stroke="#e8dcc0" stroke-width="7" fill="none"/>
+    <g id="acorns"></g>
+    <circle cx="160" cy="470" r="11" fill="#378ADD" stroke="#fff" stroke-width="4"/>
+    <circle cx="160" cy="470" r="26" fill="#378ADD" opacity=".15"/>
+  </svg>
+  <div class="chip"><svg width="34" height="34" viewBox="0 0 200 230"><path d="M38,92 C38,212 100,226 100,226 C100,226 162,212 162,92 Z" fill="#a87a3a"/><path d="M22,92 C22,48 60,34 100,34 C140,34 178,48 178,92 C178,102 168,106 100,106 C32,106 22,102 22,92Z" fill="#6e4808"/></svg><div><b>7 acorns nearby</b><small>Riverside Park · you’ve collected 112</small></div></div>
+  <div class="sheet"><div class="h"></div><b>Something is glowing by the pond.</b><small>About 300 ft away. Stay on the path.</small><div class="btn">Walk there</div></div>
+</div></div>
+<div class="fine">MOCKUP. No purchase necessary. Open to legal residents of [eligible states], 13+; under-18 prizes paid to a parent or guardian. Odds depend on the number of acorns collected. Official rules: [link].</div>
+<script>
+var pts=[[130,300],[300,260],[340,350],[110,420],[210,540],[320,520],[180,360],[260,600]],h='';
+function acorn(x,y,gold){var s=gold?1.15:.8,fillB=gold?'#f0c75a':'#a87a3a',fillC=gold?'#c48f22':'#6e4808';
+ return (gold?'<circle cx="'+x+'" cy="'+y+'" r="38" fill="#f0c75a" opacity=".35"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="#f0c75a" opacity=".4"/>':'')+
+ '<g transform="translate('+(x-14*s)+','+(y-16*s)+') scale('+(0.14*s)+')"><path d="M38,92 C38,212 100,226 100,226 C100,226 162,212 162,92 Z" fill="'+fillB+'"/><path d="M22,92 C22,48 60,34 100,34 C140,34 178,48 178,92 C178,102 168,106 100,106 C32,106 22,102 22,92Z" fill="'+fillC+'"/></g>';}
+pts.forEach(function(p){h+=acorn(p[0],p[1],false);});
+h+=acorn(300,430,true);
+document.getElementById('acorns').innerHTML=h;
+</script>
+</body></html>

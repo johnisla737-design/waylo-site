@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1600px;height:1000px;overflow:hidden;}
+  body{background:radial-gradient(ellipse at 50% 30%,#22402c,#0c1012 75%);font-family:Inter,sans-serif;color:#f4f1e7;position:relative;}
+  .head{position:absolute;top:90px;left:0;right:0;text-align:center;}
+  .head small{font:700 18px/1 Inter;letter-spacing:.4em;color:#d9b45a;}
+  .head h1{margin:16px 0 0;font:700 64px/1 "Caladea",serif;}
+  .head h1 em{color:#a9c78f;}
+  .row{position:absolute;top:300px;left:0;right:0;display:flex;justify-content:center;gap:40px;align-items:flex-end;}
+  .d{width:440px;background:#f6f1e3;color:#1d2a22;border-radius:6px;position:relative;box-sizing:border-box;padding:34px 30px 30px;text-align:center;
+     box-shadow:0 30px 60px rgba(0,0,0,.45);}
+  .d:before{content:"";position:absolute;inset:12px;border:2px solid var(--c);}
+  .d:after{content:"";position:absolute;inset:18px;border:1px solid var(--c);}
+  .d1{--c:#2e5b3f;transform:rotate(-4deg) translateY(10px);}
+  .d2{--c:#26466b;transform:translateY(-20px);}
+  .d3{--c:#7a2533;transform:rotate(4deg) translateY(10px);}
+  .lvl{font:700 13px/1 Inter;letter-spacing:.3em;color:var(--c);margin-top:14px;}
+  .t{font:700 40px/1.05 "Caladea",serif;margin:14px 0 6px;color:var(--c);}
+  .t span{display:block;font-size:24px;font-style:italic;font-weight:400;color:#5d6b62;margin-bottom:6px;}
+  .who{font:700 30px/1 "Caladea",serif;margin:18px auto 0;border-bottom:1.5px solid #1d2a22;padding-bottom:8px;width:70%;}
+  .req{font:500 15px/1.4 Inter;color:#5d6b62;margin-top:14px;}
+  .seal{width:96px;height:96px;margin:18px auto 0;display:block;}
+  .cap{width:70px;height:46px;display:block;margin:0 auto;}
+  .ribbon{position:absolute;left:50%;transform:translateX(-50%);bottom:-26px;background:var(--c);color:#f6f1e3;font:800 14px/1 Inter;letter-spacing:.18em;padding:12px 18px;border-radius:4px;white-space:nowrap;}
+  .foot{position:absolute;bottom:90px;left:0;right:0;text-align:center;font:500 20px/1.4 Inter;color:#a3b0a6;}
+  .foot b{color:#f4f1e7;}
+</style></head>
+<body>
+<div class="head"><small>WAYLO UNIVERSITY OF THE OUTDOORS</small><h1>Keep walking. <em>Keep graduating.</em></h1></div>
+<div class="row">
+  <div class="d d1">
+    <svg class="cap" viewBox="0 0 70 46"><path d="M35,2 L68,16 L35,30 L2,16Z" fill="#2e5b3f"/><path d="M16,22 V34 C16,40 54,40 54,34 V22 L35,30Z" fill="#2e5b3f"/><path d="M62,18 V32" stroke="#d9b45a" stroke-width="2.5"/><circle cx="62" cy="34" r="3" fill="#d9b45a"/></svg>
+    <div class="lvl">DEGREE I</div>
+    <div class="t"><span>Bachelor of</span>Outside Studies</div>
+    <div class="who">Alex R.</div>
+    <div class="req">Awarded for visiting 10 parks</div>
+    <svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2e5b3f"/><circle cx="50" cy="50" r="38" fill="none" stroke="#f6f1e3" stroke-width="1.5"/><text x="50" y="58" text-anchor="middle" font-family="Caladea" font-weight="700" font-size="26" fill="#f6f1e3">B.O.S.</text></svg>
+    <div class="ribbon">10 PARKS</div>
+  </div>
+  <div class="d d2">
+    <svg class="cap" viewBox="0 0 70 46"><path d="M35,2 L68,16 L35,30 L2,16Z" fill="#26466b"/><path d="M16,22 V34 C16,40 54,40 54,34 V22 L35,30Z" fill="#26466b"/><path d="M62,18 V32" stroke="#d9b45a" stroke-width="2.5"/><circle cx="62" cy="34" r="3" fill="#d9b45a"/></svg>
+    <div class="lvl">DEGREE II</div>
+    <div class="t"><span>Master of</span>Grass</div>
+    <div class="who">Alex R.</div>
+    <div class="req">Awarded for visiting 25 parks<br>Thesis: “On the Bench, and Why”</div>
+    <svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#26466b"/><circle cx="50" cy="50" r="38" fill="none" stroke="#f6f1e3" stroke-width="1.5"/><text x="50" y="58" text-anchor="middle" font-family="Caladea" font-weight="700" font-size="26" fill="#f6f1e3">M.G.</text></svg>
+    <div class="ribbon">25 PARKS</div>
+  </div>
+  <div class="d d3">
+    <svg class="cap" viewBox="0 0 70 46"><path d="M35,2 L68,16 L35,30 L2,16Z" fill="#7a2533"/><path d="M16,22 V34 C16,40 54,40 54,34 V22 L35,30Z" fill="#7a2533"/><path d="M62,18 V32" stroke="#d9b45a" stroke-width="2.5"/><circle cx="62" cy="34" r="3" fill="#d9b45a"/></svg>
+    <div class="lvl">DEGREE III</div>
+    <div class="t"><span>Doctor of Philosophy in</span>Touching Grass</div>
+    <div class="who">Dr. Alex R.</div>
+    <div class="req">Awarded for visiting 50 parks<br>Entitled to be called “Doctor” outdoors</div>
+    <svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7a2533"/><circle cx="50" cy="50" r="38" fill="none" stroke="#d9b45a" stroke-width="1.5"/><text x="50" y="58" text-anchor="middle" font-family="Caladea" font-weight="700" font-size="26" fill="#d9b45a">Ph.D.</text></svg>
+    <div class="ribbon">50 PARKS</div>
+  </div>
+</div>
+<div class="foot">Every degree is earned with real Nature Passport stamps. <b>Commencement: first Saturday of spring, in a park near you.</b></div>
+</body></html>
