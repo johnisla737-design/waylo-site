@@ -40,18 +40,22 @@ for c in clips:
 N = math.ceil(ends[-1] + 8) * FPS  # simulate long, trim after the escape
 
 # ---------------- physics ----------------
-CX, CY = 540, 1000
-NR = cfg.get("rings", 8)
+SPLIT = bool(cfg.get("host"))
+TOPH, BAND1 = 960, 1048          # split: host 0..920, title band 920..1010, game below
+CX, CY = (540, 1494) if SPLIT else (540, 1000)
+R0, DR = (80, 46) if SPLIT else (118, 50)
+NR = cfg.get("rings", 7 if SPLIT else 8)
 rng = np.random.default_rng(cfg.get("seed", 7))
 t_first, t_last = 2.4, ends[-1] - 1.7
-rings = [dict(R=118 + 50 * k, ang=rng.uniform(0, TAU), w=(1 if k % 2 else -1) * (1.0 + 0.16 * k),
+rings = [dict(R=R0 + DR * k, ang=rng.uniform(0, TAU), w=(1 if k % 2 else -1) * (1.0 + 0.16 * k),
               open=t_first + (t_last - t_first) * k / (NR - 1), alive=True, broke=-1, by=-1, idx=k) for k in range(NR)]
-RMAX = 36 if MODE == "race" else 44
+RMAX = (28 if MODE == "race" else 34) if SPLIT else (36 if MODE == "race" else 44)
+BR0 = 15.0 if SPLIT else (18.0 if MODE == "race" else 20.0)
 if MODE == "race":
-    balls = [dict(x=CX - 45, y=CY - 20, vx=-230.0, vy=-90.0, r=18.0, score=0),
-             dict(x=CX + 45, y=CY - 20, vx=230.0, vy=-110.0, r=18.0, score=0)]
+    balls = [dict(x=CX - 40, y=CY - 15, vx=-230.0, vy=-90.0, r=BR0, score=0),
+             dict(x=CX + 40, y=CY - 15, vx=230.0, vy=-110.0, r=BR0, score=0)]
 else:
-    balls = [dict(x=CX, y=CY - 30, vx=240.0, vy=-100.0, r=20.0, score=0)]
+    balls = [dict(x=CX, y=CY - 25, vx=240.0, vy=-100.0, r=BR0, score=0)]
 G = 1500.0
 def gap_of(rg, br, t):
     hw = math.asin(min(0.95, br / rg["R"]))
@@ -107,7 +111,7 @@ for fi in range(N):
                 rv = (A["vx"] - B["vx"]) * nx + (A["vy"] - B["vy"]) * ny
                 if rv > 0:
                     A["vx"] -= rv * nx; A["vy"] -= rv * ny; B["vx"] += rv * nx; B["vy"] += rv * ny
-                    if not bounces or t - max(b_[0] for b_ in bounces[-3:] if b_[1] == 2 or True) > 0.15:
+                    if t - max([b_[0] for b_ in bounces[-6:] if b_[1] == 2] or [-1]) > 0.25:
                         bounces.append((t, 2, nbroke))
                 ov = (A["r"] + B["r"] - d) / 2
                 A["x"] -= nx * ov; A["y"] -= ny * ov; B["x"] += nx * ov; B["y"] += ny * ov
@@ -206,8 +210,8 @@ elif TH == "whiteboard":
         sd.ellipse((x - 160, y - 40, x + 160, y + 40), fill=(150, 160, 175, 18))
     BG.alpha_composite(sm.filter(ImageFilter.GaussianBlur(30)))
     d = ImageDraw.Draw(BG)
-    d.rounded_rectangle((60, 1850, W - 60, 1890), radius=10, fill=(190, 192, 198))
-    for k, c in enumerate(((30, 30, 30), (30, 80, 200), (200, 40, 40))):
+    if not SPLIT: d.rounded_rectangle((60, 1850, W - 60, 1890), radius=10, fill=(190, 192, 198))
+    for k, c in enumerate(() if SPLIT else ((30, 30, 30), (30, 80, 200), (200, 40, 40))):
         x = 140 + k * 170
         d.rounded_rectangle((x, 1828, x + 140, 1856), radius=12, fill=(245, 245, 245), outline=(120, 120, 120), width=2)
         d.rectangle((x + 112, 1828, x + 140, 1856), fill=c)
@@ -253,7 +257,7 @@ CHALKMASK = None
 # particles: precomputed per break
 PARTS = []
 for (bt, bi, idx) in breaks:
-    R = 118 + 50 * idx; final = idx == NR - 1
+    R = R0 + DR * idx; final = idx == NR - 1
     n = 70 if final else 34
     for k in range(n):
         a = R2.uniform(0, TAU); sp = R2.uniform(180, 560) * (1.5 if final else 1)
@@ -360,7 +364,7 @@ def dyn_bg(img, t):
             d.ellipse((x - s, yy_ - s, x + s, yy_ + s), fill=(c, c, min(255, c + 20)))
     elif TH == "arcade":
         d = ImageDraw.Draw(img)
-        hz = 1640
+        hz = 1860 if SPLIT else 1640
         d.rectangle((0, hz, W, H), fill=(18, 0, 30))
         for k in range(-12, 13):
             d.line([(CX + k * 40, hz), (CX + k * 260, H)], fill=(255, 40, 200), width=2)
@@ -386,7 +390,47 @@ def backout(x):
 def text_c(d, y, s, font, fill, **kw):
     d.text((W / 2 - font.getlength(s) / 2, y), s, font=font, fill=fill, **kw)
 
+BANDSTY = {"galaxy": ((120, 64, 255), (255, 255, 255)), "whiteboard": ((248, 248, 244), (30, 30, 34)),
+           "arcade": ((10, 0, 24), (255, 255, 255)), "chalk": ((122, 84, 52), (245, 245, 238)), "ocean": ((0, 56, 110), (255, 255, 255))}
+def hud_split(d, fr, t):
+    bc, tc = BANDSTY[TH]
+    d.rectangle((0, TOPH, W, BAND1), fill=bc + (255,))
+    if TH == "arcade":
+        d.line([(0, TOPH + 2), (W, TOPH + 2)], fill=(0, 240, 255), width=5); d.line([(0, BAND1 - 3), (W, BAND1 - 3)], fill=(255, 40, 200), width=5)
+    elif TH == "whiteboard":
+        d.line([(0, TOPH + 2), (W, TOPH + 2)], fill=(30, 30, 34), width=5); d.line([(0, BAND1 - 3), (W, BAND1 - 3)], fill=(30, 30, 34), width=5)
+    elif TH == "chalk":
+        d.line([(0, BAND1 - 4), (W, BAND1 - 4)], fill=(150, 108, 70), width=8)
+    title = cfg["title"]
+    f = TF
+    while f.size > 20 and (f.getbbox("Ag")[3] - f.getbbox("Ag")[1] > 62 or f.getlength(title) > W - 80): f = f.font_variant(size=f.size - 2)
+    bb = f.getbbox(title); ty = (TOPH + BAND1) / 2 - (bb[1] + bb[3]) / 2
+    if TH == "arcade":
+        parts = [("RED", BCOL[0]), (" vs ", (255, 255, 255)), ("BLUE", BCOL[1])]
+        x = W / 2 - sum(f.getlength(p) for p, _ in parts) / 2
+        for p, c in parts: d.text((x, ty), p, font=f, fill=c); x += f.getlength(p)
+    else:
+        if TH == "whiteboard":
+            tw = f.getlength(title); d.rectangle((W / 2 - tw / 2 - 14, ty + bb[3] - 26, W / 2 + tw / 2 + 14, ty + bb[3] + 4), fill=(255, 230, 0, 160))
+        text_c(d, ty, title, f, tc)
+    hf = HF.font_variant(size=int(HF.size * 0.72))
+    y = BAND1 + 14
+    ink = (30, 30, 34) if TH == "whiteboard" else (255, 255, 255)
+    if MODE == "race":
+        s0, s1 = fr["scores"]
+        parts = [(f"RED {s0}", BCOL[0]), ("  :  ", (255, 255, 255)), (f"{s1} BLUE", BCOL[1])]
+        x = W / 2 - sum(hf.getlength(p) for p, _ in parts) / 2
+        for p, c in parts: d.text((x, y), p, font=hf, fill=c); x += hf.getlength(p)
+    elif MODE == "speedup":
+        text_c(d, y, f"SPEED x{fr['spd']:.1f}   RINGS LEFT: {fr['left']}", hf, ink)
+    else:
+        text_c(d, y, f"RINGS LEFT: {fr['left']}", hf, ink)
+    if t >= starts[-1] - 0.2:
+        ff = INTER("Inter-Medium.otf", 26)
+        text_c(d, 1878, cfg.get("footer", ""), ff, (110, 110, 120) if TH == "whiteboard" else (210, 210, 220))
+
 def hud(d, fr, t, fi):
+    if SPLIT: return hud_split(d, fr, t)
     title = cfg["title"]; tag = cfg.get("tag", "")
     if TH == "galaxy":
         tw = TF.getlength(title)
@@ -470,6 +514,8 @@ def frame(fi):
         g = L.filter(ImageFilter.GaussianBlur(GLOW)); img.alpha_composite(g)
         if TH != "ocean": img.alpha_composite(g)
     img.alpha_composite(L)
+    if SPLIT:
+        img.paste(host_frame(fi), (0, 0))
     T = Image.new("RGBA", (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(T)
     hud(td, fr, t, fi)
     if TH == "chalk": T = themes.fx_chalk(T)
@@ -485,6 +531,34 @@ def frame(fi):
             img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * fa))))
     if TH == "arcade": img.alpha_composite(SCAN)
     return img.convert("RGB")
+
+HOST_Y0 = 150
+if SPLIT:
+    with wave.open(f"{work}/voice.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(voice, -1, 1) * 32767).astype(np.int16).tobytes())
+    json.dump({"starts": starts, "ends": ends}, open(f"{work}/timing.json", "w"))
+    hkey = json.dumps([key, cfg["host"], DUR])
+    if not (os.path.exists(f"{work}/a2d.mp4") and os.path.exists(f"{work}/a2d.key") and open(f"{work}/a2d.key").read() == hkey):
+        subprocess.run([sys.executable, f"{HERE}/render_2d.py", f"{work}/voice.wav", f"{work}/timing.json", f"{work}/a2d.mp4"], check=True,
+                       env={**os.environ, "DUR": str(DUR), "SWEATER_STYLE": cfg["host"], "EPISODE": os.path.abspath(sys.argv[1])},
+                       stdout=subprocess.DEVNULL)
+        open(f"{work}/a2d.key", "w").write(hkey)
+    _dec = None
+    def host_frame(fi):
+        global _dec
+        if PREV:
+            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{fi / FPS:.3f}", "-i", f"{work}/a2d.mp4", "-frames:v", "1",
+                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        else:
+            if _dec is None:
+                _dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", f"{work}/a2d.mp4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                        stdout=subprocess.PIPE)
+            raw = _dec.stdout.read(1080 * 1400 * 3)
+            if len(raw) < 1080 * 1400 * 3: raw = host_frame.last
+        host_frame.last = raw
+        return Image.frombytes("RGB", (1080, 1400), raw).crop((0, HOST_Y0, W, HOST_Y0 + TOPH))
+    host_frame.last = bytes(1080 * 1400 * 3)
 
 out = os.path.join(HERE, cfg["name"] + ".mp4")
 print("dur", DUR, "bounces", len(bounces), "breaks", [round(b[0], 1) for b in breaks], "esc", esc_t and round(esc_t, 2),

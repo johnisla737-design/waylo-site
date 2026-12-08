@@ -108,6 +108,16 @@ elif STYLE == "graphite_crash":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (70, 74, 84), (54, 58, 66), (96, 100, 112), (10, 12, 16, 255)
 elif STYLE == "navy_moon":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (40, 58, 110), (30, 44, 88), (58, 80, 138), (10, 16, 40, 255)
+elif STYLE == "indigo_saturn":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (62, 48, 140), (48, 36, 116), (86, 70, 166), (16, 10, 44, 255)
+elif STYLE == "brown_owl":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (146, 98, 60), (124, 80, 46), (170, 122, 82), (44, 26, 12, 255)
+elif STYLE == "crimson_heart":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (176, 30, 52), (150, 20, 42), (204, 56, 76), (50, 6, 14, 255)
+elif STYLE == "khaki_pyramid":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (196, 172, 120), (172, 148, 98), (216, 196, 148), (70, 56, 30, 255)
+elif STYLE == "deepsea_whale":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (20, 96, 130), (14, 78, 108), (40, 120, 156), (4, 26, 40, 255)
 else:
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (234, 223, 200), (208, 194, 166), (246, 239, 224), (150, 130, 105, 255)
 TEE = (250, 250, 248)
@@ -920,6 +930,52 @@ def draw_brain(d, gx, gy):
         d.line([(gx + x - 22, gy + y), (gx + x + 22, gy + y)], fill=(255, 230, 90), width=10)
         d.line([(gx + x, gy + y - 22), (gx + x, gy + y + 22)], fill=(255, 230, 90), width=10)
 
+def draw_saturn(d, gx, gy):
+    d.ellipse((gx - 140, gy + 150, gx + 140, gy + 430), fill=(250, 196, 90))
+    d.arc((gx - 120, gy + 190, gx + 100, gy + 400), 200, 260, fill=(255, 226, 150), width=18)
+    d.arc((gx - 260, gy + 250, gx + 260, gy + 340), 0, 180, fill=(250, 240, 220), width=26)
+    d.arc((gx - 260, gy + 250, gx + 260, gy + 340), 200, 340, fill=(250, 240, 220), width=26)
+    for x, y in ((-230, 130), (220, 150), (200, 450), (-210, 440)):
+        d.line([(gx + x - 22, gy + y), (gx + x + 22, gy + y)], fill=(255, 255, 255), width=10)
+        d.line([(gx + x, gy + y - 22), (gx + x, gy + y + 22)], fill=(255, 255, 255), width=10)
+
+def draw_owl(d, gx, gy):
+    B = (236, 210, 160); E = (255, 255, 255)
+    d.ellipse((gx - 170, gy + 150, gx + 170, gy + 480), fill=B)
+    d.polygon([(gx - 150, gy + 190), (gx - 130, gy + 90), (gx - 70, gy + 170)], fill=B)
+    d.polygon([(gx + 150, gy + 190), (gx + 130, gy + 90), (gx + 70, gy + 170)], fill=B)
+    for ox in (-75, 75):
+        d.ellipse((gx + ox - 66, gy + 190, gx + ox + 66, gy + 322), fill=E)
+        d.ellipse((gx + ox - 30, gy + 226, gx + ox + 30, gy + 286), fill=(40, 30, 20))
+    d.polygon([(gx - 26, gy + 320), (gx + 26, gy + 320), (gx, gy + 370)], fill=(240, 150, 40))
+    for k in range(3):
+        d.arc((gx - 90 + k * 60, gy + 390, gx - 30 + k * 60, gy + 440), 20, 160, fill=(190, 150, 100), width=10)
+
+def draw_bigheart(d, gx, gy):
+    C = (250, 250, 250)
+    d.ellipse((gx - 190, gy + 140, gx + 10, gy + 340), fill=C)
+    d.ellipse((gx - 10, gy + 140, gx + 190, gy + 340), fill=C)
+    d.polygon([(gx - 180, gy + 280), (gx + 180, gy + 280), (gx, gy + 480)], fill=C)
+    d.line([(gx - 150, gy + 300), (gx - 60, gy + 300), (gx - 30, gy + 230), (gx + 10, gy + 370), (gx + 50, gy + 280), (gx + 150, gy + 280)],
+           fill=(176, 30, 52), width=18, joint="curve")
+
+def draw_pyramid(d, gx, gy):
+    d.polygon([(gx, gy + 110), (gx + 250, gy + 460), (gx - 250, gy + 460)], fill=(244, 222, 160))
+    d.polygon([(gx, gy + 110), (gx + 250, gy + 460), (gx + 40, gy + 460)], fill=(214, 186, 120))
+    for k in range(1, 5):
+        y = gy + 110 + k * 70; hw = 250 * (y - gy - 110) / 350
+        d.line([(gx - hw, y), (gx + hw, y)], fill=(180, 150, 90), width=6)
+    d.ellipse((gx + 140, gy + 80, gx + 220, gy + 160), fill=(255, 210, 80))
+
+def draw_whale(d, gx, gy):
+    C = (150, 210, 240)
+    d.ellipse((gx - 200, gy + 230, gx + 140, gy + 430), fill=C)
+    d.polygon([(gx + 110, gy + 330), (gx + 250, gy + 230), (gx + 230, gy + 330), (gx + 260, gy + 420)], fill=C)
+    d.chord((gx - 190, gy + 300, gx + 130, gy + 440), 0, 180, fill=(235, 245, 250))
+    d.ellipse((gx - 120, gy + 290, gx - 90, gy + 320), fill=(20, 40, 60))
+    for ox in (-40, 0, 40):
+        d.line([(gx - 70, gy + 220), (gx - 70 + ox, gy + 140)], fill=(200, 235, 255), width=14)
+
 def make_body():
     BW, BH = W * S, H * S
     img = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
@@ -951,6 +1007,16 @@ def make_body():
         draw_gnome(ImageDraw.Draw(sw), cx - 40, 1830)
     elif STYLE == "navy_moon":
         draw_moon(sw, cx - 40, 1830)
+    elif STYLE == "indigo_saturn":
+        draw_saturn(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "brown_owl":
+        draw_owl(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "crimson_heart":
+        draw_bigheart(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "khaki_pyramid":
+        draw_pyramid(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "deepsea_whale":
+        draw_whale(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "hotpink_brain":
         draw_brain(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "forest_paw":

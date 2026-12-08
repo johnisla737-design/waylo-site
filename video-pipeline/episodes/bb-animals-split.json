@@ -1,0 +1,24 @@
+{
+ "name": "bb-animals-split",
+ "theme": "whiteboard",
+ "mode": "escape",
+ "seed": 5,
+ "title": "ANIMAL FACTS",
+ "tag": "you did NOT learn this in school",
+ "footer": "Facts: National Geographic, Smithsonian.",
+ "lines": [
+  "Animal facts you definitely did not learn in school.",
+  "A shrimp's heart is in its head.",
+  "Sea otters hold hands while they sleep, so they don't float away from each other.",
+  "A group of flamingos is called a flamboyance.",
+  "Quick, hit like and follow before the ball gets out.",
+  "Koalas have fingerprints that look almost exactly like ours.",
+  "Sloths can hold their breath for up to forty minutes.",
+  "And crows can remember your face for years, and they tell other crows about you.",
+  "What's your favorite animal? Comment below."
+ ],
+ "voice": "am_puck",
+ "speed": 1.05,
+ "rings": 7,
+ "host": "brown_owl"
+}
