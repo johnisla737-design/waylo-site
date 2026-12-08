@@ -1,0 +1,310 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0c1012;}
+  body{font-family:Inter,sans-serif;color:#f4f1e7;position:relative;}
+  .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#1f3a28 0%,#0c1012 70%);}
+  .scene{position:absolute;inset:0;opacity:0;animation:scene var(--d) linear both;animation-delay:var(--s);}
+  @keyframes scene{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+  .in{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+  .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  .fade{animation:fade .6s ease both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .kick{font:700 22px/1 Inter;letter-spacing:.38em;color:#d9b45a;text-transform:uppercase;}
+  .h{font:800 96px/1 "Inter Display",Inter;letter-spacing:-.03em;margin:22px 0 0;}
+  .h em{font-style:normal;color:#a9c78f;}
+  .h.serif{font:700 92px/1.02 "Caladea",serif;letter-spacing:0;}
+  .p{font:500 34px/1.4 Inter;color:#cfd8cc;margin-top:28px;}
+  .left{position:absolute;left:140px;top:50%;transform:translateY(-50%);width:760px;}
+  .stepno{position:absolute;left:140px;top:110px;font:700 20px/1 Inter;letter-spacing:.3em;color:#7f9e6a;}
+  .logo{width:120px;height:120px;border-radius:28px;}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+  .x{color:#e07a5f;}
+  /* loop */
+  .loopwrap{position:absolute;left:50%;top:54%;width:760px;height:760px;transform:translate(-50%,-50%);}
+  .node{position:absolute;width:210px;margin-left:-105px;margin-top:-44px;text-align:center;}
+  .node b{display:inline-block;background:#f6f1e3;color:#1d2a22;font:800 26px/1 Inter;padding:18px 24px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);}
+  .node small{display:block;margin-top:10px;font:500 18px/1.3 Inter;color:#a3b0a6;}
+  .draw{stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 5s linear both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  /* map */
+  .mapbox{position:absolute;right:150px;top:150px;width:780px;height:780px;border-radius:40px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+  .fog{animation:fog .5s ease both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes fog{from{opacity:.94}to{opacity:0}}
+  .stat{display:inline-flex;align-items:baseline;gap:14px;margin-top:36px;background:rgba(255,255,255,.06);border:1.5px solid rgba(169,199,143,.4);border-radius:20px;padding:20px 28px;}
+  .stat b{font:800 64px/1 "Inter Display",Inter;color:#a9c78f;}
+  .stat span{font:600 24px/1 Inter;color:#cfd8cc;}
+  /* acorns */
+  .acorn-fly{position:absolute;width:90px;animation:fly 1s cubic-bezier(.5,0,.6,1) both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1;transform:translate(0,-30px) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+  .purse{position:absolute;right:240px;top:300px;width:560px;height:480px;background:#f6f1e3;border-radius:36px;color:#1d2a22;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+  .purse b{font:800 140px/1 "Inter Display",Inter;letter-spacing:-.04em;}
+  .purse span{font:700 22px/1 Inter;letter-spacing:.3em;color:#7a6a3c;margin-top:12px;}
+  .rule{display:flex;gap:14px;align-items:center;font:600 28px/1.3 Inter;color:#f4f1e7;margin-top:18px;}
+  .rule i{width:14px;height:14px;border-radius:50%;background:#a9c78f;flex:none;}
+  /* degrees */
+  .shot{position:absolute;border-radius:20px;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+  .track{position:absolute;left:200px;right:200px;bottom:100px;height:16px;border-radius:8px;background:rgba(255,255,255,.12);}
+  .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#2e7d4f,#26466b,#7a2533);transform-origin:left;animation:grow 4s ease-in-out both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .tick{position:absolute;top:-58px;font:700 22px/1 Inter;transform:translateX(-50%);white-space:nowrap;}
+  /* squirrel */
+  .sq{position:absolute;right:260px;top:170px;width:620px;height:620px;border-radius:50%;background:#e2ecd3;}
+  .cos{opacity:0;animation:cos var(--len) steps(1) both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes cos{0%{opacity:1}100%{opacity:1}}
+  .price{position:absolute;right:330px;top:830px;width:480px;text-align:center;font:700 30px/1 Inter;}
+  .swap{position:absolute;inset:0;opacity:0;animation:swap var(--len) linear both;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes swap{0%{opacity:0}8%{opacity:1}92%{opacity:1}100%{opacity:0}}
+  /* pocket */
+  .stage{position:absolute;right:250px;top:110px;width:600px;height:860px;}
+  .phone{position:absolute;left:215px;top:40px;width:180px;height:300px;background:#0c1012;border-radius:38px;border:6px solid #2a3236;animation:pocket 1.6s cubic-bezier(.6,0,.4,1) both;animation-delay:calc(var(--s) + var(--t,0s));overflow:hidden;}
+  .phone .scr{position:absolute;inset:0;background:linear-gradient(170deg,#2e7d4f,#14271b);animation:off .4s ease both;animation-delay:calc(var(--s) + var(--t,0s) + 1.4s);}
+  @keyframes pocket{from{transform:translateY(0)}to{transform:translateY(380px)}}
+  @keyframes off{from{opacity:1}to{opacity:0}}
+  .jeans{position:absolute;left:0;right:0;top:360px;height:500px;background:linear-gradient(180deg,#3b5a85,#2a4468);border-radius:30px 30px 0 0;}
+  .jeans:before{content:"";position:absolute;left:0;right:0;top:0;height:56px;background:#2a4468;border-radius:30px 30px 0 0;border-bottom:3px dashed #d9b45a;}
+  .jeans:after{content:"";position:absolute;left:70px;top:-10px;width:34px;height:80px;background:#3b5a85;border-radius:6px;box-shadow:420px 0 0 #3b5a85;}
+  .pocketfront{position:absolute;left:110px;top:440px;width:390px;height:330px;background:linear-gradient(180deg,#4a6c99,#365580);border-radius:0 0 120px 120px;border:3px dashed #d9b45a;border-top:none;box-shadow:0 -10px 20px rgba(0,0,0,.25);}
+  .ring{position:absolute;left:300px;top:560px;width:120px;height:120px;margin:-60px 0 0 -60px;border:5px solid #e8c66a;border-radius:50%;opacity:0;animation:ring 1.2s ease-out infinite;animation-delay:calc(var(--s) + var(--t,0s));}
+  @keyframes ring{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(2.6)}}
+  .wave{position:absolute;left:40px;top:120px;display:flex;gap:10px;align-items:center;height:120px;}
+  .wave i{width:14px;height:100px;border-radius:7px;background:#a9c78f;transform:scaleY(.2);animation:bar .5s ease-in-out infinite alternate;}
+  @keyframes bar{to{transform:scaleY(1)}}
+  .bonus{position:absolute;left:0;top:0;white-space:nowrap;background:#e8c66a;color:#1d2a22;font:800 40px/1 Inter;padding:20px 28px;border-radius:999px;}
+  /* avoid */
+  .avoid{position:absolute;left:140px;right:140px;top:300px;}
+  .ar{display:flex;align-items:baseline;gap:28px;padding:22px 0;border-bottom:1.5px solid rgba(255,255,255,.1);}
+  .ar .xx{font:800 40px/1 Inter;color:#e07a5f;width:40px;flex:none;}
+  .ar b{font:800 40px/1.1 "Inter Display",Inter;width:560px;}
+  .ar span{font:500 26px/1.35 Inter;color:#a3b0a6;flex:1;}
+  /* start */
+  .chip{position:absolute;top:470px;width:440px;margin-left:-220px;text-align:center;background:#f6f1e3;color:#1d2a22;border-radius:24px;padding:30px 20px;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:up .8s cubic-bezier(.2,.8,.2,1) both,merge 1.2s cubic-bezier(.6,0,.3,1) forwards;animation-delay:calc(var(--s) + var(--t,0s)),calc(var(--s) + 2.4s);}
+  .chip b{display:block;font:800 36px/1.1 "Inter Display",Inter;}
+  .chip small{display:block;margin-top:10px;font:600 22px/1.2 Inter;color:#5d6b62;}
+  @keyframes merge{from{transform:translateX(0)}to{transform:translateX(var(--mx)) scale(.9);opacity:0}}
+  .one{position:absolute;left:50%;top:430px;width:1300px;margin-left:-650px;text-align:center;background:#2e7d4f;border-radius:32px;padding:44px 30px;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+  .one b{display:block;font:800 64px/1 "Inter Display",Inter;}
+  .one small{display:block;margin-top:16px;font:600 28px/1.3 Inter;color:#e2ecd3;}
+</style></head>
+<body>
+<div class="bg"></div>
+
+<!-- 1 TITLE 0-6 -->
+<div class="scene" style="--s:0s;--d:6s">
+  <div class="center">
+    <img class="logo pop" style="--t:.2s" src="../../logo.png">
+    <div class="kick in" style="--t:.7s;margin-top:40px">Making Waylo a game</div>
+    <div class="h in" style="--t:1.1s">The game you play with<br><em>your phone in your pocket.</em></div>
+  </div>
+</div>
+
+<!-- 2 GOAL 6-13 -->
+<div class="scene" style="--s:6s;--d:7s">
+  <div class="center">
+    <div class="kick in" style="--t:.3s">First, decide what winning means</div>
+    <div class="h in" style="--t:.8s">Count <em>walks per week</em><br>and <em>minutes outside.</em></div>
+    <div class="p in" style="--t:2.4s">Never time spent in the app.</div>
+    <div class="p in" style="--t:3.6s;color:#e8c66a;font-weight:700">If a feature adds screen time, it failed.</div>
+  </div>
+</div>
+
+<!-- 3 LOOP 13-23 -->
+<div class="scene" style="--s:13s;--d:10s">
+  <div class="kick in" style="--t:.2s;position:absolute;left:0;right:0;top:70px;text-align:center">The core loop</div>
+  <div class="loopwrap">
+    <svg viewBox="0 0 760 760" style="position:absolute;inset:0"><circle class="draw" style="--t:.6s" cx="380" cy="380" r="300" fill="none" stroke="#7f9e6a" stroke-width="6" stroke-linecap="round" transform="rotate(-90 380 380)"/></svg>
+    <div id="nodes"></div>
+    <div class="center fade" style="--t:6.2s"><div style="font:800 44px/1.1 'Inter Display',Inter">Mostly built from<br><span style="color:#a9c78f">what you already have.</span></div></div>
+  </div>
+</div>
+
+<!-- 4 DISCOVER 23-30 -->
+<div class="scene" style="--s:23s;--d:7s">
+  <div class="stepno in" style="--t:.1s">STEP 1 · DISCOVER</div>
+  <div class="left">
+    <div class="h serif in" style="--t:.3s">Uncover your city, <em style="font-style:italic;color:#a9c78f">square by square.</em></div>
+    <div class="p in" style="--t:1s">My Walking World already saves 500&nbsp;ft squares, never your route.</div>
+    <div class="stat in" style="--t:1.6s"><b data-count="0,100,1.8,4.2,%"></b><span>of Riverside Park</span></div>
+  </div>
+  <div class="mapbox">
+    <svg viewBox="0 0 780 780" style="position:absolute;inset:0">
+      <rect width="780" height="780" fill="#eef0ea"/>
+      <g stroke="#fff" stroke-width="22"><path d="M-10,140 L790,200"/><path d="M-10,640 L790,600"/><path d="M130,-10 L100,790"/><path d="M660,-10 L690,790"/></g>
+      <path d="M140,230 C260,180 520,190 640,250 C720,330 700,520 650,600 C580,680 330,700 200,650 C120,600 100,380 140,230Z" fill="#c8ddb4"/>
+      <ellipse cx="420" cy="430" rx="110" ry="70" fill="#b4d3e6"/>
+      <path d="M180,280 C300,330 280,420 400,410 C520,400 500,540 590,600" stroke="#e8dcc0" stroke-width="10" fill="none"/>
+    </svg>
+    <div id="fog" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);"></div>
+  </div>
+</div>
+
+<!-- 5 COLLECT 30-36 -->
+<div class="scene" style="--s:30s;--d:6s">
+  <div class="stepno in" style="--t:.1s">STEP 2 · COLLECT</div>
+  <div class="left" style="width:700px">
+    <div class="h serif in" style="--t:.3s">Acorns are the <em style="font-style:italic;color:#e8c66a">one currency.</em></div>
+    <div class="p in" style="--t:.9s">Hunts and passport stamps pay out in acorns.</div>
+    <div class="rule in" style="--t:1.6s"><i></i>Only inside public parks</div>
+    <div class="rule in" style="--t:2s"><i></i>Only along paths</div>
+    <div class="rule in" style="--t:2.4s"><i></i>Never on private property</div>
+  </div>
+  <div class="purse"><b data-count="112,131,1,4.5,"></b><span>ACORNS</span></div>
+  <div id="flyers"></div>
+</div>
+
+<!-- 6 LEVEL 36-42 -->
+<div class="scene" style="--s:36s;--d:6s">
+  <div class="stepno in" style="--t:.1s">STEP 3 · LEVEL UP</div>
+  <div class="center" style="justify-content:flex-start;padding-top:150px">
+    <div class="h serif in" style="--t:.2s;font-size:76px">The Grass Degrees are <em style="font-style:italic;color:#a9c78f">your levels.</em></div>
+  </div>
+  <img class="shot in" style="--t:.6s;left:50%;top:290px;width:920px;margin-left:-460px" src="../mockups/degrees.png">
+  <div class="track"><div class="fill" style="--t:1s"></div>
+    <span class="tick fade" style="--t:1.2s;left:20%;color:#a9c78f">Bachelor · 10 parks</span>
+    <span class="tick fade" style="--t:2.6s;left:50%;color:#8fb0d9">Master · 25 parks</span>
+    <span class="tick fade" style="--t:4s;left:100%;transform:translateX(-100%);color:#e39aa6">PhD · 50 parks</span>
+  </div>
+</div>
+
+<!-- 7 SPEND 42-49 -->
+<div class="scene" style="--s:42s;--d:7s">
+  <div class="stepno in" style="--t:.1s">STEP 4 · SPEND</div>
+  <div class="left" style="width:780px">
+    <div class="h serif in" style="--t:.3s">Your own <em style="font-style:italic;color:#a9c78f">squirrel.</em></div>
+    <div class="p in" style="--t:.9s">Acorns buy hats for your squirrel, certificate designs and Wallet card styles.</div>
+    <div class="p in" style="--t:1.8s;color:#e8c66a;font-weight:700">Cosmetics only. Nothing that makes walking easier.</div>
+  </div>
+  <div class="sq">
+    <svg viewBox="0 0 170 170" style="width:100%;height:100%">
+      <path d="M118,150 C170,140 168,70 140,52 C118,38 96,52 104,74 C110,92 132,88 130,72" fill="none" stroke="#a5663a" stroke-width="30" stroke-linecap="round"/>
+      <ellipse cx="82" cy="128" rx="38" ry="40" fill="#b8733f"/>
+      <ellipse cx="80" cy="138" rx="20" ry="24" fill="#f3dcc0"/>
+      <circle cx="70" cy="78" r="30" fill="#b8733f"/>
+      <path d="M52,56 L48,32 L64,50Z" fill="#b8733f"/><path d="M80,52 L88,30 L92,54Z" fill="#b8733f"/>
+      <circle cx="62" cy="74" r="5.5" fill="#1d2a22"/><circle cx="63.5" cy="72.5" r="1.8" fill="#fff"/>
+      <circle cx="80" cy="74" r="5.5" fill="#1d2a22"/><circle cx="81.5" cy="72.5" r="1.8" fill="#fff"/>
+      <ellipse cx="71" cy="88" rx="4" ry="3" fill="#5a3418"/>
+      <ellipse cx="62" cy="120" rx="8" ry="6" fill="#b8733f"/><ellipse cx="100" cy="120" rx="8" ry="6" fill="#b8733f"/>
+      <g class="swap" style="--t:1.2s;--len:1.9s"><path d="M42,56 C44,38 96,38 98,56 Z" fill="#2e7d4f"/><rect x="34" y="54" width="72" height="7" rx="3.5" fill="#1f5c3a"/></g>
+      <g class="swap" style="--t:3.1s;--len:1.9s"><circle cx="48" cy="52" r="7" fill="#e8c66a"/><circle cx="60" cy="46" r="7" fill="#f2a7b5"/><circle cx="73" cy="44" r="7" fill="#fff"/><circle cx="86" cy="47" r="7" fill="#e8c66a"/><circle cx="96" cy="54" r="7" fill="#f2a7b5"/></g>
+      <g class="swap" style="--t:5s;--len:2s"><rect x="40" y="52" width="62" height="10" rx="5" fill="#1d2a22"/><circle cx="56" cy="74" r="9" fill="none" stroke="#1d2a22" stroke-width="3"/><circle cx="80" cy="74" r="9" fill="none" stroke="#1d2a22" stroke-width="3"/><path d="M65,74 L71,74" stroke="#1d2a22" stroke-width="3"/></g>
+    </svg>
+  </div>
+  <div class="price"><div class="swap" style="--t:1.2s;--len:1.9s">Bucket hat · 40 acorns</div><div class="swap" style="--t:3.1s;--len:1.9s">Flower crown · 60 acorns</div><div class="swap" style="--t:5s;--len:2s">Trail cap and specs · 85 acorns</div></div>
+</div>
+
+<!-- 8 SHOW OFF + FRIENDS 49-55 -->
+<div class="scene" style="--s:49s;--d:6s">
+  <div class="stepno in" style="--t:.1s">STEPS 5 + 6 · SHOW OFF, SUMMON A FRIEND</div>
+  <div class="left" style="width:640px">
+    <div class="h serif in" style="--t:.3s;font-size:80px">Brag. Then <em style="font-style:italic;color:#a9c78f">summon someone.</em></div>
+    <div class="p in" style="--t:1s">Certificates, the Wallet card and Outside Wrapped for showing off. Summons and co-op challenges for friends.</div>
+  </div>
+  <img class="shot in" style="--t:.8s;left:900px;top:150px;width:560px;transform:rotate(-5deg)" src="../mockups/certificate.png">
+  <img class="shot in" style="--t:1.8s;left:1260px;top:300px;width:540px;transform:rotate(5deg)" src="../mockups/summons.png">
+</div>
+
+<!-- 9 SEASONS 55-60 -->
+<div class="scene" style="--s:55s;--d:5s">
+  <div class="stepno in" style="--t:.1s">STEP 7 · SEASONS</div>
+  <div class="left" style="width:740px">
+    <div class="h serif in" style="--t:.3s">A monthly event, <em style="font-style:italic;color:#e8c66a">not daily pressure.</em></div>
+    <div class="p in" style="--t:1s">The Golden Acorn tour moves to a new city every month.</div>
+  </div>
+  <img class="shot in" style="--t:.7s;right:180px;top:110px;width:690px" src="../mockups/tour.png">
+</div>
+
+<!-- 10 POCKET MODE 60-68 -->
+<div class="scene" style="--s:60s;--d:8s">
+  <div class="stepno in" style="--t:.1s">WHAT MAKES WAYLO DIFFERENT</div>
+  <div class="left" style="width:820px">
+    <div class="h in" style="--t:.3s">Pocket mode.</div>
+    <div class="p in" style="--t:1s">Walks with the screen off earn <b style="color:#e8c66a">bonus acorns</b>. Your phone buzzes when you pass one. Buddy talks in your earbuds.</div>
+    <div class="p in" style="--t:4.6s;color:#a9c78f;font-weight:700">No other walking game rewards you for not looking at it.</div>
+  </div>
+  <div class="stage">
+    <div class="jeans"></div>
+    <div class="phone" style="--t:1.2s"><div class="scr"></div></div>
+    <div class="pocketfront"></div>
+    <div class="ring" style="--t:3s"></div>
+    <div class="ring" style="--t:3.4s"></div>
+    <div class="bonus pop" style="--t:3.4s;left:320px;top:230px">+2× acorns</div>
+    <div class="wave fade" style="--t:4s" id="wave"></div>
+  </div>
+</div>
+
+<!-- 11 AVOID 68-77 -->
+<div class="scene" style="--s:68s;--d:9s">
+  <div class="kick in" style="--t:.1s;position:absolute;left:140px;top:150px">What to avoid</div>
+  <div class="avoid">
+    <div class="ar in" style="--t:.5s"><span class="xx">✕</span><b>Guilt streaks</b><span>Lose 40 days to the flu, quit for good. Use forgiving weekly goals.</span></div>
+    <div class="ar in" style="--t:1.6s"><span class="xx">✕</span><b>Distance leaderboards</b><span>Reward overdoing it and cheating. Go co-op and city vs city.</span></div>
+    <div class="ar in" style="--t:2.7s"><span class="xx">✕</span><b>Other players on the map</b><span>Breaks your privacy promise. A safety risk for 13-year-olds.</span></div>
+    <div class="ar in" style="--t:3.8s"><span class="xx">✕</span><b>Loot boxes</b><span>Regulated in several countries, and wrong for teens.</span></div>
+    <div class="ar in" style="--t:4.9s"><span class="xx">✕</span><b>Everyday cash prizes</b><span>Invite GPS spoofing. Keep cash for rare, checked events.</span></div>
+  </div>
+</div>
+
+<!-- 12 START 77-84 -->
+<div class="scene" style="--s:77s;--d:7s">
+  <div class="center" style="justify-content:flex-start;padding-top:150px">
+    <div class="kick in" style="--t:.1s">Where to start</div>
+    <div class="h in" style="--t:.4s;font-size:80px">Connect what you <em>already have.</em></div>
+  </div>
+  <div class="chip" style="--t:1s;left:440px;--mx:520px"><b>Acorns</b><small>the one currency</small></div>
+  <div class="chip" style="--t:1.3s;left:960px;--mx:0px"><b>Degrees</b><small>the levels</small></div>
+  <div class="chip" style="--t:1.6s;left:1480px;--mx:-520px"><b>Uncovered map</b><small>the home screen</small></div>
+  <div style="--t:3.4s" class="fade"><div class="one"><b>Ship it. Then check walks per week.</b><small>Add the squirrel and pocket mode only if the number goes up.</small></div></div>
+</div>
+
+<!-- 13 END 84-89 -->
+<div class="scene" style="--s:84s;--d:5s">
+  <div class="center">
+    <img class="logo pop" style="--t:.2s;width:150px;height:150px;border-radius:34px" src="../../logo.png">
+    <div class="h in" style="--t:.7s;margin-top:40px">Go outside.</div>
+    <div class="p in" style="--t:1.3s">The game you play with your phone in your pocket.</div>
+  </div>
+</div>
+
+<script>
+const ACORN='<svg viewBox="0 0 200 230"><path d="M100,8 C104,22 108,30 116,36" stroke="#8a5c10" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M38,92 C38,212 100,226 100,226 C100,226 162,212 162,92 Z" fill="#e0b04a"/><path d="M22,92 C22,48 60,34 100,34 C140,34 178,48 178,92 C178,102 168,106 100,106 C32,106 22,102 22,92Z" fill="#9a6a1c"/></svg>';
+// loop nodes
+(function(){
+  const steps=[['Walk',''],['Discover','reveal the map'],['Collect','acorns'],['Level up','degrees'],['Show off','certificate, Wallet'],['Summon','a friend'],['Walk again','seasons keep it fresh']];
+  let h='';steps.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/steps.length;const x=380+300*Math.cos(a),y=380+300*Math.sin(a);
+    h+=`<div class="node pop" style="--s:13s;--t:${(0.7+i*0.7).toFixed(1)}s;left:${x}px;top:${y}px"><b>${s[0]}</b>${s[1]?'<small>'+s[1]+'</small>':''}</div>`;});
+  document.getElementById('nodes').innerHTML=h;
+})();
+// fog grid
+(function(){
+  let h='',seed=3;function r(){seed=(seed*9301+49297)%233280;return seed/233280;}
+  const order=[];for(let i=0;i<100;i++){const x=i%10,y=Math.floor(i/10);const d=Math.hypot(x-2.5,y-3)+r()*1.6;order.push(d);}
+  const max=Math.max(...order);
+  order.forEach(d=>{h+=`<div class="fog" style="--s:23s;--t:${(1.8+d/max*2.4).toFixed(2)}s;background:#0c1012;opacity:.94;border:1px solid rgba(169,199,143,.25)"></div>`;});
+  document.getElementById('fog').innerHTML=h;
+})();
+// flying acorns
+(function(){
+  let h='';const starts=[[1020,860],[1300,900],[1560,880],[1150,180],[1450,160],[1700,300],[980,520],[1780,640]];
+  starts.forEach((p,i)=>{h+=`<div class="acorn-fly" style="--s:30s;--t:${(1+i*0.45).toFixed(2)}s;left:${p[0]}px;top:${p[1]}px;--dx:${1380-p[0]}px;--dy:${520-p[1]}px">${ACORN}</div>`;});
+  document.getElementById('flyers').innerHTML=h;
+})();
+// buddy wave
+(function(){let h='';for(let i=0;i<9;i++)h+=`<i style="animation-delay:calc(64s + ${(i*0.11).toFixed(2)}s)"></i>`;document.getElementById('wave').innerHTML=h;})();
+
+// deterministic seek: every animation shares one global clock
+window.seek=function(t){
+  document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const [from,to,start,end,suf]=el.dataset.count.split(',');const f=+from,tt=+to,s=+start,e=+end;
+    const sceneStart=parseFloat(getComputedStyle(el.closest('.scene')).getPropertyValue('--s'));
+    const k=Math.min(1,Math.max(0,(t-sceneStart-s)/(e-s)));const ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    el.textContent=Math.round(f+(tt-f)*ease)+(suf||'');
+  });
+};
+window.DURATION=89;
+seek(0);
+</script>
+</body></html>
