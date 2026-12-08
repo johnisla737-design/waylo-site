@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import wb_scenes
+import wb_scenes, themes
 
 HOST, VOICE, TIMING, OUT = sys.argv[1:5]
 W, H, FPS = 1080, 1920, 30
@@ -15,11 +15,12 @@ N = int(FPS * DUR)
 EP = json.load(open(os.environ["EPISODE"]))
 tm = json.load(open(TIMING)); starts, ends = tm["starts"], tm["ends"]
 
-BOARD = (250, 250, 246)
-INK = (34, 34, 44)
-DIM = (160, 162, 170)
-BLUE = (36, 98, 210)
-COLS = {"accent": BLUE, "warn": (220, 120, 30), "red": (214, 58, 58)}
+TH = themes.get(EP.get("theme", "whiteboard"))
+BOARD = TH["board"]
+INK = TH["ink"]
+DIM = TH["dim"]
+BLUE = TH["cols"]["accent"]
+COLS = TH["cols"]
 HAND = f"{HERE}/fonts_dl/PatrickHand-Regular.ttf"
 MARK = f"{HERE}/fonts_dl/PermanentMarker-Regular.ttf"
 _fc = {}
@@ -28,8 +29,21 @@ def font(kind, size):
     if k not in _fc:
         _fc[k] = ImageFont.truetype(MARK if kind == "marker" else HAND, size)
     return _fc[k]
-CAP = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", 58)
-CAPS = {z: ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", z) for z in (58, 50, 44)}
+_tfc = {}
+def tfont(kind, size):
+    k = (kind, size)
+    if k not in _tfc:
+        _tfc[k] = themes.load_font(TH["marker"] if kind == "marker" else TH["hand"], size, TH.get("marker_var") if kind == "marker" else None)
+    return _tfc[k]
+def fit_font(kind, size, s):
+    """theme font sized so the text keeps the original layout width"""
+    if TH["name"] == "whiteboard": return font(kind, size)
+    ow = font(kind, size).getlength(s)
+    nw = tfont(kind, size).getlength(s) or 1
+    z = max(int(size * 0.55), min(int(size * 1.3), int(size * ow / nw)))
+    return tfont(kind, z)
+CAP = themes.load_font(TH["cap"], 58, TH.get("cap_var"))
+CAPS = {z: themes.load_font(TH["cap"], z, TH.get("cap_var")) for z in (58, 50, 44)}
 CHIP = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 30)
 SMALL = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 28)
 
@@ -39,10 +53,7 @@ def ease(x):
 # ---- board background (subtle texture + frame) ----
 rng = np.random.default_rng(3)
 noise = (rng.normal(0, 2.2, (H, W, 1)).repeat(3, 2))
-bg = np.clip(np.array(BOARD, np.float32)[None, None, :] + noise, 0, 255).astype(np.uint8)
-BG = Image.fromarray(bg).convert("RGBA")
-bd = ImageDraw.Draw(BG)
-bd.rectangle((0, 0, W - 1, H - 1), outline=(200, 202, 206), width=18)
+BG = TH["bg"](TH)
 for k, (x, y) in enumerate([(120, 1500), (260, 1520), (880, 1490)]):
     pass
 
@@ -68,14 +79,17 @@ def prep(scene):
                 n = max(1, int(math.dist(a, b) / 12))
                 for k in range(1, n + 1):
                     dense.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
-            items.append({"k": "line", "pts": dense, "c": it[2], "w": it[3], "L": plen(dense)})
+            items.append({"k": "line", "pts": dense, "c": themes.remap(TH, it[2]), "w": max(3, int(it[3] * TH.get("stroke_scale", 1.0))), "L": plen(dense)})
         else:
             _, (x, y), s, size, c, fk = it
-            f = font(fk, size)
+            f = fit_font(fk, size, s)
+            c = themes.remap(TH, c)
             w = f.getlength(s)
             bbox = f.getbbox(s)
-            im = Image.new("RGBA", (int(w) + 20, bbox[3] + 20), (0, 0, 0, 0))
-            ImageDraw.Draw(im).text((4, 4), s, font=f, fill=c + (255,))
+            oh = font(fk, size).getbbox(s)[3]
+            yo = max(0, (oh - bbox[3]) // 2)
+            im = Image.new("RGBA", (int(w) + 20, max(bbox[3], oh) + 20), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((4, 4 + yo), s, font=f, fill=c + (255,))
             items.append({"k": "text", "img": im, "x": x, "y": y, "L": w * 0.9, "w": w, "h": bbox[3]})
     return items
 
@@ -116,17 +130,14 @@ def draw_scene(img, items, prog, alpha):
                 im = im.crop((0, 0, max(1, cw), im.height))
                 tip = (it["x"] + cw, it["y"] + it["h"] * 0.7)
             layer.alpha_composite(im, (int(it["x"]), int(it["y"])))
+    if TH.get("fx"):
+        layer = TH["fx"](layer)
     if alpha < 1:
         layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
     img.alpha_composite(layer)
     return tip
 
-MARKER = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
-_md = ImageDraw.Draw(MARKER)
-_md.polygon([(20, 200), (38, 150), (60, 172)], fill=(40, 40, 48))
-_md.polygon([(38, 150), (150, 38), (182, 70), (60, 172)], fill=(36, 98, 210))
-_md.polygon([(150, 38), (175, 13), (207, 45), (182, 70)], fill=(28, 70, 150))
-_md.line([(52, 158), (164, 46)], fill=(120, 160, 240), width=6)
+MARKER = TH["tool"]()
 
 def backout(x):
     c = 1.9
@@ -149,6 +160,7 @@ for _L in EP["lines"]:
     _p = _L.get("photo")
     if _p and _p not in PHOTOS:
         _im = Image.open(os.path.join(HERE, _p)).convert("RGB")
+        if TH.get("photo_gray"): _im = _im.convert("L").convert("RGB")
         _w, _h = 380, 480
         _r = max(_w / _im.width, _h / _im.height)
         _im = _im.resize((int(_im.width * _r), int(_im.height * _r)), Image.LANCZOS)
@@ -250,15 +262,20 @@ def frame(fi, hf):
     pip = hf.convert("RGBA"); pip.putalpha(PMASK)
     img.alpha_composite(pip, (PX0, PY0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((PX0 - 4, PY0 - 4, PX0 + PW + 4, PY0 + PH + 4), radius=44, outline=INK + (255,), width=6)
+    d.rounded_rectangle((PX0 - 4, PY0 - 4, PX0 + PW + 4, PY0 + PH + 4), radius=44, outline=TH["pip"] + (255,), width=6)
     # chip (top-left)
     chip = L["chip"]
     cw = CHIP.getlength(chip) + 48
     d.rounded_rectangle((60, 70, 60 + cw, 130), radius=30, fill=col + (255,))
-    d.text((84, 82), chip, font=CHIP, fill=(255, 255, 255))
+    d.text((84, 82), chip, font=CHIP, fill=TH["chip_text"])
     d.text((64, 150), EP.get("series", ""), font=SMALL, fill=DIM + (255,))
     # caption panel
-    d.rounded_rectangle((40, 1440, W - 40, 1790), radius=36, fill=(255, 255, 255, 255), outline=(220, 222, 226, 255), width=3)
+    pf, po, pr = TH["panel"]
+    if TH.get("sticky"):
+        sh_ = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(sh_).rectangle((52, 1456, W - 28, 1806), fill=(0, 0, 0, 60))
+        img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((40, 1440, W - 40, 1790), radius=pr, fill=pf + (255,), outline=po + (255,), width=3)
     words = L["show"].split()
     wts = np.array([len(w) + 1.5 for w in words], float)
     cum = np.cumsum(wts) / wts.sum()
@@ -282,8 +299,8 @@ def frame(fi, hf):
         txt = EP.get("footer") or ("Sources: " + EP["sources"])
         d.text((W / 2 - SMALL.getlength(txt) / 2, 1812), txt, font=SMALL, fill=DIM + (255,))
     m = 96
-    d.rectangle((m, H - 50, W - m, H - 44), fill=(220, 222, 226, 255))
-    d.rectangle((m, H - 50, m + int((W - 2 * m) * t / DUR), H - 44), fill=BLUE + (255,))
+    d.rectangle((m, H - 50, W - m, H - 44), fill=TH["bar"][0] + (255,))
+    d.rectangle((m, H - 50, m + int((W - 2 * m) * t / DUR), H - 44), fill=TH["bar"][1] + (255,))
     return img.convert("RGB")
 
 if len(sys.argv) > 5:
