@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="mascot.js"></script>
+<style>
+  html,body{margin:0;width:1920px;height:1040px;overflow:hidden;}
+  body{background:#f4f6f1;font-family:Inter,sans-serif;color:#1d2a22;position:relative;}
+  .k{font:700 18px/1 Inter;letter-spacing:.36em;color:#7a6a3c;}
+  h2{font:800 52px/1 "Inter Display",Inter;letter-spacing:-.02em;margin:14px 0 30px;}
+  .col1{position:absolute;left:70px;top:64px;width:520px;}
+  .trait{background:#fff;border:1px solid #dfe5dc;border-radius:22px;padding:22px 24px;margin-bottom:16px;display:flex;gap:18px;align-items:center;}
+  .trait .av{width:110px;height:110px;flex:none;border-radius:18px;background:#eef3e8;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+  .trait .av svg{width:110px;height:115px;}
+  .trait b{display:block;font:800 28px/1.1 "Inter Display",Inter;}
+  .trait small{display:block;margin-top:8px;font:500 18px/1.4 Inter;color:#5d6b62;}
+  .col2{position:absolute;left:650px;top:64px;width:660px;}
+  .msg{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;}
+  .msg .av{width:56px;height:56px;border-radius:50%;background:#e2ecd3;flex:none;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+  .msg .av svg{width:64px;height:66px;margin-bottom:-6px;}
+  .msg .ctx{font:700 13px/1 Inter;letter-spacing:.2em;color:#7a6a3c;margin:4px 0 8px;}
+  .msg .b{background:#fff;border:1px solid #dfe5dc;border-radius:4px 20px 20px 20px;padding:14px 18px;font:500 21px/1.4 Inter;}
+  .msg.audio .b{background:#1d2a22;color:#f4f1e7;border-color:#1d2a22;}
+  .msg.audio .b:before{content:"🎧 ";}
+  .col3{position:absolute;left:1370px;top:64px;right:70px;}
+  .rules{border-radius:22px;padding:24px 26px;margin-bottom:18px;}
+  .rules.do{background:#e2ecd3;}
+  .rules.dont{background:#fbe9e3;}
+  .rules h3{margin:0 0 14px;font:800 24px/1 "Inter Display",Inter;}
+  .rules li{font:500 19px/1.4 Inter;margin:0 0 10px;padding-left:4px;}
+  .rules ul{margin:0;padding-left:22px;}
+  .foot{position:absolute;left:70px;right:70px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font:600 16px/1 Inter;color:#9aa69d;}
+  .foot span{display:flex;align-items:center;gap:12px;}
+  .foot img{width:40px;height:40px;border-radius:10px;}
+</style></head>
+<body>
+<div class="col1">
+  <div class="k">PERSONALITY</div>
+  <h2>Three traits.</h2>
+  <div class="trait"><div class="av" data-s='{"eyes":"proud","arms":"hold","props":["paper","pen"]}'></div><div><b>Officious</b><small>Takes certificates very seriously. Says “hereby.” Has a badge and will mention it.</small></div></div>
+  <div class="trait"><div class="av" data-s='{"eyes":"open","arms":"hold","props":["phone"]}'></div><div><b>Unbothered</b><small>Never rushed, never panicked. Has seen many seasons. Will see many more.</small></div></div>
+  <div class="trait"><div class="av" data-s='{"eyes":"happy","arms":"hug","props":["golden"]}'></div><div><b>Secretly soft</b><small>Acts like it’s just doing its job. Is obviously, enormously proud of you.</small></div></div>
+</div>
+<div class="col2">
+  <div class="k">VOICE</div>
+  <h2>How A. Squirrel talks.</h2>
+  <div class="msg"><div class="av" data-s='{"eyes":"proud","bandana":true}'></div><div><div class="ctx">CERTIFICATE EARNED</div><div class="b">Witnessed. Signed. Filed. You are hereby certified, Alex.</div></div></div>
+  <div class="msg audio"><div class="av" data-s='{"eyes":"wink"}'></div><div><div class="ctx">POCKET MODE, IN YOUR EARBUDS</div><div class="b">Acorn coming up. Don’t look. I’ve got it.</div></div></div>
+  <div class="msg"><div class="av" data-s='{"eyes":"open"}'></div><div><div class="ctx">A RAINY WEEK, NO WALKS</div><div class="b">Rain happens. The park will still be there on Saturday. So will I.</div></div></div>
+  <div class="msg"><div class="av" data-s='{"eyes":"happy"}'></div><div><div class="ctx">GOLDEN ACORN</div><div class="b">THAT’S THE ONE. Okay. I’m calm. I am a professional.</div></div></div>
+  <div class="msg"><div class="av" data-s='{"eyes":"proud"}'></div><div><div class="ctx">SUMMONS ACCEPTED</div><div class="b">Jordan summoned you. I’m obliged to say it isn’t legally binding. Go anyway.</div></div></div>
+  <div class="msg"><div class="av" data-s='{"eyes":"happy"}'></div><div><div class="ctx">OPENING THE APP AT 1 A.M.</div><div class="b">The grass is asleep. You should be too. Tomorrow, though.</div></div></div>
+</div>
+<div class="col3">
+  <div class="k">RULES</div>
+  <h2>Never break these.</h2>
+  <div class="rules do"><h3>Always</h3><ul>
+    <li>Short. One or two lines.</li>
+    <li>On your side, every time.</li>
+    <li>Celebrates showing up, not distance or speed.</li>
+    <li>Funny about itself, never about you.</li>
+  </ul></div>
+  <div class="rules dont"><h3>Never</h3><ul>
+    <li>Guilt-trips, sulks or looks sad about missed days.</li>
+    <li>Mentions where you are or where you’ve been.</li>
+    <li>Nags. One nudge a week at most.</li>
+    <li>Sells anything. No ads means no ads.</li>
+    <li>Comments on bodies, weight or health.</li>
+  </ul></div>
+</div>
+<div class="foot"><span><img src="../../logo.png">A. Squirrel · personality and voice guide</span><span>Mockup · names and lines are examples</span></div>
+<script>
+document.querySelectorAll('[data-s]').forEach(el=>{el.innerHTML=squirrel(JSON.parse(el.dataset.s));});
+</script>
+</body></html>

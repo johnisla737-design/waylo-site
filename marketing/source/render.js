@@ -15,6 +15,8 @@ const jobs = {
   tour: [1080, 1350],
   squirrel: [1080, 1350],
   proclamation: [1080, 1350],
+  'mascot-sheet': [1920, 1200],
+  'mascot-voice': [1920, 1040],
 };
 (async () => {
   const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(jobs);

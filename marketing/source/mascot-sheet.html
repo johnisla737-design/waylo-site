@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="mascot.js"></script>
+<style>
+  html,body{margin:0;width:1920px;height:1200px;overflow:hidden;}
+  body{background:#f4f6f1;font-family:Inter,sans-serif;color:#1d2a22;position:relative;}
+  .hero{position:absolute;left:0;top:0;bottom:0;width:760px;background:radial-gradient(ellipse at 50% 40%,#24452f,#0c1012 80%);color:#f4f1e7;}
+  .hero .k{position:absolute;left:70px;top:64px;font:700 18px/1 Inter;letter-spacing:.36em;color:#d9b45a;}
+  .hero .ring{position:absolute;left:110px;top:130px;width:540px;height:540px;border-radius:50%;background:#e2ecd3;}
+  .hero .ring svg{position:absolute;left:10px;top:0px;width:520px;height:540px;}
+  .hero h1{position:absolute;left:70px;top:720px;margin:0;font:700 96px/1 "Caladea",serif;}
+  .hero .t{position:absolute;left:72px;top:832px;font:600 26px/1 Inter;color:#a9c78f;}
+  .hero p{position:absolute;left:72px;top:888px;width:620px;margin:0;font:400 24px/1.5 Inter;color:#cfd8cc;}
+  .hero p b{color:#e8c66a;}
+  .hero .logo{position:absolute;left:70px;bottom:56px;display:flex;align-items:center;gap:14px;font:600 18px/1 Inter;color:#a3b0a6;}
+  .hero .logo img{width:52px;height:52px;border-radius:12px;}
+  .right{position:absolute;left:830px;top:64px;right:70px;}
+  .right .k{font:700 18px/1 Inter;letter-spacing:.36em;color:#7a6a3c;}
+  .right h2{font:800 52px/1 "Inter Display",Inter;letter-spacing:-.02em;margin:14px 0 30px;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .tile{background:#fff;border:1px solid #dfe5dc;border-radius:22px;padding:14px 14px 18px;text-align:center;}
+  .tile .art{height:250px;background:#eef3e8;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+  .tile .art svg{width:240px;height:250px;}
+  .tile b{display:block;margin-top:14px;font:700 21px/1.2 Inter;}
+  .tile small{display:block;margin-top:6px;font:500 16px/1.35 Inter;color:#5d6b62;}
+  .pal{display:flex;gap:12px;margin-top:28px;align-items:center;}
+  .pal .lbl{font:700 15px/1 Inter;letter-spacing:.24em;color:#7a6a3c;margin-right:8px;}
+  .sw{display:flex;align-items:center;gap:10px;font:600 15px/1.2 Inter;color:#5d6b62;}
+  .sw i{width:40px;height:40px;border-radius:10px;display:block;border:1px solid rgba(0,0,0,.08);}
+  .sw span b{display:block;color:#1d2a22;font-size:15px;}
+</style></head>
+<body>
+<div class="hero">
+  <div class="k">MEET THE MASCOT</div>
+  <div class="ring" id="hero"></div>
+  <h1>A. Squirrel</h1>
+  <div class="t">Official Witness, Waylo</div>
+  <p>Signs every Certified Grass Toucher certificate personally. The only Waylo employee allowed on their phone. <b>Nobody knows what the A stands for.</b></p>
+  <div class="logo"><img src="../../logo.png">Character direction · mockup</div>
+</div>
+<div class="right">
+  <div class="k">POSES FOR EVERY MOMENT IN THE APP</div>
+  <h2>One character, everywhere.</h2>
+  <div class="grid">
+    <div class="tile"><div class="art" data-s='{"eyes":"proud","arms":"hold","props":["paper","pen"]}'></div><b>Signing your certificate</b><small>Certificates and degrees</small></div>
+    <div class="tile"><div class="art" data-s='{"eyes":"open","arms":"hold","props":["phone"]}'></div><b>On the phone (allowed)</b><small>Social posts, Buddy chat</small></div>
+    <div class="tile"><div class="art" data-s='{"eyes":"happy","arms":"hug","props":["golden"]}'></div><b>Golden acorn found</b><small>Hunts and acorn drops</small></div>
+    <div class="tile"><div class="art" data-s='{"eyes":"happy","arms":"up","props":["acorn-up"]}'></div><b>Proud of you</b><small>Goals met, new stamps</small></div>
+    <div class="tile"><div class="art" data-s='{"eyes":"wink","arms":"rest","props":["hat","backpack"]}'></div><b>Ready for a walk</b><small>Summons, walk start</small></div>
+    <div class="tile"><div class="art" data-s='{"eyes":"proud","arms":"rest","props":["cap"]}'></div><b>Commencement day</b><small>Grass Degrees</small></div>
+  </div>
+  <div class="pal">
+    <span class="lbl">COLORS</span>
+    <div class="sw"><i style="background:#b8733f"></i><span><b>Fur</b>#B8733F</span></div>
+    <div class="sw"><i style="background:#a5663a"></i><span><b>Tail</b>#A5663A</span></div>
+    <div class="sw"><i style="background:#f3dcc0"></i><span><b>Belly</b>#F3DCC0</span></div>
+    <div class="sw"><i style="background:#2e7d4f"></i><span><b>Bandana</b>#2E7D4F</span></div>
+    <div class="sw"><i style="background:#e8c66a"></i><span><b>Gold</b>#E8C66A</span></div>
+  </div>
+</div>
+<script>
+document.getElementById('hero').innerHTML=squirrel({eyes:'open',arms:'rest',props:['badge']});
+document.querySelectorAll('[data-s]').forEach(el=>{el.innerHTML=squirrel(JSON.parse(el.dataset.s));});
+</script>
+</body></html>
