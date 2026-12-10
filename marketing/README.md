@@ -209,6 +209,7 @@ Explainer video: [`mockups/waylo-game.mp4`](mockups/waylo-game.mp4) (1080p) and 
 - **Who:** Official Witness at Waylo. Signs every certificate. The only employee allowed on their phone. Nobody knows what the "A" stands for.
 - **Traits:** officious, unbothered and secretly soft.
 - **Rules:** never guilt-trip, never mention where you are or have been, never nag, never sell anything, never comment on bodies or health.
+- **Style:** flat vector with no outlines, one shadow tone per surface, light from the upper left. Ear tufts, buck teeth and the green bandana are the recognizable details. Every pose comes from one file, `source/mascot.js`, so the character stays consistent across the sheet, the social profile and the video.
 - **Where to use it:** celebrations, certificates and social posts. Keep functional screens such as maps, settings and privacy plain.
 - **Before merchandise or the App Store page:** have an illustrator redraw it, and check the name and design against existing trademarks.
 - **Open decision:** whether A. Squirrel becomes the voice of Buddy, the AI walking companion. It's stronger as one character, but the "never" rules then have to be built into the AI's instructions and tested.

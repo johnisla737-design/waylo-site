@@ -1,5 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
+<script src="mascot.js"></script>
 <style>
   html,body{margin:0;width:1080px;height:1350px;overflow:hidden;}
   body{background:#e2ecd3;font-family:Inter,sans-serif;color:#1d2a22;display:flex;justify-content:center;align-items:center;}
@@ -7,7 +8,8 @@
   .cover{height:200px;background:linear-gradient(120deg,#2e7d4f,#7f9e6a);position:relative;overflow:hidden;}
   .cover svg{position:absolute;bottom:-2px;left:0;width:100%;}
   .av{position:absolute;left:50px;top:120px;width:170px;height:170px;border-radius:50%;background:#f6f1e3;border:7px solid #fff;overflow:hidden;}
-  .av svg{width:100%;height:100%;}
+  .av{background:#e2ecd3;}
+  .av svg{position:absolute;left:-36px;top:-26px;width:240px;height:250px;}
   .head{padding:104px 50px 0;}
   .follow{position:absolute;right:50px;top:224px;background:#1d2a22;color:#fff;font:700 20px/1 Inter;padding:16px 30px;border-radius:999px;}
   .nm{font:800 40px/1.1 "Inter Display",Inter;display:flex;align-items:center;gap:12px;}
@@ -33,20 +35,7 @@
 <div class="app">
   <div class="cover"><svg viewBox="0 0 900 80" preserveAspectRatio="none"><path d="M0,80 L0,50 L120,20 L220,55 L380,10 L520,50 L660,18 L780,46 L900,26 L900,80Z" fill="rgba(255,255,255,.18)"/></svg></div>
   <div class="av">
-    <svg viewBox="0 0 170 170">
-      <rect width="170" height="170" fill="#e2ecd3"/>
-      <path d="M118,150 C170,140 168,70 140,52 C118,38 96,52 104,74 C110,92 132,88 130,72" fill="none" stroke="#a5663a" stroke-width="30" stroke-linecap="round"/>
-      <path d="M118,150 C170,140 168,70 140,52 C118,38 96,52 104,74" fill="none" stroke="#c98a55" stroke-width="12" stroke-linecap="round" opacity=".6"/>
-      <ellipse cx="82" cy="128" rx="38" ry="40" fill="#b8733f"/>
-      <ellipse cx="80" cy="138" rx="20" ry="24" fill="#f3dcc0"/>
-      <circle cx="70" cy="78" r="30" fill="#b8733f"/>
-      <path d="M52,56 L48,32 L64,50Z" fill="#b8733f"/><path d="M80,52 L88,30 L92,54Z" fill="#b8733f"/>
-      <circle cx="62" cy="74" r="5.5" fill="#1d2a22"/><circle cx="63.5" cy="72.5" r="1.8" fill="#fff"/>
-      <circle cx="80" cy="74" r="5.5" fill="#1d2a22"/><circle cx="81.5" cy="72.5" r="1.8" fill="#fff"/>
-      <ellipse cx="71" cy="88" rx="4" ry="3" fill="#5a3418"/>
-      <rect x="58" y="108" width="28" height="44" rx="5" fill="#1d2a22"/><rect x="61" y="112" width="22" height="34" rx="3" fill="#a9c78f"/>
-      <ellipse cx="58" cy="122" rx="8" ry="6" fill="#b8733f"/><ellipse cx="86" cy="122" rx="8" ry="6" fill="#b8733f"/>
-    </svg>
+    <div id="avatar"></div>
   </div>
   <div class="follow">Follow</div>
   <div class="head">
@@ -65,4 +54,5 @@
     <div class="post p6">GO<br>OUT<br>SIDE<small style="color:#a9c78f">2w</small></div>
   </div>
 </div>
+<script>document.getElementById('avatar').innerHTML=squirrel({eyes:'open',arms:'hold',props:['phone']});</script>
 </body></html>
