@@ -216,16 +216,75 @@ Explainer video: [`mockups/waylo-game.mp4`](mockups/waylo-game.mp4) (1080p) and 
 
 ---
 
-## Open items
+## The marketing checklist
 
-- [ ] Add an App Store link to the live site
-- [ ] Set up App Store campaign links (`ct=`) for each campaign
-- [ ] Replace placeholders: QR codes, cities, dates, names and stats in the mockups
-- [ ] Have official contest or sweepstakes rules written before any cash prize
-- [ ] Get park or city permission before any physical hunt
-- [ ] Have an illustrator redraw A. Squirrel, and check trademarks
-- [ ] Decide whether A. Squirrel becomes Buddy
-- [ ] Find out the current active-user count (needed for partner pitches)
+Do these in order. Each phase depends on the one before it.
+
+### Phase 1: fix the basics (this week)
+
+1. [ ] Add an App Store download button to the website's homepage (use Apple's official badge).
+2. [ ] Make one App Store campaign link (`ct=`) for each campaign. `ct` is the campaign token, a label on the App Store link; App Store Connect then counts downloads per label. Build the links in App Store Connect under Analytics, Acquisition, Campaigns. The numbers undercount (only people who share analytics with developers), small numbers are hidden, and someone who sees a stunt and then searches "Waylo" isn't counted. Use them to compare campaigns, not as totals.
+3. [ ] Write down current numbers: weekly active users, walks per week, downloads per week. Partner pitches need these.
+4. [ ] Move these marketing files out of the public website repo into a private repo.
+5. [ ] Decide who owns marketing tasks each week, even if that's just you.
+
+### Phase 2: first campaign (next 30 days)
+
+6. [ ] Build the Certified Grass Toucher certificate in the app, earned only by a real Nature Passport stamp at a park.
+7. [ ] Show the city on the certificate, not the exact park.
+8. [ ] Add a share button to the certificate.
+9. [ ] Launch A. Squirrel's social account and post three times a week.
+10. [ ] Pick five cities and send Touch Grass Day requests to their mayors' offices, with suggested wording.
+11. [ ] Make a one-page press kit: short press release, mockups and the mascot. Replace the placeholders (QR codes, cities, dates, names, stats) first.
+12. [ ] Send the press kit to local journalists in any city that agrees to a Touch Grass Day.
+13. [ ] After two weeks, check downloads per campaign link and walks per week.
+
+### Phase 3: growth (months 2 and 3)
+
+14. [ ] Build the summons feature (friend invites using friend codes).
+15. [ ] Build the Grass Degrees: Bachelor at 10 parks, Master at 25, PhD at 50.
+16. [ ] Add the out-of-office auto-reply, with no location in it.
+17. [ ] Add the Outside License to Apple Wallet, without a barcode.
+18. [ ] Send the sod box to a short list of influencers and journalists who cover screen time.
+19. [ ] Pitch Zombies, Run! on a code-swap partnership.
+20. [ ] Pitch House House on a "Big Walk. Small walk." partnership.
+21. [ ] Never share user data with a partner or add their tracking code.
+
+### Phase 4: turn Waylo into a game (months 3 to 6)
+
+22. [ ] Make acorns the single currency for hunts and stamps.
+23. [ ] Make the Grass Degrees the levels.
+24. [ ] Make the uncovered map the home screen.
+25. [ ] Measure walks per week. Continue only if it goes up.
+26. [ ] Add cosmetics for your own squirrel, bought with acorns. Nothing that makes walking easier.
+27. [ ] Add pocket mode: bonus acorns for walks with the screen off, a buzz when you pass one, Buddy in your earbuds.
+28. [ ] Use weekly goals that forgive missed days instead of streaks.
+29. [ ] Use co-op and city-versus-city challenges instead of distance leaderboards.
+
+### Phase 5: big events (once the basics work)
+
+30. [ ] Have a lawyer write official contest or sweepstakes rules before any cash prize.
+31. [ ] Get permission from the city or parks department before any physical hunt.
+32. [ ] Run the first Golden Acorn Hunt in one city.
+33. [ ] Turn it into the monthly Golden Acorn tour, with cities voting in the app.
+34. [ ] Run the anti-ad billboard or park-entrance chalk.
+35. [ ] Plan Outside Wrapped for next December.
+36. [ ] Hold the first spring Grass Degree graduation in a park.
+
+### The mascot
+
+37. [ ] Hire an illustrator to redraw A. Squirrel, using the character sheet as the brief.
+38. [ ] Check the name and design against existing trademarks before merchandise.
+39. [ ] Decide whether A. Squirrel becomes the voice of Buddy.
+40. [ ] Use the mascot for celebrations and posts; keep maps, settings and privacy screens plain.
+
+### Rules for every campaign
+
+- Measure walks and minutes outside, never time spent in the app.
+- Never show anyone's location or route to other people.
+- No guilt, no nagging, no ads.
+- Physical stunts in parks, and anything aimed at teenagers, get a safety check first.
+- One campaign at a time; let the numbers pick the next one.
 
 ## Editing the mockups
 
@@ -237,8 +296,9 @@ node render.js certificate          # one image, written to ../mockups/
 node render.js                      # every image
 node render-video.js                # 1080p video
 node render-video.js 4k             # 4K video
+python3 build-pdf.py                # this playbook as one PDF, ../Waylo-marketing-playbook.pdf
 ```
 
-These need Node and Playwright with Chromium; the video also needs ffmpeg.
+These need Node and Playwright with Chromium; the video also needs ffmpeg, and the PDF needs Python with `markdown` and `Pillow`.
 
 **Note:** if this branch is merged into the branch that publishes the website, this folder will be public on the site.
