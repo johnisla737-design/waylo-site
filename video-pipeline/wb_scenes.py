@@ -1505,9 +1505,9 @@ def dst_drop():
             *arrow(450, 880, 550, 880, ORANGE, 8), check(420, 1100, 1.6, GREEN, 14), T(620, 1060, "deal", 90, GREEN, "marker")]
     return out
 def dst_senate():
-    return heading("Step 2: Senate") + votebars(82, 14, "hours to spare")
+    return heading("Step 2: Senate") + votebars(82, 14, "passed!")
 def dst_march():
-    out = heading("Funded until...")
+    out = heading("Funded through...")
     out += [rect(140, 760, 520, 1160, INK, 9), rect(140, 760, 520, 860, RED, 9), T(220, 775, "MARCH", 70, RED, "marker"),
             T(230, 930, "19", 190, INK, "marker"), T(580, 820, "then the", 64, INK), T(580, 910, "fight starts", 72, RED, "marker"), T(580, 1010, "again", 72, RED, "marker")]
     return out

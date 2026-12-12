@@ -52,7 +52,8 @@ NR = cfg.get("rings", 7 if SPLIT else 8)
 RMAX = (28 if MODE == "race" else 34) if SPLIT else (36 if MODE == "race" else 44)
 BR0 = 15.0 if SPLIT else (18.0 if MODE == "race" else 20.0)
 G = 1500.0
-t_first, t_last = 2.4, ends[-1] - 1.7
+QUIET = cfg.get("quiet", False)   # voice only while talking; one sound after the escape
+t_first, t_last = 2.4, (ends[-1] + 0.1 if QUIET else ends[-1] - 1.7)
 def gap_of(rg, br, t):
     hw = math.asin(min(0.95, br / rg["R"]))
     if t < rg["open"]: return 2 * hw * 0.55, False
@@ -182,15 +183,18 @@ def break_snd():
     return s
 mix = voice.copy()
 scale = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0]
-for i, (bt, bi, nb) in enumerate(bounces):
+for i, (bt, bi, nb) in enumerate([] if QUIET else bounces):
     f = scale[i % len(scale)] * (2 if bi == 0 and MODE == "race" else 1)
     if MODE == "speedup": f *= 2 ** (nb / 12)
     if bi == 2: f = 196
     add(mix, tone(f, KIND), bt, 0.09 if KIND != "square" else 0.06)
-for bt, _, _ in breaks: add(mix, break_snd(), bt, 0.26)
+for bt, _, _ in ([] if QUIET else breaks): add(mix, break_snd(), bt, 0.26)
 if esc_t:
     for k, f in enumerate((523.3, 659.3, 784.0, 1046.5, 1318.5)):
-        add(mix, tone(f, KIND, 0.7), esc_t + 0.08 * k, 0.16)
+        add(mix, tone(f, KIND, 0.7), max(esc_t, ends[-1] + 0.2 if QUIET else 0) + 0.08 * k, 0.16)
+if QUIET:
+    for s_, e_ in zip(starts, ends):
+        a_, b_ = int((s_ - 0.05) * SR), int((e_ + 0.1) * SR); mix[max(0, a_):b_] = voice[max(0, a_):b_]
 with wave.open(f"{work}/mix.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
