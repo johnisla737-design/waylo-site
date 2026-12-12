@@ -1414,3 +1414,155 @@ def sl_outro():
     return [T(80, 580, "Which word", 130, INK, "marker"), T(80, 730, "do you HATE?", 120, RED, "marker"), *bubble("comment!", BLUE, 1070)]
 for _n in ["sl_title", "sl_67", "sl_67b", "sl_aura", "sl_rizz", "sl_fanum", "sl_outro"]:
     SCENES[_n] = globals()[_n]
+
+# ---- NBA Cup: Celtics (Dec 2026) ----
+def trophy(cx, cy, s=1.0, c=ORANGE):
+    return [("line", [(cx - 110 * s, cy - 120 * s), (cx + 110 * s, cy - 120 * s), (cx + 90 * s, cy + 10 * s), (cx + 30 * s, cy + 60 * s),
+                      (cx - 30 * s, cy + 60 * s), (cx - 90 * s, cy + 10 * s), (cx - 110 * s, cy - 120 * s)], c, 10),
+            ("line", [(cx - 110 * s, cy - 90 * s), (cx - 170 * s, cy - 80 * s), (cx - 150 * s, cy - 10 * s), (cx - 95 * s, cy)], c, 8),
+            ("line", [(cx + 110 * s, cy - 90 * s), (cx + 170 * s, cy - 80 * s), (cx + 150 * s, cy - 10 * s), (cx + 95 * s, cy)], c, 8),
+            ("line", [(cx, cy + 60 * s), (cx, cy + 130 * s)], c, 10),
+            ("line", [(cx - 80 * s, cy + 130 * s), (cx + 80 * s, cy + 130 * s), (cx + 80 * s, cy + 170 * s), (cx - 80 * s, cy + 170 * s), (cx - 80 * s, cy + 130 * s)], c, 9)]
+def statcircle(cx, cy, num, lab, c):
+    return [ellipse(cx, cy, 120, 120, c, 9), T(cx - 34 * len(num), cy - 70, num, 110, c, "marker"), T(cx - 20 * len(lab), cy + 140, lab, 56, INK)]
+def nb_title():
+    return [T(70, 560, "NBA CUP", 140, INK, "marker"), T(80, 730, "CHAMPS:", 90, INK, "marker"), T(80, 850, "CELTICS", 120, GREEN, "marker"),
+            *trophy(800, 960, 1.15, ORANGE)]
+def nb_score():
+    out = heading("FINAL")
+    out += [rect(90, 740, 990, 1120, INK, 9), ("line", [(540, 760), (540, 1100)], INK, 6),
+            T(150, 780, "BOS", 90, GREEN, "marker"), T(150, 900, "94", 170, GREEN, "marker"),
+            T(610, 780, "SAS", 90, INK, "marker"), T(610, 900, "84", 170, INK, "marker"),
+            T(90, 1160, "Indianapolis", 60, INK)]
+    return out
+def nb_mvp():
+    out = heading("MVP: Tatum")
+    out += statcircle(220, 900, "14", "PTS", GREEN) + statcircle(540, 900, "18", "REB", BLUE) + statcircle(860, 900, "7", "AST", ORANGE)
+    return out
+def nb_george():
+    out = heading("Paul George")
+    h = [40, 60, 50, 230]
+    for k in range(4):
+        x = 150 + k * 200; c = RED if k == 3 else INK
+        out.append(rect(x, 1150 - h[k] * 1.6, x + 120, 1150, c, 9))
+        out.append(T(x + 14, 1170, f"Q{k + 1}", 56, c))
+    out += [T(150, 690, "15 of his 22", 84, RED, "marker"), *arrow(700, 760, 820, 840, RED, 9)]
+    return out
+def stick(cx, top, h, c=INK, w=9):
+    hr = h * 0.09
+    return [ellipse(cx, top + hr, hr, hr, c, w), ("line", [(cx, top + 2 * hr), (cx, top + h * 0.62)], c, w),
+            ("line", [(cx - h * 0.18, top + h * 0.3), (cx, top + h * 0.22), (cx + h * 0.18, top + h * 0.3)], c, w),
+            ("line", [(cx - h * 0.14, top + h), (cx, top + h * 0.62), (cx + h * 0.14, top + h)], c, w)]
+def nb_wemby():
+    out = heading("Wemby")
+    out += stick(250, 700, 520, INK) + [T(470, 760, "30 PTS", 120, BLUE, "marker"), T(470, 920, "14 REB", 120, BLUE, "marker"),
+                                         T(470, 1100, "still lost...", 64, INK)]
+    return out
+def bigx(cx, cy, r, c=RED, w=12):
+    return [("line", [(cx - r, cy - r), (cx + r, cy + r)], c, w), ("line", [(cx + r, cy - r), (cx - r, cy + r)], c, w)]
+def nb_two():
+    out = heading("Cup finals")
+    out += [T(110, 760, "2025", 110, INK, "marker"), *bigx(260, 1000, 90), T(610, 760, "2026", 110, INK, "marker"), *bigx(760, 1000, 90),
+            T(110, 1140, "two years in a row", 70, RED, "marker")]
+    return out
+def nb_outro():
+    return [T(80, 580, "Wemby's year", 120, INK, "marker"), T(80, 720, "next year?", 120, BLUE, "marker"), *bubble("comment!", GREEN, 1070)]
+
+# ---- Shutdown / daylight saving time ----
+def clockface(cx, cy, r, hh, mm, c=INK):
+    out = [ellipse(cx, cy, r, r, c, 9)]
+    for k in range(12):
+        a = k * math.pi / 6
+        out.append(("line", [(cx + 0.82 * r * math.sin(a), cy - 0.82 * r * math.cos(a)), (cx + 0.92 * r * math.sin(a), cy - 0.92 * r * math.cos(a))], c, 6))
+    ah = (hh % 12 + mm / 60) * math.pi / 6; am = mm * math.pi / 30
+    out += [("line", [(cx, cy), (cx + 0.5 * r * math.sin(ah), cy - 0.5 * r * math.cos(ah))], c, 10),
+            ("line", [(cx, cy), (cx + 0.78 * r * math.sin(am), cy - 0.78 * r * math.cos(am))], RED, 7)]
+    return out
+def dst_title():
+    return [T(70, 560, "Shutdown", 130, INK, "marker"), T(70, 700, "dodged...", 110, RED, "marker"),
+            *capitol(300, 960, 0.95, INK), *clockface(800, 990, 150, 2, 0, BLUE), T(660, 1170, "because of clocks?", 50, BLUE)]
+def dst_midnight():
+    out = heading("The deadline")
+    out += clockface(300, 930, 190, 11, 59, RED) + [T(560, 800, "FRIDAY", 100, INK, "marker"), T(560, 930, "11:59 PM", 100, RED, "marker")]
+    return out
+def votebars(yes, no, lab):
+    m = max(yes, no)
+    return [T(80, 740, lab, 80, INK, "marker"),
+            rect(80, 870, 80 + int(820 * yes / m), 960, GREEN, 10), T(100, 980, f"YES {yes}", 70, GREEN, "marker"),
+            rect(80, 1080, 80 + int(820 * no / m), 1170, RED, 10), T(100 + int(820 * no / m) + 30, 1090, f"NO {no}", 70, RED, "marker")]
+def dst_house():
+    return heading("Step 1: House") + votebars(344, 74, "stopgap bill")
+def dst_hold():
+    out = heading("The holdup")
+    pts = [(260 + 150 * math.cos(math.pi / 8 + k * math.pi / 4), 950 + 150 * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(9)]
+    out += [("line", pts, RED, 12), T(170, 910, "HOLD", 80, RED, "marker"),
+            T(470, 760, "Sen. Rick Scott", 60, INK), T(470, 850, "wanted a vote on", 56, INK),
+            T(470, 950, "permanent", 72, BLUE, "marker"), T(470, 1050, "daylight", 72, BLUE, "marker"), T(470, 1140, "saving time", 72, BLUE, "marker")]
+    return out
+def dst_drop():
+    out = heading("Hold lifted")
+    out += [ellipse(280, 880, 170, 90, INK, 8), T(170, 850, "Trump", 60, INK), ellipse(720, 880, 170, 90, INK, 8), T(620, 850, "Thune", 60, INK),
+            *arrow(450, 880, 550, 880, ORANGE, 8), check(420, 1100, 1.6, GREEN, 14), T(620, 1060, "deal", 90, GREEN, "marker")]
+    return out
+def dst_senate():
+    return heading("Step 2: Senate") + votebars(82, 14, "hours to spare")
+def dst_march():
+    out = heading("Funded until...")
+    out += [rect(140, 760, 520, 1160, INK, 9), rect(140, 760, 520, 860, RED, 9), T(220, 775, "MARCH", 70, RED, "marker"),
+            T(230, 930, "19", 190, INK, "marker"), T(580, 820, "then the", 64, INK), T(580, 910, "fight starts", 72, RED, "marker"), T(580, 1010, "again", 72, RED, "marker")]
+    return out
+def dst_outro():
+    return [T(80, 580, "Stop changing", 110, INK, "marker"), T(80, 720, "the clocks?", 120, BLUE, "marker"), *bubble("comment!", RED, 1070)]
+
+# ---- THC ban ----
+def can(cx, cy, s=1.0, c=BLUE):
+    return [rect(cx - 70 * s, cy - 130 * s, cx + 70 * s, cy + 130 * s, c, 9), ellipse(cx, cy - 130 * s, 70 * s, 18 * s, c, 7),
+            T(cx - 52 * s, cy - 30 * s, "THC", int(48 * s), c, "marker")]
+def gummy(cx, cy, s=1.0, c=ORANGE):
+    return [ellipse(cx, cy - 70 * s, 50 * s, 45 * s, c, 8), ellipse(cx - 40 * s, cy - 115 * s, 16 * s, 16 * s, c, 7), ellipse(cx + 40 * s, cy - 115 * s, 16 * s, 16 * s, c, 7),
+            ellipse(cx, cy + 35 * s, 70 * s, 80 * s, c, 8), ellipse(cx - 70 * s, cy + 0 * s, 22 * s, 30 * s, c, 7), ellipse(cx + 70 * s, cy + 0 * s, 22 * s, 30 * s, c, 7)]
+def thc_title():
+    return [T(70, 560, "THC drinks", 110, INK, "marker"), T(70, 690, "+ gummies:", 110, INK, "marker"),
+            *can(250, 1000, 1.1, BLUE), *gummy(560, 1000, 1.0, ORANGE), rect(690, 890, 1030, 1040, RED, 12), T(712, 925, "BANNED", 64, RED, "marker")]
+def thc_limit():
+    out = heading("The new limit")
+    out += [T(90, 760, "0.4", 260, RED, "marker"), T(560, 800, "mg THC", 90, INK, "marker"), T(560, 920, "per container", 66, INK),
+            T(90, 1120, "(the whole can or bag)", 56, INK)]
+    return out
+def thc_tiny():
+    out = heading("Most don't qualify")
+    out += can(220, 960, 1.0, BLUE) + bigx(220, 960, 120) + gummy(540, 960, 0.9, ORANGE) + bigx(540, 960, 120) + can(860, 960, 1.0, GREEN) + bigx(860, 960, 120)
+    return out
+def thc_sale():
+    out = heading("Last day sales")
+    out += [("line", [(90, 1150), (90, 860), (300, 760), (510, 860), (510, 1150)], INK, 9), rect(240, 1000, 360, 1150, INK, 8),
+            T(130, 880, "STORE", 60, INK, "marker"), *clockface(780, 950, 170, 12, 0, RED), T(600, 1150, "open till midnight", 46, RED)]
+    return out
+def pie(cx, cy, r, frac, c=RED, w=9):
+    out = [ellipse(cx, cy, r, r, INK, w)]
+    n = 40; pts = [(cx, cy)] + [(cx + r * math.cos(-math.pi / 2 + 2 * math.pi * frac * i / n), cy + r * math.sin(-math.pi / 2 + 2 * math.pi * frac * i / n)) for i in range(n + 1)] + [(cx, cy)]
+    out.append(("line", pts, c, w + 2))
+    for k in range(1, 8):
+        rr = r * k / 8
+        out.append(("line", [(cx + rr * math.cos(-math.pi / 2 + 2 * math.pi * frac * i / n), cy + rr * math.sin(-math.pi / 2 + 2 * math.pi * frac * i / n)) for i in range(n + 1)], c, 5))
+    return out
+def thc_90():
+    out = heading("One drink maker:")
+    out += pie(300, 950, 200, 0.9, RED) + [T(580, 820, "90%", 170, RED, "marker"), T(580, 1010, "of the business", 60, INK), T(580, 1080, "gone", 80, RED, "marker")]
+    return out
+def thc_cbd():
+    out = heading("CBD too?")
+    out += [rect(200, 820, 400, 1160, GREEN, 9), rect(250, 740, 350, 820, GREEN, 9), T(225, 940, "CBD", 70, GREEN, "marker"),
+            T(520, 820, "some CBD", 80, INK, "marker"), T(520, 920, "products hit", 80, INK, "marker"), T(520, 1020, "too", 80, RED, "marker")]
+    return out
+def thc_congress():
+    out = heading("A fix?")
+    out += capitol(330, 940, 0.95, INK) + [T(660, 800, "not yet", 90, RED, "marker"), T(660, 920, "passed", 90, RED, "marker"), T(700, 1040, "?", 160, BLUE, "marker")]
+    return out
+def thc_outro():
+    return [T(80, 580, "Good idea", 120, INK, "marker"), T(80, 720, "or not?", 130, GREEN, "marker"), *bubble("comment!", BLUE, 1070)]
+
+for _n in ["nb_title", "nb_score", "nb_mvp", "nb_george", "nb_wemby", "nb_two", "nb_outro",
+           "dst_title", "dst_midnight", "dst_house", "dst_hold", "dst_drop", "dst_senate", "dst_march", "dst_outro",
+           "thc_title", "thc_limit", "thc_tiny", "thc_sale", "thc_90", "thc_cbd", "thc_congress", "thc_outro"]:
+    SCENES[_n] = globals()[_n]

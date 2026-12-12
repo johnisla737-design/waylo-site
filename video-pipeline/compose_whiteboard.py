@@ -189,9 +189,19 @@ def line_at(t):
     return idx
 
 # ---- host picture-in-picture ----
+PIPMODE = EP.get("pip", "right")
+if PIPMODE == "left" and TH.get("name") == "newspaper":
+    _bd = ImageDraw.Draw(BG)
+    BG.paste(BG.crop((40, 600, 1040, 656)), (40, 462))
+    _mf = themes.load_font(os.path.join(HERE, "fonts_dl", "OldStandard-Italic.ttf"), 30)
+    _hs = "The Weekly Brief  ·  Special Edition"
+    _bd.text((1036 - _mf.getlength(_hs), 470), _hs, font=_mf, fill=(70, 64, 58))
 PX0, PY0, PW, PH = 676, 46, 370, 452
+CROP = "880:1075:100:100"
+if PIPMODE == "left": PX0 = W - PX0 - PW
+if PIPMODE == "circle": PX0, PY0, PW, PH, CROP = 630, 46, 410, 410, "960:960:60:130"
 dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", HOST, "-vf",
-                        f"fps={FPS},crop=880:1075:100:100,scale={PW}:{PH}:flags=lanczos",
+                        f"fps={FPS},crop={CROP},scale={PW}:{PH}:flags=lanczos",
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 fsz = PW * PH * 3
 last = None
@@ -201,9 +211,10 @@ def host_frame():
     if len(b) == fsz: last = Image.frombytes("RGB", (PW, PH), b)
     return last
 PMASK = Image.new("L", (PW, PH), 0)
-ImageDraw.Draw(PMASK).rounded_rectangle((0, 0, PW - 1, PH - 1), radius=40, fill=255)
+PRAD = PW // 2 if PIPMODE == "circle" else 40
+ImageDraw.Draw(PMASK).rounded_rectangle((0, 0, PW - 1, PH - 1), radius=PRAD, fill=255)
 SHADOW = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-ImageDraw.Draw(SHADOW).rounded_rectangle((PX0 + 8, PY0 + 14, PX0 + PW + 8, PY0 + PH + 14), radius=44, fill=(0, 0, 0, 70))
+ImageDraw.Draw(SHADOW).rounded_rectangle((PX0 + 8, PY0 + 14, PX0 + PW + 8, PY0 + PH + 14), radius=PRAD + 4, fill=(0, 0, 0, 70))
 SHADOW = SHADOW.filter(ImageFilter.GaussianBlur(14))
 
 def wrap(words, f, maxw):
@@ -267,13 +278,15 @@ def frame(fi, hf):
     pip = hf.convert("RGBA"); pip.putalpha(PMASK)
     img.alpha_composite(pip, (PX0, PY0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((PX0 - 4, PY0 - 4, PX0 + PW + 4, PY0 + PH + 4), radius=44, outline=TH["pip"] + (255,), width=6)
+    d.rounded_rectangle((PX0 - 4, PY0 - 4, PX0 + PW + 4, PY0 + PH + 4), radius=PRAD + 4, outline=TH["pip"] + (255,), width=6)
     # chip (top-left)
     chip = L["chip"]
     cw = CHIP.getlength(chip) + 48
-    d.rounded_rectangle((60, 70, 60 + cw, 130), radius=30, fill=col + (255,))
-    d.text((84, 82), chip, font=CHIP, fill=TH["chip_text"])
-    d.text((64, 150), EP.get("series", ""), font=SMALL, fill=DIM + (255,))
+    cx0 = W - 60 - cw if PIPMODE == "left" else 60
+    d.rounded_rectangle((cx0, 70, cx0 + cw, 130), radius=30, fill=col + (255,))
+    d.text((cx0 + 24, 82), chip, font=CHIP, fill=TH["chip_text"])
+    ser = EP.get("series", "")
+    d.text((cx0 + cw - SMALL.getlength(ser) - 4 if PIPMODE == "left" else 64, 150), ser, font=SMALL, fill=DIM + (255,))
     if not os.environ.get("NOCAP"):
         # caption panel
         pf, po, pr = TH["panel"]

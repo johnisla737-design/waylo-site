@@ -1,0 +1,76 @@
+{
+ "name": "shutdown-dst",
+ "layout": "whiteboard",
+ "theme": "newspaper",
+ "pip": "left",
+ "series": "Politics this week",
+ "sweater": "dusk_sunmoon",
+ "speed": 1.08,
+ "sfx": true,
+ "footer": "Sources: NPR, The Hill, ABC News.",
+ "lines": [
+  {
+   "say": "The government almost shut down this week, and part of the holdup was about daylight saving time.",
+   "show": "The government almost shut down this week, and part of the holdup was about daylight saving time.",
+   "chip": "POLITICS",
+   "board": "dst_title",
+   "color": "accent"
+  },
+  {
+   "say": "Funding was set to run out at midnight on Friday.",
+   "show": "Funding was set to run out at midnight on Friday.",
+   "chip": "THE DEADLINE",
+   "board": "dst_midnight",
+   "color": "red"
+  },
+  {
+   "say": "The House had already passed a short-term funding bill, three hundred forty-four to seventy-four.",
+   "show": "The House had already passed a short-term funding bill, three hundred forty-four to seventy-four.",
+   "chip": "THE HOUSE",
+   "board": "dst_house",
+   "color": "accent"
+  },
+  {
+   "say": "But Senator Rick Scott said he wouldn't agree to anything until he got a vote on permanent daylight saving time.",
+   "show": "But Senator Rick Scott said he wouldn't agree to anything until he got a vote on permanent daylight saving time.",
+   "chip": "THE HOLDUP",
+   "board": "dst_hold",
+   "color": "warn"
+  },
+  {
+   "say": "Hit like and follow, and tell me if you want to keep changing the clocks.",
+   "show": "Hit like and follow, and tell me if you want to keep changing the clocks.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "accent"
+  },
+  {
+   "say": "He dropped his hold after talking with President Trump and Senate Majority Leader John Thune.",
+   "show": "He dropped his hold after talking with President Trump and Senate Majority Leader John Thune.",
+   "chip": "THE DEAL",
+   "board": "dst_drop",
+   "color": "accent"
+  },
+  {
+   "say": "Then the Senate passed it, eighty-two to fourteen, just hours before the deadline.",
+   "show": "Then the Senate passed it, eighty-two to fourteen, just hours before the deadline.",
+   "chip": "THE SENATE",
+   "board": "dst_senate",
+   "color": "accent"
+  },
+  {
+   "say": "The government is now funded until March nineteenth. Then the fight starts again.",
+   "show": "The government is now funded until March nineteenth. Then the fight starts again.",
+   "chip": "WHAT'S NEXT",
+   "board": "dst_march",
+   "color": "warn"
+  },
+  {
+   "say": "Should we stop changing the clocks? Comment below.",
+   "show": "Should we stop changing the clocks? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "dst_outro",
+   "color": "accent"
+  }
+ ]
+}

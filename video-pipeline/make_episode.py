@@ -43,6 +43,6 @@ env = {"DUR": str(DUR), "SWEATER_STYLE": cfg["sweater"],
        "SERIOUS_LINES": ",".join(str(x) for x in cfg.get("serious_lines", []))}
 run([sys.executable, f"{HERE}/render_2d.py", f"{work}/voice.wav", f"{work}/timing.json", f"{work}/a2d.mp4"], env)
 out = os.path.join(HERE, cfg["name"] + ".mp4")
-comp = "compose_whiteboard.py" if cfg.get("layout") == "whiteboard" else "compose_episode.py"
+comp = {"whiteboard": "compose_whiteboard.py", "voxel": "compose_voxel.py", "brick": "compose_brick.py"}.get(cfg.get("layout"), "compose_episode.py")
 run([sys.executable, f"{HERE}/{comp}", f"{work}/a2d.mp4", f"{work}/voice.wav", f"{work}/timing.json", out], env)
 print("wrote", out)

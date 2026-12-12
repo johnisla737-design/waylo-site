@@ -40,85 +40,103 @@ for c in clips:
 N = math.ceil(ends[-1] + 8) * FPS  # simulate long, trim after the escape
 
 # ---------------- physics ----------------
-SPLIT = bool(cfg.get("host"))
-TOPH, BAND1 = 960, 1048          # split: host 0..920, title band 920..1010, game below
-CX, CY = (540, 1494) if SPLIT else (540, 1000)
+# ---------------- physics ----------------
+LAYOUT = cfg.get("layout", "split" if cfg.get("host") else "full")
+HOSTED = bool(cfg.get("host"))
+SPLIT = LAYOUT in ("split", "split_rev", "theater")      # small-ring geometry
+TOPH, BAND1 = 960, 1048          # split: host 0..960, title band, game below
+CX = 540
+CY = {"full": 1000, "facecam": 960, "split": 1494, "split_rev": 452, "theater": 690}[LAYOUT]
 R0, DR = (80, 46) if SPLIT else (118, 50)
 NR = cfg.get("rings", 7 if SPLIT else 8)
-rng = np.random.default_rng(cfg.get("seed", 7))
-t_first, t_last = 2.4, ends[-1] - 1.7
-rings = [dict(R=R0 + DR * k, ang=rng.uniform(0, TAU), w=(1 if k % 2 else -1) * (1.0 + 0.16 * k),
-              open=t_first + (t_last - t_first) * k / (NR - 1), alive=True, broke=-1, by=-1, idx=k) for k in range(NR)]
 RMAX = (28 if MODE == "race" else 34) if SPLIT else (36 if MODE == "race" else 44)
 BR0 = 15.0 if SPLIT else (18.0 if MODE == "race" else 20.0)
-if MODE == "race":
-    balls = [dict(x=CX - 40, y=CY - 15, vx=-230.0, vy=-90.0, r=BR0, score=0),
-             dict(x=CX + 40, y=CY - 15, vx=230.0, vy=-110.0, r=BR0, score=0)]
-else:
-    balls = [dict(x=CX, y=CY - 25, vx=240.0, vy=-100.0, r=BR0, score=0)]
 G = 1500.0
+t_first, t_last = 2.4, ends[-1] - 1.7
 def gap_of(rg, br, t):
     hw = math.asin(min(0.95, br / rg["R"]))
     if t < rg["open"]: return 2 * hw * 0.55, False
     return min(3.2, 2 * hw + 0.5 + 1.0 * (t - rg["open"])), True
 
-sub = 8; dt = 1.0 / FPS / sub
-speedf = 1.0; nbroke = 0; esc_t = None; last_by = -1
-frames, bounces, breaks = [], [], []
-for fi in range(N):
-    for s_ in range(sub):
-        t = fi / FPS + s_ * dt
-        for rg in rings: rg["ang"] = (rg["ang"] + rg["w"] * speedf * dt) % TAU
-        inner = next((rg for rg in rings if rg["alive"]), None)
-        brmax = max(b["r"] for b in balls)
-        for bi, b in enumerate(balls):
-            if b.get("gone"): continue
-            b["vy"] += G * dt; b["x"] += b["vx"] * dt; b["y"] += b["vy"] * dt
-            if inner is None:
-                if math.hypot(b["x"] - CX, b["y"] - CY) > 1500: b["gone"] = True
-                continue
-            dx, dy = b["x"] - CX, b["y"] - CY; d = math.hypot(dx, dy) or 1e-6
-            if d + b["r"] < inner["R"] - 20: b["pass"] = -1
-            if d + b["r"] >= inner["R"] - 5:
-                gap, op = gap_of(inner, brmax, t)
-                a = math.atan2(dy, dx) % TAU; rel = (a - inner["ang"]) % TAU
-                hw = math.asin(min(0.95, b["r"] / max(d, b["r"] + 1)))
-                passing = b.get("pass") == inner["idx"] or (op and hw <= rel <= gap - hw)
-                if passing:
-                    b["pass"] = inner["idx"]
-                    if d - b["r"] > inner["R"] + 5:
-                        inner["alive"] = False; inner["broke"] = fi; inner["by"] = bi; b["score"] += 1; last_by = bi
-                        breaks.append((t, bi, inner["idx"])); nbroke += 1
-                        if MODE == "speedup": speedf = 1 + 0.17 * nbroke
-                        inner = next((rg for rg in rings if rg["alive"]), None)
-                        if inner is None: esc_t = t
-                else:
+def simulate(seed):
+    global rng
+    rng = np.random.default_rng(seed)
+    rings = [dict(R=R0 + DR * k, ang=rng.uniform(0, TAU), w=(1 if k % 2 else -1) * (1.0 + 0.16 * k),
+                  open=t_first + (t_last - t_first) * k / (NR - 1), alive=True, broke=-1, by=-1, idx=k) for k in range(NR)]
+    if MODE == "race":
+        balls = [dict(x=CX - 40, y=CY - 15, vx=-230.0, vy=-90.0, r=BR0, score=0),
+                 dict(x=CX + 40, y=CY - 15, vx=230.0, vy=-110.0, r=BR0, score=0)]
+    else:
+        balls = [dict(x=CX, y=CY - 25, vx=240.0, vy=-100.0, r=BR0, score=0)]
+
+    sub = 8; dt = 1.0 / FPS / sub
+    speedf = 1.0; nbroke = 0; esc_t = None; last_by = -1
+    frames, bounces, breaks = [], [], []
+    for fi in range(N):
+        for s_ in range(sub):
+            t = fi / FPS + s_ * dt
+            for rg in rings: rg["ang"] = (rg["ang"] + rg["w"] * speedf * dt) % TAU
+            inner = next((rg for rg in rings if rg["alive"]), None)
+            brmax = max(b["r"] for b in balls)
+            for bi, b in enumerate(balls):
+                if b.get("gone"): continue
+                b["vy"] += G * dt; b["x"] += b["vx"] * dt; b["y"] += b["vy"] * dt
+                if inner is None:
+                    if math.hypot(b["x"] - CX, b["y"] - CY) > 1500: b["gone"] = True
+                    continue
+                dx, dy = b["x"] - CX, b["y"] - CY; d = math.hypot(dx, dy) or 1e-6
+                if d + b["r"] < inner["R"] - 20: b["pass"] = -1
+                if d + b["r"] >= inner["R"] - 5:
+                    gap, op = gap_of(inner, brmax, t)
+                    a = math.atan2(dy, dx) % TAU; rel = (a - inner["ang"]) % TAU
+                    hw = math.asin(min(0.95, b["r"] / max(d, b["r"] + 1)))
+                    passing = b.get("pass") == inner["idx"] or (op and hw <= rel <= gap - hw)
+                    if passing:
+                        b["pass"] = inner["idx"]
+                        if d - b["r"] > inner["R"] + 5:
+                            inner["alive"] = False; inner["broke"] = fi; inner["by"] = bi; b["score"] += 1; last_by = bi
+                            breaks.append((t, bi, inner["idx"])); nbroke += 1
+                            if MODE == "speedup": speedf = 1 + 0.17 * nbroke
+                            inner = next((rg for rg in rings if rg["alive"]), None)
+                            if inner is None: esc_t = t
+                    else:
+                        nx, ny = dx / d, dy / d
+                        vn = b["vx"] * nx + b["vy"] * ny
+                        if vn > 0:
+                            b["vx"] -= 2 * vn * nx; b["vy"] -= 2 * vn * ny
+                            sp = math.hypot(b["vx"], b["vy"]); want = min(2300, max(sp * 1.01, 900 * speedf))
+                            b["vx"], b["vy"] = b["vx"] / sp * want, b["vy"] / sp * want
+                            b["vx"] += rng.normal(0, 40)
+                            b["x"], b["y"] = CX + nx * (inner["R"] - 5 - b["r"]), CY + ny * (inner["R"] - 5 - b["r"])
+                            b["r"] = min(RMAX, b["r"] + 0.5)
+                            bounces.append((t, bi, nbroke))
+            if len(balls) == 2 and not any(b.get("gone") for b in balls):
+                A, B = balls
+                dx, dy = B["x"] - A["x"], B["y"] - A["y"]; d = math.hypot(dx, dy)
+                if 0 < d < A["r"] + B["r"]:
                     nx, ny = dx / d, dy / d
-                    vn = b["vx"] * nx + b["vy"] * ny
-                    if vn > 0:
-                        b["vx"] -= 2 * vn * nx; b["vy"] -= 2 * vn * ny
-                        sp = math.hypot(b["vx"], b["vy"]); want = min(2300, max(sp * 1.01, 900 * speedf))
-                        b["vx"], b["vy"] = b["vx"] / sp * want, b["vy"] / sp * want
-                        b["vx"] += rng.normal(0, 40)
-                        b["x"], b["y"] = CX + nx * (inner["R"] - 5 - b["r"]), CY + ny * (inner["R"] - 5 - b["r"])
-                        b["r"] = min(RMAX, b["r"] + 0.5)
-                        bounces.append((t, bi, nbroke))
-        if len(balls) == 2 and not any(b.get("gone") for b in balls):
-            A, B = balls
-            dx, dy = B["x"] - A["x"], B["y"] - A["y"]; d = math.hypot(dx, dy)
-            if 0 < d < A["r"] + B["r"]:
-                nx, ny = dx / d, dy / d
-                rv = (A["vx"] - B["vx"]) * nx + (A["vy"] - B["vy"]) * ny
-                if rv > 0:
-                    A["vx"] -= rv * nx; A["vy"] -= rv * ny; B["vx"] += rv * nx; B["vy"] += rv * ny
-                    if t - max([b_[0] for b_ in bounces[-6:] if b_[1] == 2] or [-1]) > 0.25:
-                        bounces.append((t, 2, nbroke))
-                ov = (A["r"] + B["r"] - d) / 2
-                A["x"] -= nx * ov; A["y"] -= ny * ov; B["x"] += nx * ov; B["y"] += ny * ov
-    brmax = max(b["r"] for b in balls)
-    frames.append({"balls": [(b["x"], b["y"], b["r"], bool(b.get("gone"))) for b in balls],
-                   "rings": [(rg["R"], rg["ang"], gap_of(rg, brmax, fi / FPS)[0], rg["alive"], rg["broke"], rg["idx"]) for rg in rings],
-                   "spd": speedf, "scores": [b["score"] for b in balls], "left": sum(rg["alive"] for rg in rings)})
+                    rv = (A["vx"] - B["vx"]) * nx + (A["vy"] - B["vy"]) * ny
+                    if rv > 0:
+                        A["vx"] -= rv * nx; A["vy"] -= rv * ny; B["vx"] += rv * nx; B["vy"] += rv * ny
+                        if t - max([b_[0] for b_ in bounces[-6:] if b_[1] == 2] or [-1]) > 0.25:
+                            bounces.append((t, 2, nbroke))
+                    ov = (A["r"] + B["r"] - d) / 2
+                    A["x"] -= nx * ov; A["y"] -= ny * ov; B["x"] += nx * ov; B["y"] += ny * ov
+        brmax = max(b["r"] for b in balls)
+        frames.append({"balls": [(b["x"], b["y"], b["r"], bool(b.get("gone"))) for b in balls],
+                       "rings": [(rg["R"], rg["ang"], gap_of(rg, brmax, fi / FPS)[0], rg["alive"], rg["broke"], rg["idx"]) for rg in rings],
+                       "spd": speedf, "scores": [b["score"] for b in balls], "left": sum(rg["alive"] for rg in rings)})
+    return dict(frames=frames, bounces=bounces, breaks=breaks, esc_t=esc_t, balls=balls, last_by=last_by, rings=rings)
+
+seed = cfg.get("seed", 7)
+for _try in range(40):
+    S_ = simulate(seed)
+    sc_ = [b["score"] for b in S_["balls"]]
+    w_ = None if MODE != "race" else (0 if sc_[0] > sc_[1] else 1 if sc_[1] > sc_[0] else S_["last_by"])
+    if cfg.get("winner") is None or w_ == cfg["winner"]: break
+    seed += 1
+frames, bounces, breaks, esc_t, balls, last_by, rings = (S_[k] for k in ("frames", "bounces", "breaks", "esc_t", "balls", "last_by", "rings"))
+print("seed", seed, flush=True)
 if esc_t is None: print("WARNING: no escape", [rg["alive"] for rg in rings])
 DUR = math.ceil(max(ends[-1] + 1.4, (esc_t or ends[-1]) + 2.0))
 N = DUR * FPS
@@ -132,7 +150,7 @@ if MODE == "race":
     winner = 0 if sc[0] > sc[1] else 1 if sc[1] > sc[0] else last_by
 
 # ---------------- audio ----------------
-KIND = {"galaxy": "bell", "whiteboard": "pluck", "arcade": "square", "chalk": "wood", "ocean": "bloop"}[TH]
+KIND = {"theater": "bell", "galaxy": "bell", "whiteboard": "pluck", "arcade": "square", "chalk": "wood", "ocean": "bloop"}[TH]
 def tone(f, kind, dur=0.4):
     n = int(dur * SR); tt = np.arange(n) / SR
     if kind == "bell": s = (np.sin(TAU * f * tt) + 0.4 * np.sin(TAU * 2.76 * f * tt) * np.exp(-tt * 6)) * np.exp(-tt * 7)
@@ -149,7 +167,7 @@ def add(mix, sig, t0, g):
     mix[j: j + len(sig)] += sig[: len(mix) - j] * g
 def break_snd():
     tt = np.arange(int(0.8 * SR)) / SR; nz = rng.normal(0, 1, len(tt))
-    if TH == "galaxy": return np.sin(TAU * 60 * tt * (1 - tt * 0.4)) * np.exp(-tt * 6) + lp(nz, 40) * np.exp(-tt * 5) * 1.5
+    if TH in ("galaxy", "theater"): return np.sin(TAU * 60 * tt * (1 - tt * 0.4)) * np.exp(-tt * 6) + lp(nz, 40) * np.exp(-tt * 5) * 1.5
     if TH == "whiteboard": return (tone(784, "pluck", 0.8) + tone(988, "pluck", 0.8)) * 0.8 + nz * np.exp(-tt * 40) * 0.2
     if TH == "arcade":
         crush = np.repeat(nz[::10], 10)[: len(tt)] * np.exp(-tt * 7) * 0.6
@@ -210,8 +228,8 @@ elif TH == "whiteboard":
         sd.ellipse((x - 160, y - 40, x + 160, y + 40), fill=(150, 160, 175, 18))
     BG.alpha_composite(sm.filter(ImageFilter.GaussianBlur(30)))
     d = ImageDraw.Draw(BG)
-    if not SPLIT: d.rounded_rectangle((60, 1850, W - 60, 1890), radius=10, fill=(190, 192, 198))
-    for k, c in enumerate(() if SPLIT else ((30, 30, 30), (30, 80, 200), (200, 40, 40))):
+    if LAYOUT == "full": d.rounded_rectangle((60, 1850, W - 60, 1890), radius=10, fill=(190, 192, 198))
+    for k, c in enumerate(() if LAYOUT != "full" else ((30, 30, 30), (30, 80, 200), (200, 40, 40))):
         x = 140 + k * 170
         d.rounded_rectangle((x, 1828, x + 140, 1856), radius=12, fill=(245, 245, 245), outline=(120, 120, 120), width=2)
         d.rectangle((x + 112, 1828, x + 140, 1856), fill=c)
@@ -238,6 +256,46 @@ elif TH == "chalk":
     GLOW = 0
     TF = F("CabinSketch-Bold.ttf", 104); HF = F("CabinSketch-Bold.ttf", 56); GF = F("Schoolbell-Regular.ttf", 46); BF = F("CabinSketch-Bold.ttf", 140)
     INK = (245, 245, 238)
+elif TH == "theater":
+    SX0, SY0, SX1, SY1 = 70, 200, 1010, 1172
+    BG = vgrad((40, 6, 12), (14, 2, 6))
+    yy, xx = np.mgrid[0:H, 0:W]
+    rr = np.hypot(xx - CX, (yy - CY) * 1.1) / 700
+    scr = (np.array([34, 40, 74]) * np.clip(1 - rr, 0, 1)[..., None] + np.array([8, 10, 22]) * np.clip(rr, 0, 1)[..., None])
+    scr_im = Image.fromarray(scr.astype(np.uint8)).convert("RGBA")
+    BG.paste(scr_im.crop((SX0, SY0, SX1, SY1)), (SX0, SY0))
+    OVER = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(OVER)
+    for side in (0, 1):  # curtains
+        x0, x1 = (0, 150) if side == 0 else (930, W)
+        for k in range(10):
+            xa = x0 + (x1 - x0) * k / 10; xb = x0 + (x1 - x0) * (k + 1) / 10
+            c = (150, 18, 30) if k % 2 else (112, 10, 22)
+            od.rectangle((xa, 140, xb, 1250), fill=c + (255,))
+        od.line([(x1 if side == 0 else x0, 140), (x1 if side == 0 else x0, 1250)], fill=(70, 4, 12, 255), width=6)
+    for k in range(12):  # valance scallops
+        x = k * 90
+        od.rectangle((x, 140, x + 90, 210), fill=(150, 18, 30, 255))
+        od.pieslice((x, 170, x + 90, 250), 0, 180, fill=(150, 18, 30, 255))
+        od.arc((x, 170, x + 90, 250), 0, 180, fill=(230, 180, 60, 255), width=6)
+    od.rectangle((0, 0, W, 140), fill=(20, 4, 8, 255))
+    od.rounded_rectangle((60, 18, W - 60, 128), radius=18, fill=(16, 10, 6, 255), outline=(230, 180, 60, 255), width=6)
+    for k in range(22):
+        x = 84 + k * 43
+        for y in (34, 112):
+            od.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 226, 140, 255))
+    od.rectangle((0, 1250, W, H), fill=(18, 4, 8, 255))
+    od.rectangle((0, SY1, W, 1250), fill=(26, 6, 10, 255))
+    for k in range(7):  # seats at the sides of the host
+        for x in (20 + k * 0, ):
+            pass
+    for row, y in enumerate((1660, 1790)):
+        for x in list(range(-30, 150, 120)) + list(range(930, 1150, 120)):
+            od.rounded_rectangle((x, y, x + 104, y + 150), radius=30, fill=(60 - row * 14, 8, 14, 255))
+    OVER.paste(Image.new("RGBA", (SX1 - SX0 - 160, SY1 - 250), (0, 0, 0, 0)), (SX0 + 80, 250))
+    RCOL = [((240, 196, 80), (220, 40, 50), (210, 214, 224), (255, 255, 255))[k % 4] for k in range(NR)]
+    GLOW = 8
+    TF = F("AbrilFatface-Regular.ttf", 70); HF = INTER("InterDisplay-Black.otf", 40); GF = INTER("Inter-Bold.otf", 34); BF = F("AbrilFatface-Regular.ttf", 130)
+    INK = (255, 255, 255)
 else:  # ocean
     BG = vgrad((24, 150, 196), (4, 18, 58))
     RAYS = Image.new("RGBA", (W + 400, H), (0, 0, 0, 0)); rd_ = ImageDraw.Draw(RAYS)
@@ -252,6 +310,8 @@ else:  # ocean
     INK = (255, 255, 255)
 if TH != "arcade":
     BCOL = [(235, 50, 60)] if TH == "whiteboard" else [(255, 255, 255)]; BNAME = [""]
+if cfg.get("names"): BNAME = cfg["names"]
+if cfg.get("colors"): BCOL = [tuple(c) for c in cfg["colors"]]
 CHALKMASK = None
 
 # particles: precomputed per break
@@ -264,7 +324,7 @@ for (bt, bi, idx) in breaks:
         col = RCOL[idx] if not final or TH == "whiteboard" else RCOL[int(R2.integers(0, NR))]
         PARTS.append((bt, CX + R * math.cos(a), CY + R * math.sin(a), sp * math.cos(a), sp * math.sin(a) - 120,
                       R2.uniform(0.6, 1.1), R2.uniform(4, 11), col))
-PG = {"galaxy": 500, "whiteboard": 900, "arcade": 900, "chalk": 260, "ocean": -260}[TH]
+PG = {"theater": 500, "galaxy": 500, "whiteboard": 900, "arcade": 900, "chalk": 260, "ocean": -260}[TH]
 
 def wob_arc(gd, R, ang, a0, a1, col, width, seed, amp):
     n = max(6, int((a1 - a0) / math.radians(2.5)))
@@ -306,7 +366,7 @@ def draw_parts(gd, t):
         x = x0 + vx * age; y = y0 + vy * age + 0.5 * PG * age * age
         s = sz * (1 - k * 0.7)
         al = int(255 * (1 - k))
-        if TH == "galaxy":
+        if TH in ("galaxy", "theater"):
             gd.polygon([(x, y - 2.2 * s), (x + 0.6 * s, y), (x, y + 2.2 * s), (x - 0.6 * s, y)], fill=col + (al,))
             gd.polygon([(x - 2.2 * s, y), (x, y + 0.6 * s), (x + 2.2 * s, y), (x, y - 0.6 * s)], fill=col + (al,))
         elif TH == "arcade":
@@ -333,6 +393,8 @@ def draw_balls(gd, fi):
             if TH == "galaxy":
                 c = hsv((0.5 + 0.35 * f) % 1, 0.6, 1.0); rr = r * f * 0.85
                 gd.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=c + (int(200 * f),))
+            elif TH == "theater":
+                rr = r * f * 0.8; gd.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=(255, 210, 110, int(170 * f)))
             elif TH == "arcade":
                 q = r * f * 0.7
                 gd.rectangle((tx - q, ty - q, tx + q, ty + q), fill=col + (int(180 * f),))
@@ -364,7 +426,8 @@ def dyn_bg(img, t):
             d.ellipse((x - s, yy_ - s, x + s, yy_ + s), fill=(c, c, min(255, c + 20)))
     elif TH == "arcade":
         d = ImageDraw.Draw(img)
-        hz = 1860 if SPLIT else 1640
+        hz = {"full": 1640, "split": 1860}.get(LAYOUT, 99999)
+        if hz > H: return
         d.rectangle((0, hz, W, H), fill=(18, 0, 30))
         for k in range(-12, 13):
             d.line([(CX + k * 40, hz), (CX + k * 260, H)], fill=(255, 40, 200), width=2)
@@ -406,7 +469,7 @@ def hud_split(d, fr, t):
     while f.size > 20 and (f.getbbox("Ag")[3] - f.getbbox("Ag")[1] > 62 or f.getlength(title) > W - 80): f = f.font_variant(size=f.size - 2)
     bb = f.getbbox(title); ty = (TOPH + BAND1) / 2 - (bb[1] + bb[3]) / 2
     if TH == "arcade":
-        parts = [("RED", BCOL[0]), (" vs ", (255, 255, 255)), ("BLUE", BCOL[1])]
+        parts = [(BNAME[0], BCOL[0]), (" vs ", (255, 255, 255)), (BNAME[1], BCOL[1])]
         x = W / 2 - sum(f.getlength(p) for p, _ in parts) / 2
         for p, c in parts: d.text((x, ty), p, font=f, fill=c); x += f.getlength(p)
     else:
@@ -418,7 +481,7 @@ def hud_split(d, fr, t):
     ink = (30, 30, 34) if TH == "whiteboard" else (255, 255, 255)
     if MODE == "race":
         s0, s1 = fr["scores"]
-        parts = [(f"RED {s0}", BCOL[0]), ("  :  ", (255, 255, 255)), (f"{s1} BLUE", BCOL[1])]
+        parts = [(f"{BNAME[0]} {s0}", BCOL[0]), ("  :  ", (255, 255, 255)), (f"{s1} {BNAME[1]}", BCOL[1])]
         x = W / 2 - sum(hf.getlength(p) for p, _ in parts) / 2
         for p, c in parts: d.text((x, y), p, font=hf, fill=c); x += hf.getlength(p)
     elif MODE == "speedup":
@@ -429,8 +492,73 @@ def hud_split(d, fr, t):
         ff = INTER("Inter-Medium.otf", 26)
         text_c(d, 1878, cfg.get("footer", ""), ff, (110, 110, 120) if TH == "whiteboard" else (210, 210, 220))
 
+def race_line(d, fr, y, f):
+    s0, s1 = fr["scores"]
+    parts = [(f"{BNAME[0]} {s0}", BCOL[0]), ("  :  ", (255, 255, 255)), (f"{s1} {BNAME[1]}", BCOL[1])]
+    x = W / 2 - sum(f.getlength(p) for p, _ in parts) / 2
+    for p, c in parts:
+        d.text((x, y), p, font=f, fill=c, stroke_width=3, stroke_fill=(0, 0, 0)); x += f.getlength(p)
+def footer_at(d, t, y, col=(230, 230, 236)):
+    if t >= starts[-1] - 0.2:
+        ff = INTER("Inter-Medium.otf", 26)
+        text_c(d, y, cfg.get("footer", ""), ff, col, stroke_width=3, stroke_fill=(0, 0, 0))
+def hud_rev(d, fr, t):
+    BY0, BY1 = 872, 960
+    bc, tc = BANDSTY.get(TH, ((20, 20, 30), (255, 255, 255)))
+    d.rectangle((0, BY0, W, BY1), fill=bc + (255,))
+    if TH == "arcade":
+        d.line([(0, BY0 + 2), (W, BY0 + 2)], fill=(0, 240, 255), width=5); d.line([(0, BY1 - 3), (W, BY1 - 3)], fill=(255, 40, 200), width=5)
+    f = TF
+    while f.size > 20 and (f.getbbox("Ag")[3] - f.getbbox("Ag")[1] > 54 or f.getlength(cfg["title"]) > W - 80): f = f.font_variant(size=f.size - 2)
+    bb = f.getbbox(cfg["title"]); ty = (BY0 + BY1) / 2 - (bb[1] + bb[3]) / 2
+    if MODE == "race":
+        parts = [(BNAME[0], BCOL[0]), (" vs ", (255, 255, 255)), (BNAME[1], BCOL[1])]
+        x = W / 2 - sum(f.getlength(p) for p, _ in parts) / 2
+        for p, c in parts: d.text((x, ty), p, font=f, fill=c); x += f.getlength(p)
+        race_line(d, fr, 26, HF.font_variant(size=int(HF.size * 0.7)))
+    else:
+        text_c(d, ty, cfg["title"], f, tc)
+        text_c(d, 26, f"RINGS LEFT: {fr['left']}", HF.font_variant(size=int(HF.size * 0.7)), INK)
+    footer_at(d, t, 1880)
+CARDS = {c["line"]: c for c in cfg.get("cards", [])}
+CBIG = F("Orbitron[wght].ttf", 104, "Black"); CSM = F("ChakraPetch-Bold.ttf", 40)
+def hud_face(d, fr, t):
+    tf = TF.font_variant(size=int(TF.size * 0.8))
+    tw = tf.getlength(cfg["title"])
+    d.rounded_rectangle((W / 2 - tw / 2 - 34, 58, W / 2 + tw / 2 + 34, 58 + tf.size + 34), radius=40, fill=(120, 64, 255, 255))
+    text_c(d, 72, cfg["title"], tf, (255, 255, 255))
+    li = max([i for i, s0 in enumerate(starts) if t >= s0 - 0.1] or [0])
+    c = CARDS.get(li)
+    if c and t <= ends[li] + 0.35:
+        k = backout((t - starts[li] + 0.1) / 0.35)
+        if k > 0.05:
+            big, sm = c["big"], c.get("small", "")
+            bw = max(CBIG.getlength(big), CSM.getlength(sm)) + 80
+            card = Image.new("RGBA", (int(bw) + 20, 240), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+            cd.rounded_rectangle((6, 6, bw, 226), radius=34, fill=(255, 255, 255, 240), outline=(120, 64, 255, 255), width=8)
+            cd.text((bw / 2 + 3 - CBIG.getlength(big) / 2, 22), big, font=CBIG, fill=(40, 16, 90))
+            cd.text((bw / 2 + 3 - CSM.getlength(sm) / 2, 160), sm, font=CSM, fill=(120, 64, 255))
+            cs = card.resize((max(1, int(card.width * k)), max(1, int(card.height * k))), Image.BILINEAR)
+            d._image.alpha_composite(cs, (int(W / 2 - cs.width / 2), int(330 - cs.height / 2)))
+    lab = f"RINGS LEFT: {fr['left']}"
+    hf = HF.font_variant(size=int(HF.size * 0.8))
+    d.text((W - 50 - hf.getlength(lab), 1600), lab, font=hf, fill=INK)
+    if t >= starts[-1] - 0.2:
+        ff = INTER("Inter-Medium.otf", 26); ft = cfg.get("footer", "")
+        d.text((W - 50 - ff.getlength(ft), 1680), ft, font=ff, fill=(210, 210, 220))
+def hud_theater(d, fr, t):
+    tf = TF
+    while tf.getlength(cfg["title"]) > W - 260: tf = tf.font_variant(size=tf.size - 2)
+    bb = tf.getbbox(cfg["title"])
+    d.text((W / 2 - tf.getlength(cfg["title"]) / 2, 73 - (bb[1] + bb[3]) / 2), cfg["title"], font=tf, fill=(255, 214, 90))
+    hf = HF.font_variant(size=int(HF.size * 0.7))
+    text_c(d, 262, f"RINGS LEFT: {fr['left']}", hf, (255, 226, 160))
+    footer_at(d, t, 1125)
 def hud(d, fr, t, fi):
-    if SPLIT: return hud_split(d, fr, t)
+    if LAYOUT == "split": return hud_split(d, fr, t)
+    if LAYOUT == "split_rev": return hud_rev(d, fr, t)
+    if LAYOUT == "facecam": return hud_face(d, fr, t)
+    if LAYOUT == "theater": return hud_theater(d, fr, t)
     title = cfg["title"]; tag = cfg.get("tag", "")
     if TH == "galaxy":
         tw = TF.getlength(title)
@@ -443,7 +571,7 @@ def hud(d, fr, t, fi):
         text_c(d, 120, title, TF, INK)
         text_c(d, 270, tag, GF, (200, 40, 40))
     elif TH == "arcade":
-        parts = [("RED", BCOL[0]), (" vs ", (255, 255, 255)), ("BLUE", BCOL[1])]
+        parts = [(BNAME[0], BCOL[0]), (" vs ", (255, 255, 255)), (BNAME[1], BCOL[1])]
         tw = sum(TF.getlength(p) for p, _ in parts); x = W / 2 - tw / 2
         for p, c in parts:
             d.text((x + 6, 146), p, font=TF, fill=(80, 0, 80)); d.text((x, 140), p, font=TF, fill=c); x += TF.getlength(p)
@@ -462,7 +590,7 @@ def hud(d, fr, t, fi):
     y = 1560
     if MODE == "race":
         s0, s1 = fr["scores"]
-        parts = [(f"RED {s0}", BCOL[0]), ("  :  ", (255, 255, 255)), (f"{s1} BLUE", BCOL[1])]
+        parts = [(f"{BNAME[0]} {s0}", BCOL[0]), ("  :  ", (255, 255, 255)), (f"{s1} {BNAME[1]}", BCOL[1])]
         tw = sum(HF.getlength(p) for p, _ in parts); x = W / 2 - tw / 2
         for p, c in parts:
             d.text((x, y), p, font=HF, fill=c); x += HF.getlength(p)
@@ -481,7 +609,7 @@ def hud(d, fr, t, fi):
 BANNER = None
 def banner_img():
     s = "ESCAPED!" if MODE != "race" else f"{BNAME[winner]} WINS!"
-    col = {"galaxy": (255, 230, 80), "whiteboard": (205, 40, 40), "chalk": (255, 238, 150), "ocean": (255, 255, 255)}.get(TH)
+    col = {"theater": (255, 214, 90), "galaxy": (255, 230, 80), "whiteboard": (205, 40, 40), "chalk": (255, 238, 150), "ocean": (255, 255, 255)}.get(TH)
     if MODE == "race": col = BCOL[winner]
     f = BF
     while f.getlength(s) > W - 80: f = f.font_variant(size=f.size - 6)
@@ -514,8 +642,23 @@ def frame(fi):
         g = L.filter(ImageFilter.GaussianBlur(GLOW)); img.alpha_composite(g)
         if TH != "ocean": img.alpha_composite(g)
     img.alpha_composite(L)
-    if SPLIT:
-        img.paste(host_frame(fi), (0, 0))
+    if TH == "theater": img.alpha_composite(OVER)
+    if HOSTED:
+        hfull = host_frame(fi)
+        if LAYOUT == "split":
+            img.paste(hfull.crop((0, HOST_Y0, W, HOST_Y0 + TOPH)), (0, 0))
+        elif LAYOUT == "split_rev":
+            img.paste(hfull.crop((0, HOST_Y0, W, HOST_Y0 + 960)), (0, 960))
+        elif LAYOUT == "facecam":
+            D = 400; fc = hfull.crop((60, 120, 1020, 1080)).resize((D, D), Image.LANCZOS).convert("RGBA"); fc.putalpha(FMASK)
+            ImageDraw.Draw(img).ellipse((40 - 10, 1480 - 10, 40 + D + 10, 1480 + D + 10), fill=(120, 64, 255, 255))
+            img.alpha_composite(fc, (40, 1480))
+        elif LAYOUT == "theater":
+            hw_, hh_ = 740, 700
+            th_ = hfull.crop((0, 110, W, 110 + int(W * hh_ / hw_))).resize((hw_, hh_), Image.LANCZOS)
+            dd = ImageDraw.Draw(img); x0 = (W - hw_) // 2; y0 = 1200
+            dd.rounded_rectangle((x0 - 12, y0 - 12, x0 + hw_ + 12, y0 + hh_ + 12), radius=26, fill=(230, 180, 60))
+            img.paste(th_, (x0, y0))
     T = Image.new("RGBA", (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(T)
     hud(td, fr, t, fi)
     if TH == "chalk": T = themes.fx_chalk(T)
@@ -533,7 +676,8 @@ def frame(fi):
     return img.convert("RGB")
 
 HOST_Y0 = 150
-if SPLIT:
+FMASK = Image.new("L", (400, 400), 0); ImageDraw.Draw(FMASK).ellipse((0, 0, 399, 399), fill=255)
+if HOSTED:
     with wave.open(f"{work}/voice.wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(voice, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -557,7 +701,7 @@ if SPLIT:
             raw = _dec.stdout.read(1080 * 1400 * 3)
             if len(raw) < 1080 * 1400 * 3: raw = host_frame.last
         host_frame.last = raw
-        return Image.frombytes("RGB", (1080, 1400), raw).crop((0, HOST_Y0, W, HOST_Y0 + TOPH))
+        return Image.frombytes("RGB", (1080, 1400), raw)
     host_frame.last = bytes(1080 * 1400 * 3)
 
 out = os.path.join(HERE, cfg["name"] + ".mp4")

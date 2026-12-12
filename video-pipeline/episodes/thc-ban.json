@@ -1,0 +1,76 @@
+{
+ "name": "thc-ban",
+ "layout": "whiteboard",
+ "theme": "neon",
+ "pip": "circle",
+ "series": "News this week",
+ "sweater": "sage_leaf",
+ "speed": 1.08,
+ "sfx": true,
+ "footer": "Sources: NPR, ABC News, Healthline.",
+ "lines": [
+  {
+   "say": "As of Friday, most T-H-C drinks and gummies are now illegal under federal law.",
+   "show": "As of Friday, most T-H-C drinks and gummies are now illegal under federal law.",
+   "chip": "NEW LAW",
+   "board": "thc_title",
+   "color": "red"
+  },
+  {
+   "say": "Under the new rule, a hemp product can't have more than zero point four milligrams of T-H-C per container.",
+   "show": "Under the new rule, a hemp product can't have more than zero point four milligrams of T-H-C per container.",
+   "chip": "THE LIMIT",
+   "board": "thc_limit",
+   "color": "accent"
+  },
+  {
+   "say": "That's a tiny amount, so most T-H-C seltzers and gummies don't qualify anymore.",
+   "show": "That's a tiny amount, so most T-H-C seltzers and gummies don't qualify anymore.",
+   "chip": "WHAT'S OUT",
+   "board": "thc_tiny",
+   "color": "red"
+  },
+  {
+   "say": "Some stores held last-day sales, and Total Wine kept nearly a hundred stores open until midnight.",
+   "show": "Some stores held last-day sales, and Total Wine kept nearly a hundred stores open until midnight.",
+   "chip": "LAST CALL",
+   "board": "thc_sale",
+   "color": "warn"
+  },
+  {
+   "say": "Hit like and follow for more news like this.",
+   "show": "Hit like and follow for more news like this.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "accent"
+  },
+  {
+   "say": "One drink company said ninety percent of its business is now gone.",
+   "show": "One drink company said ninety percent of its business is now gone.",
+   "chip": "THE HIT",
+   "board": "thc_90",
+   "color": "red"
+  },
+  {
+   "say": "Even some C-B-D products are affected.",
+   "show": "Even some C-B-D products are affected.",
+   "chip": "CBD TOO",
+   "board": "thc_cbd",
+   "color": "warn"
+  },
+  {
+   "say": "Congress could still pass a fix, but nothing has passed yet.",
+   "show": "Congress could still pass a fix, but nothing has passed yet.",
+   "chip": "WHAT'S NEXT",
+   "board": "thc_congress",
+   "color": "accent"
+  },
+  {
+   "say": "Do you think this ban is a good idea? Comment below.",
+   "show": "Do you think this ban is a good idea? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "thc_outro",
+   "color": "accent"
+  }
+ ]
+}

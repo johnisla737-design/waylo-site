@@ -118,6 +118,20 @@ elif STYLE == "khaki_pyramid":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (196, 172, 120), (172, 148, 98), (216, 196, 148), (70, 56, 30, 255)
 elif STYLE == "deepsea_whale":
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (20, 96, 130), (14, 78, 108), (40, 120, 156), (4, 26, 40, 255)
+elif STYLE == "black_glove":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (40, 40, 46), (28, 28, 34), (62, 62, 70), (0, 0, 0, 255)
+elif STYLE == "celtic_ball":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (0, 122, 72), (0, 100, 58), (30, 148, 96), (0, 36, 20, 255)
+elif STYLE == "purple_soccer":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (98, 60, 168), (80, 46, 144), (122, 86, 192), (24, 12, 50, 255)
+elif STYLE == "dusk_sunmoon":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (232, 120, 84), (208, 98, 66), (246, 148, 114), (70, 26, 12, 255)
+elif STYLE == "green_dollar":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (28, 84, 56), (20, 66, 42), (46, 108, 76), (4, 24, 14, 255)
+elif STYLE == "sage_leaf":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (150, 174, 130), (128, 152, 108), (174, 196, 156), (40, 54, 30, 255)
+elif STYLE == "red_popcorn":
+    SWEATER, SWEATER_D, SWEATER_L, SHADE = (196, 36, 40), (170, 26, 30), (222, 64, 66), (56, 6, 8, 255)
 else:
     SWEATER, SWEATER_D, SWEATER_L, SHADE = (234, 223, 200), (208, 194, 166), (246, 239, 224), (150, 130, 105, 255)
 TEE = (250, 250, 248)
@@ -976,6 +990,69 @@ def draw_whale(d, gx, gy):
     for ox in (-40, 0, 40):
         d.line([(gx - 70, gy + 220), (gx - 70 + ox, gy + 140)], fill=(200, 235, 255), width=14)
 
+def draw_glove(d, gx, gy):
+    R = (214, 40, 46); D = (160, 24, 30)
+    d.rounded_rectangle((gx - 150, gy + 140, gx + 130, gy + 400), radius=110, fill=R)
+    d.ellipse((gx - 230, gy + 230, gx - 90, gy + 370), fill=R)
+    d.rounded_rectangle((gx - 120, gy + 380, gx + 110, gy + 480), radius=20, fill=(250, 250, 250))
+    d.line([(gx - 120, gy + 420), (gx + 110, gy + 420)], fill=(200, 200, 200), width=8)
+    d.arc((gx - 120, gy + 170, gx + 90, gy + 360), 200, 300, fill=(240, 110, 110), width=16)
+    d.arc((gx - 200, gy + 250, gx - 60, gy + 380), 120, 240, fill=D, width=10)
+
+def draw_basketball(d, gx, gy):
+    O = (238, 120, 34); L = (40, 24, 10)
+    d.ellipse((gx - 190, gy + 110, gx + 190, gy + 490), fill=O)
+    d.line([(gx - 190, gy + 300), (gx + 190, gy + 300)], fill=L, width=12)
+    d.line([(gx, gy + 110), (gx, gy + 490)], fill=L, width=12)
+    d.arc((gx - 300, gy + 140, gx - 60, gy + 460), -50, 50, fill=L, width=12)
+    d.arc((gx + 60, gy + 140, gx + 300, gy + 460), 130, 230, fill=L, width=12)
+
+def draw_soccer(d, gx, gy):
+    d.ellipse((gx - 190, gy + 110, gx + 190, gy + 490), fill=(250, 250, 250))
+    def pent(cx, cy, r):
+        return [(cx + r * math.cos(-math.pi / 2 + k * 2 * math.pi / 5), cy + r * math.sin(-math.pi / 2 + k * 2 * math.pi / 5)) for k in range(5)]
+    d.polygon(pent(gx, gy + 300, 62), fill=(30, 30, 36))
+    for k in range(5):
+        a = -math.pi / 2 + k * 2 * math.pi / 5
+        cx, cy = gx + 150 * math.cos(a), gy + 300 + 150 * math.sin(a)
+        d.polygon(pent(cx, cy, 48), fill=(30, 30, 36))
+        d.line([(gx + 62 * math.cos(a), gy + 300 + 62 * math.sin(a)), (gx + 102 * math.cos(a), gy + 300 + 102 * math.sin(a))], fill=(60, 60, 66), width=8)
+
+def draw_sunmoon(d, gx, gy):
+    d.pieslice((gx - 180, gy + 120, gx + 180, gy + 480), 90, 270, fill=(255, 214, 70))
+    d.pieslice((gx - 180, gy + 120, gx + 180, gy + 480), 270, 90, fill=(40, 50, 110))
+    d.ellipse((gx + 10, gy + 180, gx + 150, gy + 420), fill=(232, 120, 84))
+    d.pieslice((gx - 180, gy + 120, gx + 180, gy + 480), 270, 90, fill=None, outline=(40, 50, 110), width=1)
+    for k in range(8):
+        a = math.pi / 2 + k * math.pi / 7
+        d.line([(gx + 200 * math.cos(a), gy + 300 + 200 * math.sin(a)), (gx + 250 * math.cos(a), gy + 300 + 250 * math.sin(a))], fill=(255, 214, 70), width=14)
+    d.ellipse((gx + 60, gy + 220, gx + 90, gy + 250), fill=(255, 255, 255))
+
+def draw_dollar(d, gx, gy):
+    G = (240, 200, 70)
+    d.ellipse((gx - 190, gy + 110, gx + 190, gy + 490), fill=G)
+    d.ellipse((gx - 160, gy + 140, gx + 160, gy + 460), outline=(200, 160, 40), width=10)
+    d.arc((gx - 90, gy + 180, gx + 90, gy + 310), 60, 300, fill=(28, 84, 56), width=26)
+    d.arc((gx - 90, gy + 290, gx + 90, gy + 420), 240, 480, fill=(28, 84, 56), width=26)
+    d.line([(gx, gy + 150), (gx, gy + 450)], fill=(28, 84, 56), width=20)
+
+def draw_leaf(d, gx, gy):
+    C = (60, 120, 50)
+    d.polygon([(gx, gy + 110), (gx + 170, gy + 260), (gx + 120, gy + 420), (gx, gy + 460), (gx - 120, gy + 420), (gx - 170, gy + 260)], fill=C)
+    d.line([(gx, gy + 150), (gx, gy + 500)], fill=(230, 240, 210), width=12)
+    for k in range(4):
+        y = gy + 220 + k * 60
+        d.line([(gx, y + 40), (gx - 90 + k * 12, y)], fill=(230, 240, 210), width=8)
+        d.line([(gx, y + 40), (gx + 90 - k * 12, y)], fill=(230, 240, 210), width=8)
+
+def draw_popcorn(d, gx, gy):
+    for k, (ox, oy) in enumerate(((-120, 170), (-40, 130), (50, 140), (130, 180), (-80, 210), (20, 200), (100, 230))):
+        d.ellipse((gx + ox - 60, gy + oy - 55, gx + ox + 60, gy + oy + 55), fill=(255, 240, 190))
+    d.polygon([(gx - 190, gy + 230), (gx + 190, gy + 230), (gx + 150, gy + 490), (gx - 150, gy + 490)], fill=(250, 250, 250))
+    for k in range(4):
+        x0 = gx - 190 + k * 95 + 24
+        d.polygon([(x0, gy + 230), (x0 + 45, gy + 230), (x0 + 38 - k * 4, gy + 490), (x0 + 6 - k * 2, gy + 490)], fill=(214, 40, 46))
+
 def make_body():
     BW, BH = W * S, H * S
     img = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
@@ -1007,6 +1084,20 @@ def make_body():
         draw_gnome(ImageDraw.Draw(sw), cx - 40, 1830)
     elif STYLE == "navy_moon":
         draw_moon(sw, cx - 40, 1830)
+    elif STYLE == "black_glove":
+        draw_glove(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "celtic_ball":
+        draw_basketball(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "purple_soccer":
+        draw_soccer(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "dusk_sunmoon":
+        draw_sunmoon(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "green_dollar":
+        draw_dollar(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "sage_leaf":
+        draw_leaf(ImageDraw.Draw(sw), cx - 40, 1700)
+    elif STYLE == "red_popcorn":
+        draw_popcorn(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "indigo_saturn":
         draw_saturn(ImageDraw.Draw(sw), cx - 40, 1700)
     elif STYLE == "brown_owl":
