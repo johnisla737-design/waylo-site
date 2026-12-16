@@ -1,0 +1,40 @@
+{
+ "name": "joshua-fury",
+ "layout": "split_rev",
+ "theme": "arcade",
+ "mode": "race",
+ "names": [
+  "JOSHUA",
+  "FURY"
+ ],
+ "colors": [
+  [
+   255,
+   196,
+   40
+  ],
+  [
+   60,
+   160,
+   255
+  ]
+ ],
+ "winner": 0,
+ "host": "black_glove",
+ "title": "JOSHUA vs FURY",
+ "footer": "Sources: Max Boxing, CompuBox via Bad Left Hook.",
+ "seed": 31,
+ "rings": 7,
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lines": [
+  "Anthony Joshua just beat Tyson Fury, and one judge's scorecard has people furious.",
+  "It went all twelve rounds in Cardiff, Wales.",
+  "Two judges scored it one-sixteen to one-twelve for Joshua. The third had it a draw, one-fourteen to one-fourteen.",
+  "That makes it a majority decision, and Joshua is now a three-time heavyweight champion.",
+  "Hit like and follow, and pick a ball. Gold is Joshua, blue is Fury.",
+  "The punch stats weren't close. Joshua landed one hundred fifty-eight punches. Fury landed ninety.",
+  "Joshua outlanded him in ten of the twelve rounds.",
+  "So was that draw card a robbery? Comment below."
+ ]
+}

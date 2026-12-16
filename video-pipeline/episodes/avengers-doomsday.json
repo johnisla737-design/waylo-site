@@ -1,0 +1,22 @@
+{
+ "name": "avengers-doomsday",
+ "layout": "theater",
+ "theme": "theater",
+ "mode": "escape",
+ "host": "red_popcorn",
+ "title": "NOW SHOWING: BOX OFFICE",
+ "footer": "Sources: ABC News, Deadline, NRG.",
+ "seed": 4,
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lines": [
+  "Avengers Doomsday isn't even out yet, and it's already breaking records.",
+  "It opens December eighteenth, and presales are already close to two hundred million dollars.",
+  "Some trackers think it could make over three hundred million in its first weekend.",
+  "That would be the biggest December opening ever, beating Spider-Man: No Way Home's two hundred sixty million.",
+  "Hit like and follow if you're going opening night.",
+  "But there's a twist. Dune: Part Three opens the same weekend.",
+  "And Dune gets the IMAX screens, so Avengers won't be on them that first weekend.",
+  "Avengers or Dune? Comment below."
+ ]
+}

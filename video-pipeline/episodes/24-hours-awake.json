@@ -1,0 +1,68 @@
+{
+ "series": "Your brain",
+ "sweater": "lavender_clock",
+ "footer": "Sources: Dawson & Reid 1997 (Nature), CDC.",
+ "lines": [
+  {
+   "say": "Staying up all night does something wild to your brain.",
+   "show": "Staying up all night does something wild to your brain.",
+   "chip": "NO SLEEP",
+   "board": "aw_title",
+   "color": "red"
+  },
+  {
+   "say": "After seventeen hours awake, your reaction time is about as slow as someone with a blood alcohol level of point zero five.",
+   "show": "After 17 hours awake, your reaction time is about as slow as someone with a blood alcohol level of 0.05.",
+   "chip": "17 HOURS",
+   "board": "aw_17",
+   "color": "warn"
+  },
+  {
+   "say": "At twenty four hours, it's like point one zero. That's over the legal driving limit.",
+   "show": "At 24 hours, it's like 0.10. That's over the legal driving limit.",
+   "chip": "24 HOURS",
+   "board": "aw_24",
+   "color": "red"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Your brain also starts taking microsleeps, a few seconds of sleep you don't even notice.",
+   "show": "Your brain also starts taking microsleeps, a few seconds of sleep you don't even notice.",
+   "chip": "MICROSLEEPS",
+   "board": "aw_micro",
+   "color": "warn"
+  },
+  {
+   "say": "Your memory, mood, and focus all take a hit, and you start craving junk food.",
+   "show": "Your memory, mood, and focus all take a hit, and you start craving junk food.",
+   "chip": "WHAT TAKES A HIT",
+   "board": "aw_brain",
+   "color": "accent"
+  },
+  {
+   "say": "Caffeine can hide it for a while, but only sleep actually fixes it.",
+   "show": "Caffeine can hide it for a while, but only sleep actually fixes it.",
+   "chip": "THE FIX",
+   "board": "aw_fix",
+   "color": "accent"
+  },
+  {
+   "say": "Have you ever pulled an all-nighter? Tell me in the comments, and follow for more.",
+   "show": "Have you ever pulled an all-nighter? Tell me in the comments, and follow for more.",
+   "chip": "YOUR TURN",
+   "board": "aw_outro",
+   "color": "accent"
+  }
+ ],
+ "name": "24-hours-awake",
+ "layout": "whiteboard",
+ "speed": 1.12,
+ "sfx": true,
+ "sources": ""
+}

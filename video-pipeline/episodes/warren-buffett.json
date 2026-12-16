@@ -1,0 +1,31 @@
+{
+  "name": "warren-buffett",
+  "layout": "whiteboard",
+  "series": "Money legends",
+  "sweater": "tan_piggy",
+  "speed": 1.12,
+  "sfx": true,
+  "sources": "",
+  "footer": "Photo: U.S. Dept. of Commerce (public domain). Sources: AP, Giving Pledge.",
+  "lines": [
+    {"say": "This is Warren Buffett, one of the greatest investors who ever lived.",
+     "show": "This is Warren Buffett, one of the greatest investors who ever lived.",
+     "chip": "WHO IS WARREN BUFFETT?", "board": "buffett_title", "color": "accent",
+     "photo": "buffett_dl/buffett.jpg", "photo_caption": "the Oracle of Omaha"},
+    {"say": "He bought his first stock at just eleven years old.",
+     "show": "He bought his first stock at just 11 years old.",
+     "chip": "AGE 11", "board": "first_stock", "color": "accent"},
+    {"say": "In 1965, he took over a struggling textile company called Berkshire Hathaway, and built it into a company worth about a trillion dollars.",
+     "show": "In 1965, he took over a struggling textile company called Berkshire Hathaway, and built it into a company worth about $1 trillion.",
+     "chip": "BERKSHIRE HATHAWAY", "board": "berkshire", "color": "accent"},
+    {"say": "His secret? Buy great businesses, and hold them for years.",
+     "show": "His secret? Buy great businesses, and hold them for years.",
+     "chip": "HIS SECRET", "board": "secret", "color": "accent"},
+    {"say": "He still lives in the Omaha house he bought in 1958, and he's pledged to give away more than 99 percent of his fortune.",
+     "show": "He still lives in the Omaha house he bought in 1958, and he's pledged to give away more than 99% of his fortune.",
+     "chip": "STILL HUMBLE", "board": "humble", "color": "accent"},
+    {"say": "Follow for more money legends.",
+     "show": "Follow for more money legends.",
+     "chip": "FOLLOW", "board": "follow_legends", "color": "accent"}
+  ]
+}

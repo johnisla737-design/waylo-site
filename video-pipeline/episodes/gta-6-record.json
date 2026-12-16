@@ -1,0 +1,70 @@
+{
+ "name": "gta-6-record",
+ "layout": "whiteboard",
+ "series": "Gaming news",
+ "sweater": "white_controller",
+ "speed": 1.12,
+ "sfx": true,
+ "sources": "",
+ "footer": "Sources: Take-Two, Fox Business. Not affiliated with Rockstar.",
+ "lines": [
+  {
+   "say": "G T A six just broke the biggest launch record in entertainment history. Here's what happened.",
+   "show": "GTA 6 just broke the biggest launch record in entertainment history. Here's what happened.",
+   "chip": "GTA 6",
+   "board": "gta_title",
+   "color": "red"
+  },
+  {
+   "say": "After two delays, Grand Theft Auto six finally launched on November nineteenth, on PlayStation five and Xbox.",
+   "show": "After two delays, Grand Theft Auto VI finally launched on November 19, on PS5 and Xbox.",
+   "chip": "LAUNCH DAY",
+   "board": "gta_launch",
+   "color": "accent"
+  },
+  {
+   "say": "It's set in Vice City, in the state of Leonida. Basically, a fictional Miami.",
+   "show": "It's set in Vice City, in the state of Leonida. Basically, a fictional Miami.",
+   "chip": "THE MAP",
+   "board": "leonida",
+   "color": "accent"
+  },
+  {
+   "say": "You play as a duo, Lucia and Jason. Lucia is the first female lead of the modern G T A games.",
+   "show": "You play as a duo, Lucia and Jason. Lucia is the first female lead of the modern GTA games.",
+   "chip": "THE CHARACTERS",
+   "board": "gta_duo",
+   "color": "accent"
+  },
+  {
+   "say": "On day one, Take Two says it made three point seven nine billion dollars in retail sales. They say that's a record for any entertainment launch, ever.",
+   "show": "On day one, Take-Two says it made $3.79 billion in retail sales. They say that's a record for any entertainment launch, ever.",
+   "chip": "THE RECORD",
+   "board": "day_one",
+   "color": "red",
+   "shake": true,
+   "shake_at": 2.6
+  },
+  {
+   "say": "That's almost five times what G T A five made on its first day.",
+   "show": "That's almost 5 times what GTA 5 made on its first day.",
+   "chip": "GTA 5 VS GTA 6",
+   "board": "vs_gta5",
+   "color": "accent"
+  },
+  {
+   "say": "And it sold thirty two and a half million copies before it even came out.",
+   "show": "And it sold 32.5 million copies before it even came out.",
+   "chip": "PRE-ORDERS",
+   "board": "preorders",
+   "color": "accent"
+  },
+  {
+   "say": "Have you played it yet? Comment below, and follow for more.",
+   "show": "Have you played it yet? Comment below, and follow for more.",
+   "chip": "YOUR TURN",
+   "board": "gta_outro",
+   "color": "accent"
+  }
+ ]
+}

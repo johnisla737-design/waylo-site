@@ -1,0 +1,31 @@
+{
+  "name": "why-weed-hits-harder",
+  "sweater": "orange_frog",
+  "sources": "NIDA; Sachse-Seeboth 2009; Hartman 2015",
+  "lines": [
+    {"say": "Ever wonder why weed hits some people way harder? Here's why.",
+     "show": "Ever wonder why weed hits some people way harder? Here's why.",
+     "chip": "WHY IT HITS DIFFERENT", "pills": [], "color": "accent"},
+    {"say": "Tolerance. Use it a lot, and your brain pulls back its C B 1 receptors, so you feel less.",
+     "show": "Tolerance. Use it a lot, and your brain pulls back its CB1 receptors, so you feel less.",
+     "chip": "1 · TOLERANCE", "pills": ["fewer CB1 receptors", "same dose, weaker effect"], "color": "accent"},
+    {"say": "Genes. Some people carry a gene variant that breaks down T H C slower, so it hits harder and lasts longer.",
+     "show": "Genes. Some people carry a gene variant that breaks down THC slower, so it hits harder and lasts longer.",
+     "chip": "2 · YOUR GENES", "pills": ["slow THC breakdown", "stronger, longer high"], "color": "accent"},
+    {"say": "The product. Flower is usually fifteen to twenty five percent T H C. Dabs can be over sixty.",
+     "show": "The product. Flower is usually 15 to 25% THC. Dabs can be over 60.",
+     "chip": "3 · THE PRODUCT", "pills": ["flower: ~15–25% THC", "concentrates: 60–90%"], "color": "warn"},
+    {"say": "Mixing with alcohol. Drinking can raise how much T H C ends up in your blood.",
+     "show": "Mixing with alcohol. Drinking can raise how much THC ends up in your blood.",
+     "chip": "4 · ALCOHOL", "pills": ["alcohol + weed = more THC in blood"], "color": "warn"},
+    {"say": "And your mindset. If you're stressed, or somewhere you don't feel safe, you're more likely to get anxious.",
+     "show": "And your mindset. If you're stressed, or somewhere you don't feel safe, you're more likely to get anxious.",
+     "chip": "5 · SET & SETTING", "pills": ["stress", "unfamiliar place", "→ more anxiety"], "color": "accent"},
+    {"say": "Bottom line: your friend's dose is not your dose.",
+     "show": "Bottom line: your friend's dose is not your dose.",
+     "chip": "BOTTOM LINE", "pills": [], "color": "accent"},
+    {"say": "Like and follow for part five, and drop your questions in the comments.",
+     "show": "Like and follow for part 5, and drop your questions in the comments.",
+     "chip": "PART 5 COMING", "pills": ["like + follow for part 5"], "color": "accent"}
+  ]
+}

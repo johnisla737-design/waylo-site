@@ -1,0 +1,70 @@
+{
+ "name": "measles-record-low",
+ "layout": "whiteboard",
+ "theme": "chalkboard",
+ "series": "Good news",
+ "sweater": "mint_shield",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: WHO, UN News, PAHO, CDC.",
+ "lines": [
+  {
+   "say": "Measles deaths around the world just hit a historic low.",
+   "show": "Measles deaths around the world just hit a historic low.",
+   "chip": "GOOD NEWS",
+   "board": "ms_title",
+   "color": "accent"
+  },
+  {
+   "say": "The World Health Organization estimates about seventy-two thousand people died from measles in 2025.",
+   "show": "The World Health Organization estimates about 72,000 people died from measles in 2025.",
+   "chip": "THE NUMBER",
+   "board": "ms_number",
+   "color": "warn"
+  },
+  {
+   "say": "That's still a lot, but it's ninety-one percent fewer deaths than in 2000.",
+   "show": "That's still a lot, but it's 91% fewer deaths than in 2000.",
+   "chip": "BIG DROP",
+   "board": "ms_drop",
+   "color": "accent"
+  },
+  {
+   "say": "And measles vaccines have saved more than sixty million lives since 2000.",
+   "show": "And measles vaccines have saved more than 60 million lives since 2000.",
+   "chip": "LIVES SAVED",
+   "board": "ms_saved",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "The catch? Vaccine gaps are letting it spread again, and the U.S. just lost its measles-free status.",
+   "show": "The catch? Vaccine gaps are letting it spread again, and the U.S. just lost its measles-free status.",
+   "chip": "THE CATCH",
+   "board": "ms_catch",
+   "color": "red"
+  },
+  {
+   "say": "The good news is that two doses of the vaccine are about ninety-seven percent effective.",
+   "show": "The good news is that two doses of the vaccine are about 97% effective.",
+   "chip": "THE FIX",
+   "board": "ms_vax",
+   "color": "accent"
+  },
+  {
+   "say": "Did you know vaccines saved that many lives? Comment below.",
+   "show": "Did you know vaccines saved that many lives? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "ms_outro",
+   "color": "accent"
+  }
+ ]
+}

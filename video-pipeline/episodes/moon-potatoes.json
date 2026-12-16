@@ -1,0 +1,68 @@
+{
+ "series": "Space news",
+ "sweater": "space_rocket",
+ "footer": "Source: Oregon State Univ., npj Microgravity (2026).",
+ "lines": [
+  {
+   "say": "Scientists just grew potatoes in fake Moon dirt.",
+   "show": "Scientists just grew potatoes in fake Moon dirt.",
+   "chip": "MOON POTATOES",
+   "board": "mp_title",
+   "color": "accent"
+  },
+  {
+   "say": "Moon soil is sharp, dusty, and has almost no nutrients, so plants really struggle in it.",
+   "show": "Moon soil is sharp, dusty, and has almost no nutrients, so plants really struggle in it.",
+   "chip": "THE PROBLEM",
+   "board": "mp_problem",
+   "color": "warn"
+  },
+  {
+   "say": "So researchers at Oregon State mixed fake Moon soil with worm compost.",
+   "show": "So researchers at Oregon State mixed fake Moon soil with worm compost.",
+   "chip": "THE FIX",
+   "board": "mp_worms",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "With thirty percent compost, the potatoes grew about as well as potatoes grown on Earth.",
+   "show": "With 30% compost, the potatoes grew about as well as potatoes grown on Earth.",
+   "chip": "THE RESULT",
+   "board": "mp_result",
+   "color": "accent"
+  },
+  {
+   "say": "And they were still nutritious, with no big jump in the natural toxins potatoes can have.",
+   "show": "And they were still nutritious, with no big jump in the natural toxins potatoes can have.",
+   "chip": "STILL GOOD",
+   "board": "mp_safe",
+   "color": "accent"
+  },
+  {
+   "say": "Why it matters? Astronauts on long Moon missions will need to grow their own food.",
+   "show": "Why it matters? Astronauts on long Moon missions will need to grow their own food.",
+   "chip": "WHY IT MATTERS",
+   "board": "mp_why",
+   "color": "accent"
+  },
+  {
+   "say": "Would you eat a Moon potato? Tell me in the comments, and follow for more.",
+   "show": "Would you eat a Moon potato? Tell me in the comments, and follow for more.",
+   "chip": "YOUR TURN",
+   "board": "mp_outro",
+   "color": "accent"
+  }
+ ],
+ "name": "moon-potatoes",
+ "layout": "whiteboard",
+ "speed": 1.12,
+ "sfx": true,
+ "sources": ""
+}

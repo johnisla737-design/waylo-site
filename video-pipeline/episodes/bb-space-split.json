@@ -1,0 +1,24 @@
+{
+ "name": "bb-space-split",
+ "theme": "galaxy",
+ "mode": "escape",
+ "seed": 11,
+ "title": "SPACE FACTS",
+ "tag": "wait for the escape...",
+ "footer": "Facts: NASA.",
+ "lines": [
+  "Space facts that sound fake, but are a hundred percent real.",
+  "About one million Earths could fit inside the Sun.",
+  "Saturn is so light for its size, it would float in a giant bathtub.",
+  "A sugar cube of neutron star would weigh about a billion tons.",
+  "Hit like and follow before this ball escapes.",
+  "Sunsets on Mars are blue.",
+  "A year on Mercury is only eighty-eight Earth days.",
+  "And the footprints on the Moon could last for millions of years, because there's no wind to blow them away.",
+  "Which one broke your brain? Comment below."
+ ],
+ "voice": "am_puck",
+ "speed": 1.05,
+ "rings": 7,
+ "host": "indigo_saturn"
+}

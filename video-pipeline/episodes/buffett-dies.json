@@ -1,0 +1,75 @@
+{
+ "name": "buffett-dies",
+ "layout": "whiteboard",
+ "series": "Last week's news",
+ "sweater": "maroon_soda",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [
+  0,
+  1
+ ],
+ "sources": "",
+ "footer": "Sources: Berkshire Hathaway, Fox Business, Yahoo Finance.",
+ "lines": [
+  {
+   "say": "Warren Buffett, one of the greatest investors ever, has died at ninety-six.",
+   "show": "Warren Buffett, one of the greatest investors ever, has died at ninety-six.",
+   "chip": "RIP WARREN BUFFETT",
+   "board": "bd_title",
+   "color": "red",
+   "photo": "buffett_dl/buffett.jpg",
+   "photo_caption": "Buffett, 1930-2026"
+  },
+  {
+   "say": "Berkshire Hathaway says he died peacefully on December first.",
+   "show": "Berkshire Hathaway says he died peacefully on December first.",
+   "chip": "WHAT HAPPENED",
+   "board": "bd_date",
+   "color": "warn"
+  },
+  {
+   "say": "He turned a failing textile mill into Berkshire, a company now worth about one point two trillion dollars.",
+   "show": "He turned a failing textile mill into Berkshire, a company now worth about $1.2 trillion.",
+   "chip": "WHAT HE BUILT",
+   "board": "bd_growth",
+   "color": "accent"
+  },
+  {
+   "say": "He stepped down as CEO last year, and Greg Abel took over on January first.",
+   "show": "He stepped down as CEO last year, and Greg Abel took over on January first.",
+   "chip": "NEW BOSS",
+   "board": "bd_abel",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "His son Howard is now chairman, and some analysts think Abel may now shake up Berkshire's investments.",
+   "show": "His son Howard is now chairman, and some analysts think Abel may now shake up Berkshire's investments.",
+   "chip": "WHAT CHANGES?",
+   "board": "bd_family",
+   "color": "warn"
+  },
+  {
+   "say": "And Buffett pledged to give away more than ninety-nine percent of his fortune.",
+   "show": "And Buffett pledged to give away more than 99% of his fortune.",
+   "chip": "HIS FORTUNE",
+   "board": "bd_pledge",
+   "color": "accent"
+  },
+  {
+   "say": "What's the best lesson you learned from Buffett? Comment below.",
+   "show": "What's the best lesson you learned from Buffett? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "bd_outro",
+   "color": "accent"
+  }
+ ],
+ "theme": "newspaper"
+}

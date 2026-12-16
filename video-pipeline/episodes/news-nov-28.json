@@ -1,0 +1,30 @@
+{
+  "name": "news-nov-28",
+  "sweater": "gray_globe",
+  "speed": 1.08,
+  "serious_lines": [1, 2],
+  "sources": "CENTCOM via AA, NPR, Euronews, FlightAware",
+  "lines": [
+    {"say": "Here's the biggest news from today, November twenty eighth, in under a minute.",
+     "show": "Here's the biggest news from today, November 28, in under a minute.",
+     "chip": "TODAY'S NEWS · NOV 28", "pills": [], "color": "accent"},
+    {"say": "U.S. Central Command says American forces disabled a cargo ship in the Gulf of Oman, after it allegedly tried to break the naval blockade on Iran.",
+     "show": "U.S. Central Command says American forces disabled a cargo ship in the Gulf of Oman, after it allegedly tried to break the naval blockade on Iran.",
+     "chip": "MIDDLE EAST", "pills": ["cargo ship disabled", "Gulf of Oman", "Iran blockade"], "color": "warn"},
+    {"say": "In eastern Afghanistan, an explosion hit a school. Reports say at least seven people were killed, and around a hundred were hurt.",
+     "show": "In eastern Afghanistan, an explosion hit a school. Reports say at least 7 people were killed, and around 100 were hurt.",
+     "chip": "AFGHANISTAN", "pills": ["school explosion", "at least 7 killed", "~100 injured"], "color": "red"},
+    {"say": "In the U.S., a massive Thanksgiving storm left hundreds of thousands without power, and caused thousands of flight delays.",
+     "show": "In the U.S., a massive Thanksgiving storm left hundreds of thousands without power, and caused thousands of flight delays.",
+     "chip": "UNITED STATES", "pills": ["100,000s without power", "2,400+ flight delays"], "color": "warn"},
+    {"say": "Uganda started Africa's first trial of an m R N A Ebola vaccine.",
+     "show": "Uganda started Africa's first trial of an mRNA Ebola vaccine.",
+     "chip": "AFRICA", "pills": ["first mRNA Ebola vaccine trial"], "color": "accent"},
+    {"say": "And in Europe, Spain heads into a big election, and Russia showed off a new nuclear powered submarine.",
+     "show": "And in Europe, Spain heads into a big election, and Russia showed off a new nuclear-powered submarine.",
+     "chip": "EUROPE", "pills": ["Spain election", "Russia: new nuclear sub"], "color": "accent"},
+    {"say": "Follow for tomorrow's news, and drop your questions in the comments.",
+     "show": "Follow for tomorrow's news, and drop your questions in the comments.",
+     "chip": "DAILY NEWS", "pills": ["follow for tomorrow's news"], "color": "accent"}
+  ]
+}

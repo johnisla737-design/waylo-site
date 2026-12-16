@@ -1,0 +1,31 @@
+{
+  "name": "edibles-vs-smoking",
+  "sweater": "purple_cookie",
+  "sources": "NIDA, CDC",
+  "lines": [
+    {"say": "Edibles versus smoking. Same T H C, totally different ride.",
+     "show": "Edibles vs. smoking. Same THC, totally different ride.",
+     "chip": "EDIBLES VS SMOKING", "pills": [], "color": "accent"},
+    {"say": "Smoke it, and you feel it in minutes. It fades in a couple hours.",
+     "show": "Smoke it, and you feel it in minutes. It fades in a couple hours.",
+     "chip": "SMOKING", "pills": ["kicks in: minutes", "peaks: ~30 min", "lasts: 1–3 hrs"], "color": "accent"},
+    {"say": "Eat it, and it can take two hours to hit, and last eight hours or more.",
+     "show": "Eat it, and it can take 2 hours to hit, and last 8 hours or more.",
+     "chip": "EDIBLES", "pills": ["kicks in: 30 min–2 hrs", "lasts: 6–8+ hrs"], "color": "warn"},
+    {"say": "Why? Your liver turns T H C into a stronger form.",
+     "show": "Why? Your liver turns THC into a stronger form.",
+     "chip": "WHY?", "pills": ["liver → 11-hydroxy-THC", "hits the brain harder"], "color": "accent"},
+    {"say": "That's why so many edible E R trips start with: it's not working, so I took more.",
+     "show": "That's why so many edible ER trips start with: \"it's not working, so I took more.\"",
+     "chip": "#1 MISTAKE", "pills": ["re-dosing too soon"], "color": "red"},
+    {"say": "Smoking's catch? It's rough on your lungs.",
+     "show": "Smoking's catch? It's rough on your lungs.",
+     "chip": "SMOKING'S CATCH", "pills": ["coughing", "lung irritation"], "color": "warn"},
+    {"say": "New to it? Start with two and a half to five milligrams, and wait.",
+     "show": "New to it? Start with 2.5 to 5 milligrams, and wait.",
+     "chip": "START LOW, GO SLOW", "pills": ["2.5–5 mg", "wait 2 hrs before more"], "color": "accent"},
+    {"say": "Like and follow for part six, and drop your questions in the comments.",
+     "show": "Like and follow for part 6, and drop your questions in the comments.",
+     "chip": "PART 6 COMING", "pills": ["like + follow for part 6"], "color": "accent"}
+  ]
+}

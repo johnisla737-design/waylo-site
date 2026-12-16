@@ -1,0 +1,68 @@
+{
+ "series": "Spotify Wrapped",
+ "sweater": "lime_headphones",
+ "footer": "Sources: Spotify, Fox News, NewsNation. Not affiliated with Spotify.",
+ "lines": [
+  {
+   "say": "It's Spotify Wrapped season. Here's how it actually knows you so well.",
+   "show": "It's Spotify Wrapped season. Here's how it actually knows you so well.",
+   "chip": "SPOTIFY WRAPPED",
+   "board": "wr_title",
+   "color": "accent"
+  },
+  {
+   "say": "Spotify starts counting your listening in January. Last year, it stopped counting around the middle of November.",
+   "show": "Spotify starts counting your listening in January. Last year, it stopped counting around the middle of November.",
+   "chip": "WHAT COUNTS",
+   "board": "wr_calendar",
+   "color": "accent"
+  },
+  {
+   "say": "So that song you've been playing all December? It might not even make your list.",
+   "show": "So that song you've been playing all December? It might not even make your list.",
+   "chip": "DECEMBER SONGS",
+   "board": "wr_dec",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Last year, you needed at least thirty different songs from five different artists to get a Wrapped.",
+   "show": "Last year, you needed at least 30 different songs from 5 different artists to get a Wrapped.",
+   "chip": "THE RULES",
+   "board": "wr_rules",
+   "color": "accent"
+  },
+  {
+   "say": "Want to hide your guilty pleasure songs? Turn on a private session, so Spotify doesn't use them to personalize your stuff.",
+   "show": "Want to hide your guilty pleasure songs? Turn on a private session, so Spotify doesn't use them to personalize your stuff.",
+   "chip": "PRO TIP",
+   "board": "wr_private",
+   "color": "accent"
+  },
+  {
+   "say": "And here's the genius part. Millions of people share their Wrapped, which is basically free advertising for Spotify.",
+   "show": "And here's the genius part. Millions of people share their Wrapped, which is basically free advertising for Spotify.",
+   "chip": "THE GENIUS PART",
+   "board": "wr_ads",
+   "color": "accent"
+  },
+  {
+   "say": "What was your top artist? Tell me in the comments, and follow for more.",
+   "show": "What was your top artist? Tell me in the comments, and follow for more.",
+   "chip": "YOUR TURN",
+   "board": "wr_outro",
+   "color": "accent"
+  }
+ ],
+ "name": "spotify-wrapped",
+ "layout": "whiteboard",
+ "speed": 1.12,
+ "sfx": true,
+ "sources": ""
+}

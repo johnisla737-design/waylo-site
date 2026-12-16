@@ -1,0 +1,99 @@
+{
+ "name": "how-kalshi-works",
+ "sweater": "charcoal_crystal",
+ "speed": 1.12,
+ "sources": "Kalshi; CFTC. Not financial advice.",
+ "lines": [
+  {
+   "say": "Kalshi lets you trade on whether something will happen. Here's how it actually works.",
+   "show": "Kalshi lets you trade on whether something will happen. Here's how it actually works.",
+   "chip": "HOW KALSHI WORKS",
+   "pills": [],
+   "color": "accent"
+  },
+  {
+   "say": "Every market is a yes or no question, like, will it rain tomorrow?",
+   "show": "Every market is a yes-or-no question, like \"Will it rain tomorrow?\"",
+   "chip": "1 · THE QUESTION",
+   "pills": [
+    "YES or NO"
+   ],
+   "color": "accent",
+   "panel": "market"
+  },
+  {
+   "say": "You buy yes or no shares, priced anywhere from one cent to ninety nine cents.",
+   "show": "You buy YES or NO shares, priced anywhere from 1¢ to 99¢.",
+   "chip": "2 · THE PRICE",
+   "pills": [
+    "1¢ – 99¢ per share"
+   ],
+   "color": "accent",
+   "panel": "market_price"
+  },
+  {
+   "say": "If you're right, each share pays one dollar. If you're wrong, it's worth zero.",
+   "show": "If you're right, each share pays $1. If you're wrong, it's worth $0.",
+   "chip": "3 · THE PAYOUT",
+   "pills": [
+    "buy YES at 40¢",
+    "right → $1 (+60¢)",
+    "wrong → $0 (−40¢)"
+   ],
+   "color": "accent",
+   "panel": "payout"
+  },
+  {
+   "say": "So the price is the crowd's odds. Seventy cents means about a seventy percent chance.",
+   "show": "So the price is the crowd's odds. 70¢ means about a 70% chance.",
+   "chip": "4 · PRICE = ODDS",
+   "pills": [
+    "70¢ ≈ 70% chance"
+   ],
+   "color": "accent",
+   "panel": "odds"
+  },
+  {
+   "say": "You're not betting against a house. You're trading with other people, and Kalshi takes a fee.",
+   "show": "You're not betting against a house. You're trading with other people, and Kalshi takes a fee.",
+   "chip": "5 · WHO YOU TRADE WITH",
+   "pills": [
+    "other traders, not a house",
+    "Kalshi earns fees"
+   ],
+   "color": "accent",
+   "panel": "traders"
+  },
+  {
+   "say": "And you can sell before it ends, to lock in a profit or cut a loss.",
+   "show": "And you can sell before it ends, to lock in a profit or cut a loss.",
+   "chip": "6 · SELL ANYTIME",
+   "pills": [
+    "lock in profit",
+    "cut a loss"
+   ],
+   "color": "accent",
+   "panel": "sell"
+  },
+  {
+   "say": "It's regulated by the C F T C, but some states are fighting it in court. And you can lose everything you put in.",
+   "show": "It's regulated by the CFTC, but some states are fighting it in court. And you can lose everything you put in.",
+   "chip": "THE RISK",
+   "pills": [
+    "CFTC-regulated",
+    "states challenging it",
+    "you can lose it all"
+   ],
+   "color": "red"
+  },
+  {
+   "say": "Like and follow for part two, and drop your questions in the comments.",
+   "show": "Like and follow for part 2, and drop your questions in the comments.",
+   "chip": "PART 2 COMING",
+   "pills": [
+    "like + follow for part 2"
+   ],
+   "color": "accent"
+  }
+ ]
+}

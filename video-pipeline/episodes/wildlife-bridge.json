@@ -1,0 +1,70 @@
+{
+ "name": "wildlife-bridge",
+ "layout": "whiteboard",
+ "theme": "kraft",
+ "series": "Good news",
+ "sweater": "forest_paw",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: AccuWeather, ABC News, Smithsonian, KEYT.",
+ "lines": [
+  {
+   "say": "The world's largest wildlife bridge just opened, and animals were already checking it out.",
+   "show": "The world's largest wildlife bridge just opened, and animals were already checking it out.",
+   "chip": "WILD NEWS",
+   "board": "wc_title",
+   "color": "accent"
+  },
+  {
+   "say": "It's called the Wallis Annenberg Wildlife Crossing, and it goes over the 101 Freeway near Los Angeles.",
+   "show": "It's called the Wallis Annenberg Wildlife Crossing, and it goes over the 101 Freeway near Los Angeles.",
+   "chip": "WHERE",
+   "board": "wc_where",
+   "color": "accent"
+  },
+  {
+   "say": "It's about twelve hundred fifty feet long and covered in native plants, so animals can cross without dodging cars.",
+   "show": "It's about 1,250 feet long and covered in native plants, so animals can cross without dodging cars.",
+   "chip": "HOW BIG",
+   "board": "wc_size",
+   "color": "accent"
+  },
+  {
+   "say": "Why build it? Mountain lions there have been boxed in by freeways and the ocean, with little room to roam.",
+   "show": "Why build it? Mountain lions there have been boxed in by freeways and the ocean, with little room to roam.",
+   "chip": "WHY",
+   "board": "wc_why",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Before it even opened, a mountain lion with two kittens was spotted nearby, plus bobcats, foxes, and deer.",
+   "show": "Before it even opened, a mountain lion with two kittens was spotted nearby, plus bobcats, foxes, and deer.",
+   "chip": "ALREADY SPOTTED",
+   "board": "wc_animals",
+   "color": "accent"
+  },
+  {
+   "say": "It cost about one hundred fourteen million dollars, and one foundation gave twenty-five million to help build it.",
+   "show": "It cost about $114 million, and one foundation gave $25 million to help build it.",
+   "chip": "THE PRICE TAG",
+   "board": "wc_cost",
+   "color": "accent"
+  },
+  {
+   "say": "Should every city build one? Comment below.",
+   "show": "Should every city build one? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "wc_outro",
+   "color": "accent"
+  }
+ ]
+}

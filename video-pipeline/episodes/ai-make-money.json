@@ -1,0 +1,87 @@
+{
+ "name": "ai-make-money",
+ "sweater": "mustard_robot",
+ "speed": 1.12,
+ "serious_lines": [
+  5
+ ],
+ "sources": "CFTC customer advisory on AI trading scams. Not financial advice.",
+ "lines": [
+  {
+   "say": "Can A I make you money? Yes, but not how most videos say.",
+   "show": "Can AI make you money? Yes, but not how most videos say.",
+   "chip": "AI + MONEY: THE REAL WAYS",
+   "pills": [],
+   "color": "accent"
+  },
+  {
+   "say": "One: freelancing. A I helps you write, edit, or code faster, so you can take more paid gigs.",
+   "show": "1: Freelancing. AI helps you write, edit, or code faster, so you can take more paid gigs.",
+   "chip": "1 · FREELANCING",
+   "pills": [
+    "writing",
+    "editing",
+    "coding"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "Two: local businesses. Small shops will pay you to set up A I for their posts and customer messages.",
+   "show": "2: Local businesses. Small shops will pay you to set up AI for their posts and customer messages.",
+   "chip": "2 · LOCAL BUSINESSES",
+   "pills": [
+    "social posts",
+    "customer replies"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "Three: content. This video was made with A I, and creators earn from views and brand deals.",
+   "show": "3: Content. This video was made with AI, and creators earn from views and brand deals.",
+   "chip": "3 · CONTENT",
+   "pills": [
+    "views",
+    "brand deals"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "Four: saving money. Have A I build your budget, and write the email asking for a lower bill.",
+   "show": "4: Saving money. Have AI build your budget, and write the email asking for a lower bill.",
+   "chip": "4 · SAVING MONEY",
+   "pills": [
+    "budgets",
+    "lower-bill emails"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "Warning: A I trading bots promising guaranteed returns are a classic scam.",
+   "show": "Warning: AI trading bots promising guaranteed returns are a classic scam.",
+   "chip": "SCAM ALERT",
+   "pills": [
+    "\"guaranteed returns\" = red flag",
+    "CFTC has warned about AI bot scams"
+   ],
+   "color": "red"
+  },
+  {
+   "say": "The secret? A I doesn't make money on its own. It makes a skill faster.",
+   "show": "The secret? AI doesn't make money on its own. It makes a skill faster.",
+   "chip": "THE REAL SECRET",
+   "pills": [
+    "AI = speed, not magic"
+   ],
+   "color": "accent"
+  },
+  {
+   "say": "Like and follow for part two, and drop your questions in the comments.",
+   "show": "Like and follow for part 2, and drop your questions in the comments.",
+   "chip": "PART 2 COMING",
+   "pills": [
+    "like + follow for part 2"
+   ],
+   "color": "accent"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "name": "bb-history",
+ "theme": "chalk",
+ "mode": "speedup",
+ "seed": 9,
+ "title": "HISTORY FACTS",
+ "tag": "it gets faster every ring...",
+ "footer": "Facts: Smithsonian, Britannica.",
+ "lines": [
+  "History facts that will mess with your sense of time. And this ball gets faster every ring.",
+  "Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.",
+  "Oxford University is older than the Aztec Empire.",
+  "Woolly mammoths were still alive when the pyramids were being built.",
+  "Hit like and follow for part two.",
+  "The fax machine was invented before the telephone.",
+  "And the shortest war in history lasted about thirty-eight minutes.",
+  "Which one shocked you the most? Comment below."
+ ],
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "rings": 8
+}

@@ -1,0 +1,70 @@
+{
+ "name": "storm-drain-dad",
+ "layout": "whiteboard",
+ "theme": "notebook",
+ "series": "Good news",
+ "sweater": "sky_umbrella",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: NBC Los Angeles, Yahoo News, AOL.",
+ "lines": [
+  {
+   "say": "His wife was in labor, and this dad still stopped to save his neighbors' cars.",
+   "show": "His wife was in labor, and this dad still stopped to save his neighbors' cars.",
+   "chip": "HERO DAD",
+   "board": "hd_title",
+   "color": "accent"
+  },
+  {
+   "say": "During a huge storm in Newhall, California, more than seven inches of rain fell in two days.",
+   "show": "During a huge storm in Newhall, California, more than 7 inches of rain fell in two days.",
+   "chip": "THE STORM",
+   "board": "hd_storm",
+   "color": "warn"
+  },
+  {
+   "say": "Salvador's parking lot was flooding fast, because the storm drain was clogged.",
+   "show": "Salvador's parking lot was flooding fast, because the storm drain was clogged.",
+   "chip": "THE PROBLEM",
+   "board": "hd_flood",
+   "color": "red"
+  },
+  {
+   "say": "So he waded into the water and cleared the drain in seconds.",
+   "show": "So he waded into the water and cleared the drain in seconds.",
+   "chip": "THE FIX",
+   "board": "hd_drain",
+   "color": "accent"
+  },
+  {
+   "say": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If this made you smile, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Then he rushed to the hospital, where his wife was getting ready to give birth.",
+   "show": "Then he rushed to the hospital, where his wife was getting ready to give birth.",
+   "chip": "THEN...",
+   "board": "hd_hospital",
+   "color": "warn"
+  },
+  {
+   "say": "And they welcomed a healthy baby girl, their third daughter, at seven point six pounds.",
+   "show": "And they welcomed a healthy baby girl, their third daughter, at 7.6 pounds.",
+   "chip": "WELCOME, BABY",
+   "board": "hd_baby",
+   "color": "red"
+  },
+  {
+   "say": "Is that a hero or what? Tag a dad who would do the same.",
+   "show": "Is that a hero or what? Tag a dad who would do the same.",
+   "chip": "YOUR TAKE",
+   "board": "hd_outro",
+   "color": "accent"
+  }
+ ]
+}

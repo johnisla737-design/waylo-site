@@ -1,0 +1,23 @@
+{
+ "name": "fed-hike",
+ "layout": "split",
+ "theme": "whiteboard",
+ "mode": "speedup",
+ "host": "green_dollar",
+ "title": "RATES UP AGAIN",
+ "footer": "Sources: Axios, Fox Business.",
+ "seed": 8,
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lines": [
+  "The Federal Reserve just raised interest rates again. And this ball gets faster, just like rates.",
+  "The Fed raised its key rate by a quarter point, to between four and four and a quarter percent.",
+  "It's the second hike since September, under Fed Chair Kevin Warsh.",
+  "Warsh says inflation isn't coming down fast enough.",
+  "Quick pause. Like and follow so you don't miss the money news.",
+  "Most Fed leaders expect at least two more hikes in 2027.",
+  "But President Trump says rates should be one percent or less.",
+  "For you, credit card and car loan rates usually go up too.",
+  "Are you saving more or spending less right now? Comment below."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "weed-and-sleep",
+  "sweater": "navy_moon",
+  "sleepy_lines": [5],
+  "sources": "NIDA; Diep et al. 2022",
+  "lines": [
+    {"say": "Does weed actually help you sleep? Kind of. Here's the catch.",
+     "show": "Does weed actually help you sleep? Kind of. Here's the catch.",
+     "chip": "WEED & SLEEP", "pills": [], "color": "accent"},
+    {"say": "At first, T H C can help you fall asleep faster.",
+     "show": "At first, THC can help you fall asleep faster.",
+     "chip": "THE UPSIDE", "pills": ["fall asleep faster"], "color": "accent"},
+    {"say": "But it cuts down your R E M sleep. That's the stage where you dream, and your brain processes memories and emotions.",
+     "show": "But it cuts down your REM sleep. That's the stage where you dream, and your brain processes memories and emotions.",
+     "chip": "THE CATCH", "pills": ["less REM sleep", "REM = dreams, memory, emotions"], "color": "warn"},
+    {"say": "Use it every night, and your body builds tolerance, so it stops working as well.",
+     "show": "Use it every night, and your body builds tolerance, so it stops working as well.",
+     "chip": "EVERY NIGHT?", "pills": ["tolerance builds", "works less over time"], "color": "warn"},
+    {"say": "One big study found heavy users were more likely to sleep less than six hours a night.",
+     "show": "One big study found heavy users were more likely to sleep less than six hours a night.",
+     "chip": "HEAVY USE", "pills": ["more likely to sleep < 6 hrs"], "color": "warn"},
+    {"say": "And edibles can leave you groggy the next morning.",
+     "show": "And edibles can leave you groggy the next morning.",
+     "chip": "EDIBLES", "pills": ["next-day grogginess"], "color": "warn"},
+    {"say": "That's why quitting brings bad sleep and crazy dreams for a while. It's your R E M bouncing back.",
+     "show": "That's why quitting brings bad sleep and crazy dreams for a while. It's your REM bouncing back.",
+     "chip": "WHEN YOU QUIT", "pills": ["rough sleep for a while", "vivid dreams = REM rebound"], "color": "accent"},
+    {"say": "Like and follow for part four, and drop your questions in the comments.",
+     "show": "Like and follow for part 4, and drop your questions in the comments.",
+     "chip": "PART 4 COMING", "pills": ["like + follow for part 4"], "color": "accent"}
+  ]
+}

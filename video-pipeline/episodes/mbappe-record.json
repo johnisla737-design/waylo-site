@@ -1,0 +1,64 @@
+{
+ "name": "mbappe-record",
+ "layout": "facecam",
+ "theme": "galaxy",
+ "mode": "escape",
+ "host": "purple_soccer",
+ "title": "UCL THIS WEEK",
+ "footer": "Sources: Al Jazeera, Flashscore.",
+ "seed": 12,
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lines": [
+  "Kylian Mbapp\u00e9 just broke one of Lionel Messi's records.",
+  "Real Madrid beat Arsenal four to two in the Champions League, in London.",
+  "And Arsenal were already down two to nothing after four minutes, at home.",
+  "No home team had ever done that in Champions League history.",
+  "Hit like and follow before this ball escapes.",
+  "Mbapp\u00e9 scored twice, and broke Messi's record for the most Champions League goals before turning twenty-eight.",
+  "Real Madrid have now won all six games in this season's Champions League.",
+  "Is Mbapp\u00e9 the best player in the world right now? Comment below."
+ ],
+ "cards": [
+  {
+   "line": 0,
+   "big": "MBAPPE",
+   "small": "breaks a Messi record"
+  },
+  {
+   "line": 1,
+   "big": "4 - 2",
+   "small": "Real Madrid over Arsenal"
+  },
+  {
+   "line": 2,
+   "big": "2 - 0",
+   "small": "after 4 minutes"
+  },
+  {
+   "line": 3,
+   "big": "FIRST EVER",
+   "small": "in Champions League history"
+  },
+  {
+   "line": 4,
+   "big": "LIKE + FOLLOW",
+   "small": ""
+  },
+  {
+   "line": 5,
+   "big": "2 GOALS",
+   "small": "most UCL goals before 28"
+  },
+  {
+   "line": 6,
+   "big": "6 FOR 6",
+   "small": "perfect so far"
+  },
+  {
+   "line": 7,
+   "big": "BEST?",
+   "small": "comment below"
+  }
+ ]
+}

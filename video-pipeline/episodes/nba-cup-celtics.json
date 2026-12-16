@@ -1,0 +1,69 @@
+{
+ "name": "nba-cup-celtics",
+ "layout": "whiteboard",
+ "theme": "chalkboard",
+ "pip": "right",
+ "series": "Sports this week",
+ "sweater": "celtic_ball",
+ "speed": 1.08,
+ "sfx": true,
+ "footer": "Sources: CBS Sports, ESPN, Yahoo Sports.",
+ "lines": [
+  {
+   "say": "The Boston Celtics just won the NBA Cup.",
+   "show": "The Boston Celtics just won the NBA Cup.",
+   "chip": "BREAKING",
+   "board": "nb_title",
+   "color": "accent"
+  },
+  {
+   "say": "They beat the San Antonio Spurs, ninety-four to eighty-four, in Indianapolis.",
+   "show": "They beat the San Antonio Spurs, ninety-four to eighty-four, in Indianapolis.",
+   "chip": "FINAL SCORE",
+   "board": "nb_score",
+   "color": "accent"
+  },
+  {
+   "say": "Jayson Tatum was named MVP, with fourteen points, eighteen rebounds, and seven assists.",
+   "show": "Jayson Tatum was named MVP, with fourteen points, eighteen rebounds, and seven assists.",
+   "chip": "MVP",
+   "board": "nb_mvp",
+   "color": "accent"
+  },
+  {
+   "say": "And Paul George took over late, scoring fifteen of his twenty-two points in the fourth quarter.",
+   "show": "And Paul George took over late, scoring fifteen of his twenty-two points in the fourth quarter.",
+   "chip": "CLUTCH",
+   "board": "nb_george",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. Hit like and follow for more sports.",
+   "show": "Quick pause. Hit like and follow for more sports.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "accent"
+  },
+  {
+   "say": "Victor Wembanyama still put up thirty points and fourteen rebounds.",
+   "show": "Victor Wembanyama still put up thirty points and fourteen rebounds.",
+   "chip": "WEMBY",
+   "board": "nb_wemby",
+   "color": "accent"
+  },
+  {
+   "say": "But the Spurs have now lost the Cup final two years in a row.",
+   "show": "But the Spurs have now lost the Cup final two years in a row.",
+   "chip": "OUCH",
+   "board": "nb_two",
+   "color": "red"
+  },
+  {
+   "say": "Can Wemby finally win one next year? Comment below.",
+   "show": "Can Wemby finally win one next year? Comment below.",
+   "chip": "YOUR TAKE",
+   "board": "nb_outro",
+   "color": "accent"
+  }
+ ]
+}

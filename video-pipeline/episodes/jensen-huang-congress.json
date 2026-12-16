@@ -1,0 +1,70 @@
+{
+ "name": "jensen-huang-congress",
+ "layout": "whiteboard",
+ "series": "Last week's news",
+ "sweater": "black_chip",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: Bloomberg, ABC News, The Hill, TIME.",
+ "lines": [
+  {
+   "say": "The CEO of Nvidia, the company behind most AI chips, just got questioned by Congress for eleven hours.",
+   "show": "The CEO of Nvidia, the company behind most AI chips, just got questioned by Congress for 11 hours.",
+   "chip": "NVIDIA VS CONGRESS",
+   "board": "jh_title",
+   "color": "red"
+  },
+  {
+   "say": "Jensen Huang testified behind closed doors to two House committees on December first.",
+   "show": "Jensen Huang testified behind closed doors to two House committees on December first.",
+   "chip": "WHO",
+   "board": "jh_who",
+   "color": "accent"
+  },
+  {
+   "say": "Lawmakers asked whether Nvidia chips were being smuggled into China.",
+   "show": "Lawmakers asked whether Nvidia chips were being smuggled into China.",
+   "chip": "QUESTION 1",
+   "board": "jh_smuggle",
+   "color": "warn"
+  },
+  {
+   "say": "They also asked how he met a Chinese businesswoman named Alice Huang. He said it was through Nvidia's sales team.",
+   "show": "They also asked how he met a Chinese businesswoman named Alice Huang. He said it was through Nvidia's sales team.",
+   "chip": "QUESTION 2",
+   "board": "jh_alice",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "The transcript came out Friday, and he said \"I don't recall\" more than one hundred thirty times.",
+   "show": "The transcript came out Friday, and he said \"I don't recall\" more than 130 times.",
+   "chip": "THE TRANSCRIPT",
+   "board": "jh_recall",
+   "color": "red"
+  },
+  {
+   "say": "Huang says Nvidia follows U.S. export rules, but a top Republican says he didn't get all his answers.",
+   "show": "Huang says Nvidia follows U.S. export rules, but a top Republican says he didn't get all his answers.",
+   "chip": "BOTH SIDES",
+   "board": "jh_rules",
+   "color": "warn"
+  },
+  {
+   "say": "He's back before Congress on December tenth. Do you buy his answers? Comment below.",
+   "show": "He's back before Congress on December 10. Do you buy his answers? Comment below.",
+   "chip": "WHAT'S NEXT",
+   "board": "jh_outro",
+   "color": "accent"
+  }
+ ],
+ "theme": "neon"
+}

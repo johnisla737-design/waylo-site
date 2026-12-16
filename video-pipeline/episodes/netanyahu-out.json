@@ -1,0 +1,70 @@
+{
+ "name": "netanyahu-out",
+ "layout": "whiteboard",
+ "series": "Last week's news",
+ "sweater": "teal_ballot",
+ "speed": 1.15,
+ "sfx": true,
+ "serious_lines": [],
+ "sources": "",
+ "footer": "Sources: Al Jazeera, Washington Post, CBS News.",
+ "lines": [
+  {
+   "say": "Benjamin Netanyahu could be about to lose his job as Israel's prime minister.",
+   "show": "Benjamin Netanyahu could be about to lose his job as Israel's prime minister.",
+   "chip": "ISRAEL SHAKE-UP",
+   "board": "il_title",
+   "color": "red"
+  },
+  {
+   "say": "Former army chief Gadi Eisenkot says he has formed a new emergency government.",
+   "show": "Former army chief Gadi Eisenkot says he has formed a new emergency government.",
+   "chip": "THE CHALLENGER",
+   "board": "il_who",
+   "color": "accent"
+  },
+  {
+   "say": "If Israel's parliament, the Knesset, approves it in a vote this week, Eisenkot becomes prime minister.",
+   "show": "If Israel's parliament, the Knesset, approves it in a vote this week, Eisenkot becomes prime minister.",
+   "chip": "THE VOTE",
+   "board": "il_vote",
+   "color": "accent"
+  },
+  {
+   "say": "But to win, he's counting on Arab-majority parties, which is controversial in Israel.",
+   "show": "But to win, he's counting on Arab-majority parties, which is controversial in Israel.",
+   "chip": "THE CATCH",
+   "board": "il_arab",
+   "color": "warn"
+  },
+  {
+   "say": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "show": "Quick pause. If you're learning something, hit like and follow. Okay, back to it.",
+   "chip": "QUICK PAUSE",
+   "board": "midcta",
+   "color": "red"
+  },
+  {
+   "say": "Netanyahu has offered to share power and take turns as prime minister, with Eisenkot going first.",
+   "show": "Netanyahu has offered to share power and take turns as prime minister, with Eisenkot going first.",
+   "chip": "THE COUNTER-OFFER",
+   "board": "il_offer",
+   "color": "warn"
+  },
+  {
+   "say": "His party, Likud, calls the plan a minority government controlled by its partners.",
+   "show": "His party, Likud, calls the plan a minority government controlled by its partners.",
+   "chip": "LIKUD PUSHES BACK",
+   "board": "il_likud",
+   "color": "red"
+  },
+  {
+   "say": "Will the vote pass? Comment below, and follow for the result.",
+   "show": "Will the vote pass? Comment below, and follow for the result.",
+   "chip": "YOUR TAKE",
+   "board": "il_outro",
+   "color": "accent"
+  }
+ ],
+ "theme": "chalkboard"
+}
